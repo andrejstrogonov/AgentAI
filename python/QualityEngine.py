@@ -1,82 +1,34 @@
 """Deterministic mutation testing and genetic recommendation helpers."""
 
-import ast
-import io
 import random
 import re
-import tokenize
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
+
+from MutationEngine import MutationEngine
 
 
 class QualityEngine:
     """Run lightweight local quality analysis without an external model."""
 
-    MUTATION_OPERATORS = (
-        ("comparison", "==", "!="),
-        ("comparison", ">", ">="),
-        ("comparison", "<", "<="),
-        ("boolean", " and ", " or "),
-        ("arithmetic", " + ", " - "),
-    )
+    def __init__(self, mutation_engine: Optional[MutationEngine] = None):
+        self.mutation_engine = mutation_engine or MutationEngine()
 
-    def mutation_testing(self, project_data: str) -> Dict[str, Any]:
-        """Generate syntax-valid mutants and report likely test gaps.
+    def mutation_testing(
+        self,
+        project_data: str,
+        test_command: Optional[str] = None,
+        project_dir: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """AST-based mutants, each compile-verified (cold loop).
 
-        This is intentionally static: without a project test runner, a mutant cannot
-        be honestly classified as killed. The report exposes that distinction.
+        When a test command and the project directory are supplied, mutants are
+        executed against a temporary project copy and classified killed/survived.
         """
-        source = project_data or ""
-        source_lines = source.splitlines()
-        mutants: List[Dict[str, Any]] = []
-        token_replacements = {"==": ("comparison", "!="), ">": ("comparison", ">="),
-                              "<": ("comparison", "<="), "and": ("boolean", "or"),
-                              "+": ("arithmetic", "-"), "-": ("arithmetic", "+")}
-        try:
-            tokens = tokenize.generate_tokens(io.StringIO(source).readline)
-            mutation_points = [
-                (token.start[0], token.start[1], token.end[1], token.string, *token_replacements[token.string])
-                for token in tokens if token.string in token_replacements
-            ]
-        except (tokenize.TokenError, IndentationError):
-            mutation_points = []
-
-        for line_number, start, end, original, operator, replacement in mutation_points:
-                line = source_lines[line_number - 1]
-                mutated_line = line[:start] + replacement + line[end:]
-                candidate_lines = list(source_lines)
-                candidate_lines[line_number - 1] = mutated_line
-                candidate = "\n".join(candidate_lines)
-                try:
-                    ast.parse(candidate)
-                    syntax_valid = True
-                except SyntaxError:
-                    syntax_valid = False
-                mutants.append({
-                    "id": f"M{len(mutants) + 1}",
-                    "line": line_number,
-                    "operator": operator,
-                    "change": f"{original.strip()} -> {replacement.strip()}",
-                    "syntax_valid": syntax_valid,
-                    "status": "untested",
-                })
-
-        valid_mutants = [mutant for mutant in mutants if mutant["syntax_valid"]]
-        return {
-            "mutation_summary": (
-                f"Generated {len(mutants)} mutants; {len(valid_mutants)} are syntax-valid. "
-                "Execution status is untested because no test command was supplied."
-            ),
-            "mutation_findings": (
-                "Add targeted tests for lines: "
-                + ", ".join(str(item["line"]) for item in valid_mutants[:10])
-                if valid_mutants
-                else "No supported mutation points found."
-            ),
-            "mutants": mutants,
-            "total_mutants": len(mutants),
-            "valid_mutants": len(valid_mutants),
-            "status": "success",
-        }
+        return self.mutation_engine.mutate(
+            project_data or "",
+            project_dir=project_dir,
+            test_command=test_command,
+        )
 
     def genetic_improvement(
         self, project_data: str, results: List[Dict[str, Any]] = None, seed: int = 7

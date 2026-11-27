@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 from typing import List, Dict, Any
 from pathlib import Path
@@ -333,10 +334,146 @@ class ModelProcessor:
                 "error": str(e)
             }
 
+    # ---------- Wake-sleep hot loop / decompiler (LLM side) ----------
+
+    def _model_for(self, index: int) -> str:
+        if not self.model_list:
+            return DEFAULT_MODEL
+        return self.model_list[min(index, len(self.model_list) - 1)]
+
+    def generate_structured_knowledge(self, project_data: str) -> Dict[str, Any]:
+        """Wake phase, generator LLM: project code -> strict JSON knowledge facts."""
+        prompt = (
+            "You are the generator of the WAKE phase of a knowledge system. "
+            "Convert the project code into a strict knowledge graph. "
+            "Return ONLY a JSON object with this exact shape:\n"
+            '{"facts": [{"subject": "...", "predicate": "defines|imports|calls|references|handles|is_async", '
+            '"object": "...", "confidence": 0.9}]}\n'
+            "Entity labels: Module:<name>, Function:<path>:<name>, Class:<path>:<name>, "
+            "Exception:<name>, Constant:<path>:<NAME>. "
+            "Only include facts that are true for the provided code. No prose, no markdown fences.\n\n"
+            f"PROJECT CODE:\n{project_data[:20000]}"
+        )
+        model = self._model_for(0)
+        try:
+            message = self.sync_client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": "You are a precise compiler from source code to knowledge graphs. Output only valid JSON."},
+                    {"role": "user", "content": prompt},
+                ],
+                **self._chat_kwargs(2048, 0.1),
+            )
+            text = self._extract_message_text(message)
+            return {
+                "status": "success",
+                "model": model,
+                "facts": self._parse_facts_json(text),
+                "raw": text[:2000],
+            }
+        except Exception as e:
+            return {"status": "error", "model": model, "error": str(e), "facts": []}
+
+    @staticmethod
+    def _parse_facts_json(text: str) -> List[Dict[str, Any]]:
+        try:
+            cleaned = (text or "").strip()
+            if cleaned.startswith("```"):
+                cleaned = cleaned.strip("`").strip()
+                if cleaned.lower().startswith("json"):
+                    cleaned = cleaned[4:].strip()
+            start, end = cleaned.index("{"), cleaned.rindex("}") + 1
+            data = json.loads(cleaned[start:end])
+        except Exception:
+            return []
+        raw_facts = data.get("facts") if isinstance(data, dict) else data
+        if not isinstance(raw_facts, list):
+            return []
+        facts: List[Dict[str, Any]] = []
+        for item in raw_facts[:200]:
+            if not isinstance(item, dict):
+                continue
+            subject = str(item.get("subject") or "").strip()
+            obj = str(item.get("object") or "").strip()
+            predicate = str(item.get("predicate") or "references").strip()
+            if not subject or not obj:
+                continue
+            try:
+                confidence = float(item.get("confidence", 0.5))
+            except (TypeError, ValueError):
+                confidence = 0.5
+            facts.append({
+                "subject": subject,
+                "predicate": predicate,
+                "object": obj,
+                "confidence": max(0.0, min(1.0, confidence)),
+            })
+        return facts
+
+    def review_structured_knowledge(
+        self, project_data: str, accepted_facts: List[Dict[str, Any]]
+    ) -> Dict[str, Any]:
+        """Wake phase, reviewer LLM: checks the generator's knowledge facts."""
+        model = self._model_for(1 if len(self.model_list) > 1 else 0)
+        facts_text = json.dumps(accepted_facts[:100], indent=2, ensure_ascii=False)
+        prompt = (
+            "You are the reviewer of the WAKE phase. A generator LLM produced the knowledge facts "
+            "below from the project code. Verify each fact against the code, mark which are wrong or "
+            "unsupported, and note the most important missing facts. Be concise.\n\n"
+            f"GENERATED FACTS:\n{facts_text}\n\nPROJECT CODE:\n{project_data[:15000]}"
+        )
+        try:
+            message = self.sync_client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": "You are a strict reviewer of machine-generated knowledge facts."},
+                    {"role": "user", "content": prompt},
+                ],
+                **self._chat_kwargs(2048, 0.2),
+            )
+            return {"status": "success", "model": model, "review": self._extract_message_text(message)}
+        except Exception as e:
+            return {"status": "error", "model": model, "error": str(e), "review": None}
+
+    def decompile_knowledge(
+        self, wake_report: Dict[str, Any], sleep_report: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Decompiler LLM: translates surviving cold-loop findings into human language."""
+        model = self._model_for(0)
+        payload = {
+            "new_knowledge": sleep_report.get("survivors", []),
+            "contradictions": sleep_report.get("contradictions", []),
+            "compression": sleep_report.get("compression", {}),
+            "kb_stats_before": sleep_report.get("kb_stats_before"),
+            "kb_stats_after": sleep_report.get("kb_stats_after"),
+        }
+        prompt = (
+            "You are the DECOMPILER of a wake-sleep knowledge system. The SLEEP phase ran with all "
+            "LLMs off and produced the verified findings below about a knowledge base. Translate them "
+            "into a short precise human-readable report (max 300 words). Keep technical terms; do not "
+            "invent facts.\n\n"
+            + json.dumps(payload, indent=2, ensure_ascii=False)[:12000]
+        )
+        try:
+            message = self.sync_client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": "You translate formal knowledge-graph findings into clear human language."},
+                    {"role": "user", "content": prompt},
+                ],
+                **self._chat_kwargs(1500, 0.2),
+            )
+            return {"status": "success", "model": model, "llm_used": True, "text": self._extract_message_text(message)}
+        except Exception as e:
+            return {"status": "error", "model": model, "error": str(e), "text": None}
+
     def run_mutation_testing(self, project_data: str, results: List[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """Run deterministic local mutation analysis."""
-        # Use local QualityEngine deterministic mutation testing
-        return self.quality_engine.mutation_testing(project_data)
+        """Run local mutation testing with compilation (cold loop)."""
+        return self.quality_engine.mutation_testing(
+            project_data,
+            test_command=getattr(self, "test_command", None),
+            project_dir=getattr(self, "project_dir", None),
+        )
 
     def run_genetic_algorithm(self, project_data: str, results: List[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Evolve local, actionable recommendations from project signals."""

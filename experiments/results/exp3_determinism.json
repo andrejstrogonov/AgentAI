@@ -1,0 +1,34 @@
+{
+  "experiment": "determinism",
+  "same_seed_signatures": [
+    "da00a86fc3b5e8f4ef44dde33767c7db0e3a9514fdaaf32898a130d98d0078b6",
+    "da00a86fc3b5e8f4ef44dde33767c7db0e3a9514fdaaf32898a130d98d0078b6"
+  ],
+  "identical_runs": true,
+  "varied_seeds": [
+    {
+      "seed": 7,
+      "survivors": 3,
+      "survivor_ops": [
+        "link"
+      ],
+      "anomalies_after": 175
+    },
+    {
+      "seed": 42,
+      "survivors": 3,
+      "survivor_ops": [
+        "link"
+      ],
+      "anomalies_after": 175
+    },
+    {
+      "seed": 123,
+      "survivors": 3,
+      "survivor_ops": [
+        "link"
+      ],
+      "anomalies_after": 175
+    }
+  ]
+}

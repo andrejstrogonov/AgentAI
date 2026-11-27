@@ -1,0 +1,79 @@
+{
+  "experiment": "generation_sweep",
+  "sweep": [
+    {
+      "generations": 1,
+      "base_anomalies": 178,
+      "anomalies_after": 0,
+      "resolved_anomalies": 0,
+      "survivors": 0,
+      "facts_after": 0,
+      "compression_removed": 0,
+      "applied_per_generation": [
+        null
+      ]
+    },
+    {
+      "generations": 2,
+      "base_anomalies": 178,
+      "anomalies_after": 0,
+      "resolved_anomalies": 0,
+      "survivors": 0,
+      "facts_after": 0,
+      "compression_removed": 0,
+      "applied_per_generation": [
+        null,
+        null
+      ]
+    },
+    {
+      "generations": 3,
+      "base_anomalies": 178,
+      "anomalies_after": 0,
+      "resolved_anomalies": 0,
+      "survivors": 0,
+      "facts_after": 0,
+      "compression_removed": 0,
+      "applied_per_generation": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "generations": 5,
+      "base_anomalies": 178,
+      "anomalies_after": 0,
+      "resolved_anomalies": 0,
+      "survivors": 0,
+      "facts_after": 0,
+      "compression_removed": 0,
+      "applied_per_generation": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "generations": 8,
+      "base_anomalies": 178,
+      "anomalies_after": 0,
+      "resolved_anomalies": 0,
+      "survivors": 0,
+      "facts_after": 0,
+      "compression_removed": 0,
+      "applied_per_generation": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

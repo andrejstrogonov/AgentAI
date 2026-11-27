@@ -115,6 +115,92 @@ class ResultFormatter:
                 safe_line = line.encode('ascii', 'ignore').decode('ascii')
                 print(safe_line)
 
+    def format_wake_sleep(self, report: Dict[str, Any]) -> str:
+        """Форматирование отчёта wake-sleep цикла"""
+        wake = report.get('wake', {}) or {}
+        sleep = report.get('sleep', {}) or {}
+        decompiled = report.get('decompiled', {}) or {}
+
+        output = []
+        output.append(f"\n{self.separator}")
+        output.append("WAKE-SLEEP CYCLE (two-loop knowledge analysis)")
+        output.append(self.separator)
+
+        output.append("\n=== WAKE PHASE (hot loop, LLMs ON) ===")
+        output.append(f"LLM used: {wake.get('llm_used')}")
+        if wake.get('generator_model'):
+            output.append(f"Generator: {wake.get('generator_model')} | Reviewer: {wake.get('reviewer_model')}")
+        output.append(
+            f"LLM facts generated/accepted/rejected: "
+            f"{len(wake.get('generated_facts', []))}/{len(wake.get('accepted_facts', []))}/{len(wake.get('rejected_facts', []))}"
+        )
+        stats = wake.get('kb_stats', {}) or {}
+        output.append(
+            f"Knowledge base after wake: {stats.get('facts', 0)} facts, "
+            f"{stats.get('entities', 0)} entities, "
+            f"{stats.get('anomalies', 0)} anomalies"
+        )
+        review = wake.get('review') or {}
+        if review.get('review'):
+            output.append("\n--- Reviewer notes (LLM) ---")
+            output.append(str(review.get('review'))[:800])
+        if wake.get('error'):
+            output.append(f"[!] {wake.get('error')}")
+
+        output.append("\n=== SLEEP PHASE (cold loop, LLMs OFF) ===")
+        output.append(f"LLM used: {sleep.get('llm_used')}")
+        for gen in sleep.get('generations', []) or []:
+            applied = gen.get('applied')
+            output.append(
+                f"Generation {gen.get('generation')}: {gen.get('candidates')} candidates, "
+                f"{gen.get('survivors')} survivors, best score {gen.get('best_score')}, "
+                f"applied: {applied if applied else 'none'}"
+            )
+
+        survivors = sleep.get('survivors', []) or []
+        output.append(f"\n--- New knowledge candidates ({len(survivors)}) ---")
+        if not survivors:
+            output.append("None: no mutation survived verification this cycle.")
+        for i, s in enumerate(survivors[:5], 1):
+            output.append(f"{i}. [{s.get('op')}] {s.get('description')} (score {s.get('score')})")
+            for anomaly in (s.get('resolved') or [])[:2]:
+                output.append(f"   explains anomaly: {anomaly}")
+
+        contradictions = sleep.get('contradictions', []) or []
+        output.append(f"\n--- Hidden contradictions ({len(contradictions)}) ---")
+        if not contradictions:
+            output.append("None found.")
+        for c in contradictions[:5]:
+            output.append(f"- {c.get('description')}")
+
+        compression = sleep.get('compression', {}) or {}
+        output.append("\n--- Ontology refactoring ---")
+        output.append(
+            f"Redundant facts removed: {compression.get('removed', 0)} "
+            f"({compression.get('facts_before', 0)} -> {compression.get('facts_after', 0)})"
+        )
+
+        code_mutations = sleep.get('code_mutations') or {}
+        if code_mutations:
+            output.append("\n--- Code mutation testing (compiled) ---")
+            output.append(code_mutations.get('mutation_summary', ''))
+            output.append(code_mutations.get('mutation_findings', ''))
+
+        output.append("\n=== DECOMPILATION (human language) ===")
+        output.append(decompiled.get('text', 'No decompilation available'))
+        output.append("")
+        output.append(self.separator)
+        return "\n".join(output)
+
+    def display_wake_sleep(self, report: Dict[str, Any]) -> None:
+        """Вывод отчёта wake-sleep в консоль"""
+        formatted = self.format_wake_sleep(report)
+        for line in formatted.split('\n'):
+            try:
+                print(line)
+            except UnicodeEncodeError:
+                print(line.encode('ascii', 'ignore').decode('ascii'))
+
     def save_to_file(self, content: str, filename: str) -> None:
         """Сохранение результатов в файл"""
         try:

@@ -9,6 +9,7 @@ from ContextBuilder import ContextBuilder
 from ModelProcessor import ModelProcessor, iter_dotenv_candidates
 from ResultFormatter import ResultFormatter
 from UIInput import UIInput
+from WakeSleepEngine import WakeSleepEngine
 
 
 logging.basicConfig(
@@ -78,13 +79,19 @@ class ProjectAnalyzer:
 
         return config
 
-    def analyze_project_sequential(self, project_dir: str) -> Dict[str, Any]:
+    def _prepare_processor(self, project_dir: str, test_command: str = None) -> None:
+        """Point the model processor at the project (for mutation execution)."""
+        self.model_processor.project_dir = project_dir
+        self.model_processor.test_command = test_command
+
+    def analyze_project_sequential(self, project_dir: str, test_command: str = None) -> Dict[str, Any]:
         """Analyze project using sequential model processing"""
         logger.info(f"[*] Analyzing project sequentially: {project_dir}")
-        
+
         # Build project context
         logger.info("[*] Building project context...")
         project_context = self.context_builder.build_prompt_context(project_dir)
+        self._prepare_processor(project_dir, test_command)
         
         # Process with models sequentially
         logger.info("[*] Processing with models sequentially...")
@@ -100,14 +107,15 @@ class ProjectAnalyzer:
             "project_dir": project_dir
         }
 
-    async def analyze_project_parallel(self, project_dir: str) -> Dict[str, Any]:
+    async def analyze_project_parallel(self, project_dir: str, test_command: str = None) -> Dict[str, Any]:
         """Analyze project using parallel model processing"""
         logger.info(f"[*] Analyzing project in parallel: {project_dir}")
-        
+
         # Build project context
         logger.info("[*] Building project context...")
         project_context = self.context_builder.build_prompt_context(project_dir)
-        
+        self._prepare_processor(project_dir, test_command)
+
         # Process with models in parallel
         logger.info("[*] Processing with models in parallel...")
         results = await self.model_processor.process_with_models_parallel(project_context)
@@ -122,15 +130,17 @@ class ProjectAnalyzer:
             "project_dir": project_dir
         }
 
-    def code_review(self, project_dir: str, analysis_results: list = None) -> Dict[str, Any]:
+    def code_review(self, project_dir: str, analysis_results: list = None,
+                    test_command: str = None) -> Dict[str, Any]:
         """Generate code review for the project"""
         logger.info(f"[*] Generating code review: {project_dir}")
-        
+
         # Build project context
         if not analysis_results:
             logger.info("[*] Building project context...")
             project_context = self.context_builder.build_prompt_context(project_dir)
-            
+            self._prepare_processor(project_dir, test_command)
+
             # First run analysis if not provided
             logger.info("[*] Running initial analysis...")
             analysis_results = self.model_processor.process_with_models_sequential(project_context)
@@ -158,6 +168,39 @@ class ProjectAnalyzer:
             "project_dir": project_dir
         }
 
+    def run_wake_sleep(self, project_dir: str, test_command: str = None,
+                       generations: int = 3) -> Dict[str, Any]:
+        """Run the two-loop wake-sleep cycle (LLM hot loop + LLM-off cold loop)."""
+        logger.info(f"[*] Running WAKE-SLEEP cycle: {project_dir}")
+        self._prepare_processor(project_dir, test_command)
+
+        engine = WakeSleepEngine(self.context_builder, self.model_processor,
+                                 generations=generations)
+
+        logger.info("[*] WAKE phase (hot loop: LLMs on)...")
+        wake = engine.wake(project_dir)
+
+        logger.info("[*] Building project context for the cold loop...")
+        project_context = self.context_builder.build_prompt_context(project_dir)
+
+        logger.info("[*] SLEEP phase (cold loop: LLMs off)...")
+        sleep = engine.sleep(project_context, project_dir=project_dir,
+                             test_command=test_command)
+
+        logger.info("[*] Decompiling results into human language...")
+        decompiled = engine.decompile(wake, sleep)
+
+        report = {
+            "mode": "wake_sleep",
+            "project_dir": project_dir,
+            "wake": wake,
+            "sleep": sleep,
+            "decompiled": decompiled,
+            "status": "success",
+        }
+        self.formatter.display_wake_sleep(report)
+        return report
+
     def save_results(self, results: Dict[str, Any], output_dir: str = ".") -> None:
         """Save analysis results to files"""
         output_path = Path(output_dir)
@@ -175,6 +218,12 @@ class ProjectAnalyzer:
             text_file = output_path / f"{project_name}_code_review_{timestamp}.txt"
             json_file = output_path / f"{project_name}_code_review_{timestamp}.json"
             content = self.formatter.format_code_review(results.get('review', {}))
+            self.formatter.save_to_file(content, str(text_file))
+            self.formatter.save_json(results, str(json_file))
+        elif mode == "wake_sleep":
+            text_file = output_path / f"{project_name}_wake_sleep_{timestamp}.txt"
+            json_file = output_path / f"{project_name}_wake_sleep_{timestamp}.json"
+            content = self.formatter.format_wake_sleep(results)
             self.formatter.save_to_file(content, str(text_file))
             self.formatter.save_json(results, str(json_file))
         else:
@@ -243,13 +292,28 @@ def main():
                 "status": "success"
             }
 
+        def generate_structured_knowledge(self, project_data: str):
+            return {"status": "success", "model": "mock-model", "facts": [], "raw": "mock"}
+
+        def review_structured_knowledge(self, project_data: str, accepted_facts):
+            return {"status": "success", "model": "mock-model",
+                    "review": "Mock reviewer: generated facts accepted."}
+
+        def decompile_knowledge(self, wake_report, sleep_report):
+            return {"status": "success", "model": "mock-model", "llm_used": True,
+                    "text": "Mock decompilation: sleep-cycle findings are stable."}
+
     parser = argparse.ArgumentParser(description='Project Analyzer using Selectel Token Factory AI Models')
     parser.add_argument('project_dir', nargs='?', default='.', help='Path to project directory to analyze (default: current directory)')
-    parser.add_argument('--mode', choices=['sequential', 'parallel', 'review'], default='sequential',
+    parser.add_argument('--mode', choices=['sequential', 'parallel', 'review', 'wake-sleep'], default='sequential',
                        help='Analysis mode')
     parser.add_argument('--output', default='.', help='Output directory for results')
     parser.add_argument('--config', default='config.json', help='Path to config file')
     parser.add_argument('--dry-run', action='store_true', help='Run without external API calls (mock)')
+    parser.add_argument('--test-command', default=None,
+                       help='Test command executed against mutants (e.g. "python -m unittest discover -s tests")')
+    parser.add_argument('--generations', type=int, default=3,
+                       help='Number of sleep generations in wake-sleep mode (default: 3)')
 
     args = parser.parse_args()
 
@@ -268,13 +332,18 @@ def main():
         # Run analysis based on mode
         if args.mode == 'sequential':
             logger.info("[*] Running in SEQUENTIAL mode")
-            results = analyzer.analyze_project_sequential(args.project_dir)
+            results = analyzer.analyze_project_sequential(args.project_dir, args.test_command)
         elif args.mode == 'parallel':
             logger.info("[*] Running in PARALLEL mode")
-            results = asyncio.run(analyzer.analyze_project_parallel(args.project_dir))
+            results = asyncio.run(analyzer.analyze_project_parallel(args.project_dir, args.test_command))
         elif args.mode == 'review':
             logger.info("[*] Running in CODE REVIEW mode")
-            results = analyzer.code_review(args.project_dir)
+            results = analyzer.code_review(args.project_dir, test_command=args.test_command)
+        elif args.mode == 'wake-sleep':
+            logger.info("[*] Running in WAKE-SLEEP mode")
+            results = analyzer.run_wake_sleep(args.project_dir,
+                                              test_command=args.test_command,
+                                              generations=args.generations)
 
         # Save results
         analyzer.save_results(results, args.output)

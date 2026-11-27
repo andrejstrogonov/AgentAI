@@ -1,0 +1,617 @@
+{
+  "experiment": "code_mutation_testing",
+  "executed": false,
+  "test_command": null,
+  "mutation_summary": "Generated 52 mutants; 52 compiled successfully. Execution skipped: no test command supplied (mutants are compile-verified only).",
+  "total_mutants": 52,
+  "valid_mutants": 52,
+  "executed_mutants": 0,
+  "killed_mutants": 0,
+  "survived_mutants": 0,
+  "mutation_score": null,
+  "by_operator": {
+    "cmp_flip": {
+      "generated": 9,
+      "compiled": 9,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    },
+    "cmp_boundary": {
+      "generated": 5,
+      "compiled": 5,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    },
+    "binop_swap": {
+      "generated": 7,
+      "compiled": 7,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    },
+    "not_removal": {
+      "generated": 2,
+      "compiled": 2,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    },
+    "if_negation": {
+      "generated": 11,
+      "compiled": 11,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    },
+    "stmt_deletion": {
+      "generated": 12,
+      "compiled": 12,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    },
+    "bool_swap": {
+      "generated": 6,
+      "compiled": 6,
+      "executed": 0,
+      "killed": 0,
+      "survived": 0
+    }
+  },
+  "by_file": {
+    "ContextBuilder.py": {
+      "mutants": 11,
+      "killed": 0,
+      "survived": 0
+    },
+    "ProjectAnalyzer.py": {
+      "mutants": 9,
+      "killed": 0,
+      "survived": 0
+    },
+    "QualityEngine.py": {
+      "mutants": 11,
+      "killed": 0,
+      "survived": 0
+    },
+    "ResultFormatter.py": {
+      "mutants": 9,
+      "killed": 0,
+      "survived": 0
+    },
+    "pyqt_demo.py": {
+      "mutants": 7,
+      "killed": 0,
+      "survived": 0
+    },
+    "tests\\test_quality_engine.py": {
+      "mutants": 5,
+      "killed": 0,
+      "survived": 0
+    }
+  },
+  "mutants": [
+    {
+      "file": "ContextBuilder.py",
+      "line": 91,
+      "operator": "cmp_flip",
+      "change": "Eq -> NotEq (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M1"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 114,
+      "operator": "cmp_flip",
+      "change": "Gt -> Lt (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M2"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 114,
+      "operator": "cmp_boundary",
+      "change": "Gt -> GtE (boundary change)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M3"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 20,
+      "operator": "binop_swap",
+      "change": "Mult -> Div (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M4"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 91,
+      "operator": "binop_swap",
+      "change": "Sub -> Add (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M5"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 26,
+      "operator": "not_removal",
+      "change": "removed 'not' negation",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M6"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 64,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M7"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 66,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M8"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 9,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 9",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M9"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 10,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 10",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M10"
+    },
+    {
+      "file": "ContextBuilder.py",
+      "line": 15,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 15",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M11"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 28,
+      "operator": "cmp_flip",
+      "change": "Eq -> NotEq (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M12"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 64,
+      "operator": "cmp_flip",
+      "change": "Eq -> NotEq (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M13"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 28,
+      "operator": "binop_swap",
+      "change": "Sub -> Add (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M14"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 35,
+      "operator": "binop_swap",
+      "change": "Add -> Sub (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M15"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 30,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M16"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 33,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M17"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 10,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 10",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M18"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 11,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 11",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M19"
+    },
+    {
+      "file": "ProjectAnalyzer.py",
+      "line": 12,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 12",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M20"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 49,
+      "operator": "cmp_flip",
+      "change": "Lt -> Gt (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M21"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 70,
+      "operator": "cmp_flip",
+      "change": "GtE -> LtE (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M22"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 49,
+      "operator": "cmp_boundary",
+      "change": "Lt -> LtE (boundary change)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M23"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 70,
+      "operator": "cmp_boundary",
+      "change": "GtE -> Gt (boundary change)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M24"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 14,
+      "operator": "bool_swap",
+      "change": "Or -> And (boolean swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M25"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 28,
+      "operator": "bool_swap",
+      "change": "Or -> And (boolean swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M26"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 53,
+      "operator": "binop_swap",
+      "change": "Add -> Sub (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M27"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 93,
+      "operator": "binop_swap",
+      "change": "Add -> Sub (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M28"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 40,
+      "operator": "not_removal",
+      "change": "removed 'not' negation",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M29"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 72,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M30"
+    },
+    {
+      "file": "QualityEngine.py",
+      "line": 74,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M31"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 21,
+      "operator": "cmp_flip",
+      "change": "Eq -> NotEq (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M32"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 24,
+      "operator": "cmp_flip",
+      "change": "Gt -> Lt (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M33"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 24,
+      "operator": "cmp_boundary",
+      "change": "Gt -> GtE (boundary change)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M34"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 51,
+      "operator": "cmp_boundary",
+      "change": "Gt -> GtE (boundary change)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M35"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 21,
+      "operator": "bool_swap",
+      "change": "And -> Or (boolean swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M36"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 49,
+      "operator": "bool_swap",
+      "change": "And -> Or (boolean swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M37"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 8,
+      "operator": "binop_swap",
+      "change": "Mult -> Div (arithmetic swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M38"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 21,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M39"
+    },
+    {
+      "file": "ResultFormatter.py",
+      "line": 24,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M40"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 41,
+      "operator": "bool_swap",
+      "change": "Or -> And (boolean swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M41"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 49,
+      "operator": "bool_swap",
+      "change": "Or -> And (boolean swap)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M42"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 31,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M43"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 34,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M44"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 23,
+      "operator": "stmt_deletion",
+      "change": "deleted Expr at line 23",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M45"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 24,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 24",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M46"
+    },
+    {
+      "file": "pyqt_demo.py",
+      "line": 25,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 25",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M47"
+    },
+    {
+      "file": "tests\\test_quality_engine.py",
+      "line": 63,
+      "operator": "cmp_flip",
+      "change": "Eq -> NotEq (relational flip)",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M48"
+    },
+    {
+      "file": "tests\\test_quality_engine.py",
+      "line": 63,
+      "operator": "if_negation",
+      "change": "negated 'if' condition",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M49"
+    },
+    {
+      "file": "tests\\test_quality_engine.py",
+      "line": 11,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 11",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M50"
+    },
+    {
+      "file": "tests\\test_quality_engine.py",
+      "line": 12,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 12",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M51"
+    },
+    {
+      "file": "tests\\test_quality_engine.py",
+      "line": 20,
+      "operator": "stmt_deletion",
+      "change": "deleted Assign at line 20",
+      "compiled": true,
+      "executed": false,
+      "killed": null,
+      "id": "M52"
+    }
+  ]
+}
