@@ -13,12 +13,13 @@
 
 ### Шаг 1: Установка зависимостей
 ```bash
-pip install anthropic
+pip install openai
 ```
 
-### Шаг 2: Установка API ключа (PowerShell)
+### Шаг 2: Установка API ключа Selectel Token Factory (PowerShell)
 ```powershell
-$env:ANTHROPIC_API_KEY='sk-LgqiRR4lfipwfWA6vrs4xJvZOiEzYpsW'
+# Ключ создаётся в: https://my.selectel.ru/ml/default/token-factory
+$env:SELECTEL_API_KEY='your_selectel_key'
 ```
 
 ### Шаг 3: Запуск одного из трёх режимов
@@ -95,7 +96,7 @@ code_review_code_review.json  ← Структурированный JSON
 
 ### Пример 1: Анализ текущей папки параллельно
 ```bash
-$env:ANTHROPIC_API_KEY='sk-...'
+$env:SELECTEL_API_KEY='sk-...'
 cd python; python main.py . --mode parallel
 ```
 
@@ -153,16 +154,17 @@ cd python; python main.py . --mode sequential
 Файл `config.json`:
 ```json
 {
-    "base_url": "https://api.proxyapi.ru/anthropic",
-    "models": ["claude-sonnet-4-6", "claude-opus-4-1"],
+    "base_url": "https://api.tf.selcloud.ru/v1",
+    "models": ["qwen3.8-27b", "deepseek-v4-flash"],
     "max_tokens": 4096,
-    "temperature": 0.2
+    "temperature": 0.2,
+    "reasoning_effort": "low"
 }
 ```
 
 **Переменная окружения:**
 ```
-ANTHROPIC_API_KEY=sk-...
+SELECTEL_API_KEY=sk-...
 ```
 
 ---
@@ -192,8 +194,8 @@ ANTHROPIC_API_KEY=sk-...
    - Теперь: Один метод `_build_unified_prompt()`
 
 2. **Параллельная обработка**
-   - Раньше: Только последовательно
-   - Теперь: AsyncAnthropic для параллельного выполнения
+    - Раньше: Только последовательно
+    - Теперь: AsyncOpenAI (Selectel Token Factory) для параллельного выполнения
 
 3. **Безопасность**
    - Раньше: API ключ в config.json
@@ -237,20 +239,20 @@ ANTHROPIC_API_KEY=sk-...
 ### Вариант 1: Быстрый старт (30 секунд)
 ```bash
 # 1. Установить зависимости
-pip install anthropic
+pip install openai
 
 # 2. Запустить параллельный анализ (БЫСТРО!)
-$env:ANTHROPIC_API_KEY='sk-...'
+$env:SELECTEL_API_KEY='sk-...'
 cd python; python main.py . --mode parallel
 ```
 
 ### Вариант 2: Полный анализ с Code Review
 ```bash
 # 1. Установить зависимости
-pip install anthropic
+pip install openai
 
 # 2. Запустить code review
-$env:ANTHROPIC_API_KEY='sk-...'
+$env:SELECTEL_API_KEY='sk-...'
 cd python; python main.py . --mode review
 ```
 
@@ -271,7 +273,7 @@ A: Используйте `--mode parallel` - он в 2 раза быстрее!
 A: В файлах `analysis_*.txt` и `*.json` в текущей папке
 
 **Q: API ключ не работает?**  
-A: Убедитесь, что установлена переменная окружения `ANTHROPIC_API_KEY`
+A: Убедитесь, что установлена переменная окружения `SELECTEL_API_KEY` (ключ Selectel Token Factory, см. `.env.selectel`)
 
 **Q: Как анализировать другой проект?**  
 A: `cd python; python main.py /path/to/project --mode parallel`
@@ -287,7 +289,7 @@ A: `cd python; python main.py . --mode parallel --output ./results`
 
 **Начните с:**
 ```bash
-$env:ANTHROPIC_API_KEY='your_key'
+$env:SELECTEL_API_KEY='your_key'
 cd python; python main.py . --mode parallel
 ```
 

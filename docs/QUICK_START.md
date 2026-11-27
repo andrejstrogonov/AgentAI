@@ -4,13 +4,14 @@
 
 ```bash
 # 1. Install dependencies
-pip install anthropic
+pip install openai
 
-# 2. Set API key (Windows PowerShell)
-$env:ANTHROPIC_API_KEY='your_key_here'
+# 2. Set Selectel Token Factory API key (Windows PowerShell)
+#    Key: https://my.selectel.ru/ml/default/token-factory
+$env:SELECTEL_API_KEY='your_key_here'
 
-# Or create .env file
-echo "ANTHROPIC_API_KEY=your_key_here" > .env
+# Or create .env / .env.selectel file
+echo "SELECTEL_API_KEY=your_key_here" > .env
 ```
 
 ## Usage Examples
@@ -75,7 +76,7 @@ AgentAI/
 ├── ResultFormatter.py   ← Formats and displays results
 ├── UIInput.py          ← User interface helpers
 ├── config.json         ← Configuration (models, API URL)
-├── .env                ← API key (not in repo)
+├── .env / .env.selectel ← API key (not in repo)
 └── .env.example        ← Template for .env
 ```
 
@@ -117,21 +118,21 @@ AgentAI/
 Edit `config.json`:
 ```json
 {
-    "base_url": "https://api.proxyapi.ru/anthropic",
-    "models": ["claude-sonnet-4-6", "claude-opus-4-1"],
+    "base_url": "https://api.tf.selcloud.ru/v1",
+    "models": ["qwen3.8-27b", "deepseek-v4-flash"],
     "max_tokens": 4096,
-    "temperature": 0.2
+    "temperature": 0.2,
+    "reasoning_effort": "low"
 }
 ```
+
+`reasoning_effort` limits the internal reasoning of reasoning models (qwen3.8-27b, deepseek) so that the final answer fits within `max_tokens`.
 
 ## Environment Variables
 
 ```bash
 # Required
-ANTHROPIC_API_KEY=sk-...
-
-# Optional
-ANTHROPIC_API_URL=https://api.proxyapi.ru/anthropic
+SELECTEL_API_KEY=sk-...
 ```
 
 ## Output Files
@@ -164,13 +165,16 @@ Options:
 
 **Q: API key not found**
 ```bash
-# Set environment variable
-$env:ANTHROPIC_API_KEY='your_key'
+# Set environment variable (Selectel Token Factory key)
+$env:SELECTEL_API_KEY='your_key'
 ```
 
 **Q: Model not supported**
-- Check config.json models match your API provider
-- Check ProxyAPI supported models list
+- Check config.json models match your Selectel account
+- Check the model catalog: Selectel panel (Products → Token Factory → Model catalog) or `GET https://api.tf.selcloud.ru/v1/models`
+
+**Q: Empty response / answer cut off**
+- Lower `reasoning_effort` (e.g. `"low"`) or raise `max_tokens` in config.json
 
 **Q: Large project causes memory issues**
 - Increase `max_file_size` in ContextBuilder

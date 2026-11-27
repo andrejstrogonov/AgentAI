@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Dict, Any
 
 from ContextBuilder import ContextBuilder
-from ModelProcessor import ModelProcessor
+from ModelProcessor import ModelProcessor, iter_dotenv_candidates
 from ResultFormatter import ResultFormatter
 from UIInput import UIInput
 
@@ -31,7 +31,7 @@ class ProjectAnalyzer:
 
         Tries the provided path first, then searches parent directories (cwd and
         script location). If no config file is found, falls back to sensible
-        defaults and continues. The ANTHROPIC_API_KEY environment variable is
+        defaults and continues. The SELECTEL_API_KEY environment variable is
         loaded if present; otherwise a warning is logged and api_key is left
         unset (None).
         """
@@ -59,20 +59,21 @@ class ProjectAnalyzer:
                 raise
         else:
             logger.warning(f"Config file '{config_path}' not found. Using defaults.")
-            # Defaults mirror the repository's example config
+            # Defaults mirror the repository's example config (Selectel Token Factory)
             config = {
-                "base_url": None,
-                "models": ["claude-sonnet-4-6", "claude-opus-4-1"],
+                "base_url": "https://api.tf.selcloud.ru/v1",
+                "models": ["qwen3.8-27b", "deepseek-v4-flash"],
                 "max_tokens": 4096,
-                "temperature": 0.2
+                "temperature": 0.2,
+                "reasoning_effort": "low"
             }
 
         # Load API key from environment variable if present
-        api_key = os.getenv('ANTHROPIC_API_KEY')
+        api_key = os.getenv('SELECTEL_API_KEY') or os.getenv('ANTHROPIC_API_KEY')
         if api_key:
             config['api_key'] = api_key
         else:
-            logger.warning("ANTHROPIC_API_KEY environment variable not set. API calls will fail unless provided.")
+            logger.warning("SELECTEL_API_KEY environment variable not set. API calls will fail unless provided.")
             config.setdefault('api_key', None)
 
         return config
@@ -189,26 +190,26 @@ def main():
     import argparse
 
     def load_dotenv_if_present():
-        """Load a simple .env file from cwd and script dir into os.environ."""
-        for base in (Path.cwd(), Path(__file__).resolve().parent):
-            dotenv = base / '.env'
-            if dotenv.exists():
-                try:
-                    with open(dotenv, 'r', encoding='utf-8') as f:
-                        for line in f:
-                            line = line.strip()
-                            if not line or line.startswith('#'):
-                                continue
-                            if '=' not in line:
-                                continue
-                            k, v = line.split('=', 1)
-                            k = k.strip()
-                            v = v.strip().strip('"').strip("'")
-                            if k:
-                                os.environ.setdefault(k, v)
-                                logger.info(f"Loaded env var from {dotenv}: {k}=***")
-                except Exception as e:
-                    logger.warning(f"Failed to read {dotenv}: {e}")
+        """Load simple .env / .env.selectel files (cwd/script dir and parents) into os.environ."""
+        for dotenv in iter_dotenv_candidates():
+            if not dotenv.exists():
+                continue
+            try:
+                with open(dotenv, 'r', encoding='utf-8') as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith('#'):
+                            continue
+                        if '=' not in line:
+                            continue
+                        k, v = line.split('=', 1)
+                        k = k.strip()
+                        v = v.strip().strip('"').strip("'")
+                        if k:
+                            os.environ.setdefault(k, v)
+                            logger.info(f"Loaded env var from {dotenv}: {k}=***")
+            except Exception as e:
+                logger.warning(f"Failed to read {dotenv}: {e}")
 
     # Minimal mock to run pipeline without external API calls
     class MockModelProcessor:
@@ -242,7 +243,7 @@ def main():
                 "status": "success"
             }
 
-    parser = argparse.ArgumentParser(description='Project Analyzer using Claude AI Models')
+    parser = argparse.ArgumentParser(description='Project Analyzer using Selectel Token Factory AI Models')
     parser.add_argument('project_dir', nargs='?', default='.', help='Path to project directory to analyze (default: current directory)')
     parser.add_argument('--mode', choices=['sequential', 'parallel', 'review'], default='sequential',
                        help='Analysis mode')

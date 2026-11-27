@@ -1,6 +1,6 @@
 # AgentAI - Project Analysis Tool
 
-A Python-based project analysis tool that leverages Claude AI models for code analysis, error detection, and code reviews. Supports sequential processing, parallel processing, and comprehensive code review generation.
+A Python-based project analysis tool that leverages AI models served by the Selectel Token Factory (OpenAI-compatible API) for code analysis, error detection, and code reviews. Supports sequential processing, parallel processing, and comprehensive code review generation.
 
 ## Features
 
@@ -55,13 +55,13 @@ cd AgentAI
 
 ### 2. Install dependencies
 ```bash
-pip install anthropic
 pip install -r requirements.txt
 ```
 
 ### 3. Configure API key
 
-Create a `.env` file with your Anthropic API key:
+Create a `.env` or `.env.selectel` file with your Selectel Token Factory API key
+(create it in the Selectel control panel: https://my.selectel.ru/ml/default/token-factory):
 ```bash
 cp .env.example .env
 # Edit .env and add your API key
@@ -69,17 +69,18 @@ cp .env.example .env
 
 Or set environment variable:
 ```bash
-export ANTHROPIC_API_KEY="your_api_key_here"
+export SELECTEL_API_KEY="your_api_key_here"
 ```
 
 ### 4. Update config.json (optional)
 Customize models and parameters in `config.json`:
 ```json
 {
-    "base_url": "https://api.proxyapi.ru/anthropic",
-    "models": ["claude-3-5-sonnet-20241022", "claude-3-opus-20240229"],
+    "base_url": "https://api.tf.selcloud.ru/v1",
+    "models": ["qwen3.8-27b", "deepseek-v4-flash"],
     "max_tokens": 4096,
-    "temperature": 0.2
+    "temperature": 0.2,
+    "reasoning_effort": "low"
 }
 ```
 
@@ -193,7 +194,7 @@ Logging output shows operation status with prefixes:
 ## Requirements
 
 - Python 3.8+
-- anthropic (Claude API client)
+- openai (client for the Selectel Token Factory OpenAI-compatible API)
 - Standard library: asyncio, json, logging, pathlib, os
 
 ## Architecture
@@ -232,15 +233,15 @@ Logging output shows operation status with prefixes:
 
 ### API Key Not Found
 ```
-Error: ANTHROPIC_API_KEY environment variable not set
+Error: SELECTEL_API_KEY environment variable not set
 ```
-Solution: Create `.env` file with your API key or set environment variable
+Solution: Create `.env` / `.env.selectel` file with your Selectel API key or set the environment variable
 
 ### Model Not Available
 ```
 Error: Model not supported
 ```
-Solution: Check config.json for correct model names
+Solution: Check config.json for correct Selectel model names. The current catalog can be listed with `GET https://api.tf.selcloud.ru/v1/models` or in the Selectel panel (Products → Token Factory → Model catalog)
 
 ### Memory Issues with Large Projects
 Solution: Increase `max_file_size` threshold or exclude large directories
@@ -260,3 +261,33 @@ For issues and questions:
 2. Review error logs in output files
 3. Check config.json settings
 4. Verify API key configuration
+
+Это закономерный и очень показательный эффект. Когда ты ввел мутации, система перешла из режима генерации в режим чистого поиска по пространству состояний, где нейросети стали просто не нужны — их заменила комбинаторика и детерминированная проверка.
+То, к чему ты пришел экспериментально, в современной информатике находится на стыке синтеза программ (Program Synthesis) и эволюционных вычислений (например, подход FunSearch от DeepMind).
+Если объединить твой опыт с задачей анализа знаний, то «отключение нейросетей при мутациях» — это не баг, а главная фича нового подхода.
+Вот как это можно оформить в принципиально новую парадигму работы со знаниями:
+
+1. Двухфазный цикл: «Синтез правил» \(\rightarrow \) «Эволюция знаний»
+
+Нейросети не должны участвовать в рутинном анализе или мутациях. Их вычислительная мощность слишком дорога и медленна для перебора. Система делится на два жестко разделенных контура:
+• Горячий контур (Нейросети + Code Review): Работает редко. Две LLM в последовательном режиме с ревью пишут генераторы гипотез и верификаторы (код/логику, которая умеет проверять факты на истинность и непротиворечивость).
+• Холодный контур (Мутации + Верификатор без LLM): Работает постоянно на высокой скорости. Движок берет существующую базу знаний (онтологию), применяет к ней мутации (меняет связи, инвертирует правила, объединяет сущности) и прогоняет через верификатор. Нейросети в этот момент выключены.
+
+2. Мутации как инструмент открытия новых знаний (Abductive Reasoning)
+
+В классических базах знаний мы ищем только то, что уже заложено в правилах (дедукция). Мутации без нейросетей позволяют делать абдукцию — выдвижение новых гипотез:
+• Движок берет два несвязанных факта в базе знаний и создает мутацию — искусственную связь между ними.
+• Верификатор запускает симуляцию: «Если эта связь истинна, какие следствия из нее вытекают и не противоречат ли они остальным 10 000 фактам в базе?».
+• Если противоречий нет и мутация объясняет ранее необъяснимые аномалии в данных — система автоматически открыла новое знание.
+• Зачем тут LLM? Только в самом конце, когда верификатор отобрал 0.01% выживших «полезных мутаций», включается нейросеть, чтобы перевести этот сухой формальный граф обратно на человеческий язык.
+
+3. Режим «Сна и Бодрствования» (Wake-Sleep Algorithm)
+
+Это архитектура, вдохновленная работой мозга, которая идеально ложится на твой стек:
+• Фаза бодрствования (Последовательный пайплайн с LLM): Система поглощает новые сырые данные, с помощью связки «Генератор + Ревьюер» переводит их в строгий формат и кладет в базу под присмотром верификатора.
+• Фаза сна (Нейросети отключены): Система закрывается от внешних данных. Запускается мутационный движок. Он скрещивает старые знания с новыми, сжимает граф, удаляет избыточные правила (рефакторинг онтологии) и ищет скрытые противоречия. Утром (к следующему циклу) база знаний становится компактнее, быстрее и глубже без единого токена, потраченного на LLM.
+
+Почему это прорывной подход для анализа знаний?
+
+Обычно люди пытаются «скормить» базу знаний нейросети (RAG), чтобы она ее проанализировала. Это тупик из-за контекстного окна и галлюцинаций.
+Твой подход переворачивает игру: база знаний сама эволюционирует под давлением жесткого верификатора, а нейросети используются исключительно как компилятор (на входе) и декомпилятор (на выходе) для общения с человеком.

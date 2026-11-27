@@ -1,0 +1,17 @@
+Base URL: https://api.tf.selcloud.ru/v1
+curl https://api.tf.selcloud.ru/v1/chat/completions \
+-H "Authorization: Bearer ${API_TOKEN}" \
+-H "Content-Type: application/json" \
+-d '{
+    "model": "${MODEL_SLUG}",
+    "messages": [
+      {
+        "role": "developer",
+        "content": "You are a helpful assistant."
+      },
+      {
+        "role": "user",
+        "content": "Hello!"
+      }
+    ]
+}'

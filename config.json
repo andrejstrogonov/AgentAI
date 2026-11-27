@@ -1,7 +1,8 @@
 {
-    "base_url": "https://api.proxyapi.ru/anthropic",
-    "models": ["claude-sonnet-4-6", "claude-opus-4-1"],
+    "base_url": "https://api.tf.selcloud.ru/v1",
+    "models": ["qwen3.8-27b", "deepseek-v4-flash"],
     "max_tokens": 4096,
     "temperature": 0.2,
-    "note": "API key should be set in environment variable ANTHROPIC_API_KEY"
+    "reasoning_effort": "low",
+    "note": "Selectel Token Factory API. API key should be set in environment variable SELECTEL_API_KEY (see .env.selectel). reasoning_effort limits internal reasoning of reasoning models so the final answer fits max_tokens."
 }
