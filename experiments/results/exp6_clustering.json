@@ -1,0 +1,8499 @@
+{
+  "experiment": "fuzzy_clustering",
+  "params": {
+    "c": 3,
+    "m": 2.0,
+    "seed": 7,
+    "iters": 49,
+    "eps": 1e-06,
+    "significant_threshold": 0.3333333333333333
+  },
+  "metric_names": [
+    "loc",
+    "complexity",
+    "nesting",
+    "exceptions",
+    "calls",
+    "params",
+    "async",
+    "imports",
+    "mutants",
+    "mut_density"
+  ],
+  "n_units": 311,
+  "units": [
+    {
+      "name": "_cyclomatic",
+      "file": "ClusteringEngine.py",
+      "line": 43,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 5.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4134,
+        0.5709,
+        0.0157
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "_max_nesting",
+      "file": "ClusteringEngine.py",
+      "line": 55,
+      "metrics": {
+        "loc": 19.0,
+        "complexity": 6.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 11.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6637,
+        0.3255,
+        0.0108
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_distinct_imports",
+      "file": "ClusteringEngine.py",
+      "line": 76,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 6.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2423,
+        0.7488,
+        0.0089
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_collect_units",
+      "file": "ClusteringEngine.py",
+      "line": 87,
+      "metrics": {
+        "loc": 26.0,
+        "complexity": 8.0,
+        "nesting": 7.0,
+        "exceptions": 0.0,
+        "calls": 17.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7289,
+        0.2161,
+        0.0549
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_unit_metrics",
+      "file": "ClusteringEngine.py",
+      "line": 115,
+      "metrics": {
+        "loc": 30.0,
+        "complexity": 8.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 14.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3072,
+        0.6673,
+        0.0254
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "function_profiles",
+      "file": "ClusteringEngine.py",
+      "line": 147,
+      "metrics": {
+        "loc": 38.0,
+        "complexity": 12.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 20.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.9424,
+        0.0528,
+        0.0048
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "minmax_normalize",
+      "file": "ClusteringEngine.py",
+      "line": 187,
+      "metrics": {
+        "loc": 17.0,
+        "complexity": 6.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.295,
+        0.6963,
+        0.0087
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "fcm",
+      "file": "ClusteringEngine.py",
+      "line": 206,
+      "metrics": {
+        "loc": 60.0,
+        "complexity": 14.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 32.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7966,
+        0.161,
+        0.0425
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ClusteringEngine.__init__",
+      "file": "ClusteringEngine.py",
+      "line": 271,
+      "metrics": {
+        "loc": 15.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2023,
+        0.7654,
+        0.0323
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ClusteringEngine.run",
+      "file": "ClusteringEngine.py",
+      "line": 287,
+      "metrics": {
+        "loc": 41.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 18.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3853,
+        0.6033,
+        0.0114
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "ContextBuilder.__init__",
+      "file": "ContextBuilder.py",
+      "line": 8,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 4.0,
+        "mut_density": 0.3077
+      },
+      "membership": [
+        0.2824,
+        0.6242,
+        0.0934
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.build_project_context",
+      "file": "ContextBuilder.py",
+      "line": 22,
+      "metrics": {
+        "loc": 31.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 11.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 1.0,
+        "mut_density": 0.0323
+      },
+      "membership": [
+        0.6291,
+        0.3562,
+        0.0147
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "ContextBuilder.add_metadata",
+      "file": "ContextBuilder.py",
+      "line": 54,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0044,
+        0.9949,
+        0.0007
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder._detect_project_type",
+      "file": "ContextBuilder.py",
+      "line": 62,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 6.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 2.0,
+        "mut_density": 0.1538
+      },
+      "membership": [
+        0.1818,
+        0.8017,
+        0.0165
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.add_tree_structure",
+      "file": "ContextBuilder.py",
+      "line": 76,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0052,
+        0.9938,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder._generate_tree",
+      "file": "ContextBuilder.py",
+      "line": 80,
+      "metrics": {
+        "loc": 22.0,
+        "complexity": 7.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 8.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 2.0,
+        "mut_density": 0.0909
+      },
+      "membership": [
+        0.7645,
+        0.2187,
+        0.0169
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.add_file_contents",
+      "file": "ContextBuilder.py",
+      "line": 103,
+      "metrics": {
+        "loc": 24.0,
+        "complexity": 8.0,
+        "nesting": 4.0,
+        "exceptions": 2.0,
+        "calls": 10.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 2.0,
+        "mut_density": 0.0833
+      },
+      "membership": [
+        0.7874,
+        0.1667,
+        0.0459
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.add_dependencies",
+      "file": "ContextBuilder.py",
+      "line": 128,
+      "metrics": {
+        "loc": 22.0,
+        "complexity": 7.0,
+        "nesting": 2.0,
+        "exceptions": 2.0,
+        "calls": 17.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7641,
+        0.195,
+        0.0409
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.add_cicd_configs",
+      "file": "ContextBuilder.py",
+      "line": 151,
+      "metrics": {
+        "loc": 12.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0362,
+        0.9618,
+        0.002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.add_readme_and_license",
+      "file": "ContextBuilder.py",
+      "line": 164,
+      "metrics": {
+        "loc": 19.0,
+        "complexity": 7.0,
+        "nesting": 3.0,
+        "exceptions": 2.0,
+        "calls": 4.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7434,
+        0.2122,
+        0.0444
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.add_statistics",
+      "file": "ContextBuilder.py",
+      "line": 184,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0393,
+        0.9587,
+        0.002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ContextBuilder.build_prompt_context",
+      "file": "ContextBuilder.py",
+      "line": 194,
+      "metrics": {
+        "loc": 20.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0088,
+        0.9907,
+        0.0005
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WhenPredicate.matches",
+      "file": "dsl.py",
+      "line": 52,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 7.0,
+        "mut_density": 0.875
+      },
+      "membership": [
+        0.3746,
+        0.4001,
+        0.2253
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "WhenPredicate.describe",
+      "file": "dsl.py",
+      "line": 61,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0049,
+        0.9938,
+        0.0013
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "FitnessSpec.score",
+      "file": "dsl.py",
+      "line": 84,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0174,
+        0.9814,
+        0.0012
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "QualityDsl.recommendation_candidates",
+      "file": "dsl.py",
+      "line": 102,
+      "metrics": {
+        "loc": 21.0,
+        "complexity": 13.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 11.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 4.0,
+        "mut_density": 0.1905
+      },
+      "membership": [
+        0.5971,
+        0.3287,
+        0.0742
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "QualityDsl.fitness",
+      "file": "dsl.py",
+      "line": 124,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0013,
+        0.9983,
+        0.0003
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "QualityDsl.load",
+      "file": "dsl.py",
+      "line": 130,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0315,
+        0.967,
+        0.0015
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "QualityDsl.from_text",
+      "file": "dsl.py",
+      "line": 141,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0042,
+        0.9948,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_parse_predicate",
+      "file": "dsl.py",
+      "line": 147,
+      "metrics": {
+        "loc": 19.0,
+        "complexity": 8.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 10.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.8785,
+        0.1152,
+        0.0063
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "parse",
+      "file": "dsl.py",
+      "line": 168,
+      "metrics": {
+        "loc": 112.0,
+        "complexity": 41.0,
+        "nesting": 7.0,
+        "exceptions": 0.0,
+        "calls": 57.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 5.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6134,
+        0.2282,
+        0.1584
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_identity_features",
+      "file": "GraphNeuralNet.py",
+      "line": 35,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.002,
+        0.9978,
+        0.0002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_sigmoid",
+      "file": "GraphNeuralNet.py",
+      "line": 45,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0061,
+        0.9926,
+        0.0013
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_softmax",
+      "file": "GraphNeuralNet.py",
+      "line": 49,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0053,
+        0.9938,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_normalize_rows",
+      "file": "GraphNeuralNet.py",
+      "line": 56,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.006,
+        0.9927,
+        0.0012
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_backward_normalize",
+      "file": "GraphNeuralNet.py",
+      "line": 62,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0044,
+        0.9949,
+        0.0007
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "auc_score",
+      "file": "GraphNeuralNet.py",
+      "line": 71,
+      "metrics": {
+        "loc": 21.0,
+        "complexity": 8.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 10.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.504,
+        0.4888,
+        0.0072
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphNeuralNet.__init__",
+      "file": "GraphNeuralNet.py",
+      "line": 97,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 7.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2389,
+        0.7015,
+        0.0596
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._init_layer_params",
+      "file": "GraphNeuralNet.py",
+      "line": 111,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0495,
+        0.9466,
+        0.0039
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._ensure_type_params",
+      "file": "GraphNeuralNet.py",
+      "line": 128,
+      "metrics": {
+        "loc": 27.0,
+        "complexity": 8.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1387,
+        0.8565,
+        0.0047
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.forward",
+      "file": "GraphNeuralNet.py",
+      "line": 158,
+      "metrics": {
+        "loc": 12.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.005,
+        0.9946,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.normalized_adjacency",
+      "file": "GraphNeuralNet.py",
+      "line": 172,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.037,
+        0.9607,
+        0.0023
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._feature_matrix",
+      "file": "GraphNeuralNet.py",
+      "line": 184,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0013,
+        0.9984,
+        0.0002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.embeddings",
+      "file": "GraphNeuralNet.py",
+      "line": 191,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0015,
+        0.9983,
+        0.0003
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._sample_pairs",
+      "file": "GraphNeuralNet.py",
+      "line": 199,
+      "metrics": {
+        "loc": 55.0,
+        "complexity": 9.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 41.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7375,
+        0.2201,
+        0.0424
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.sample_negatives",
+      "file": "GraphNeuralNet.py",
+      "line": 217,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0725,
+        0.9243,
+        0.0033
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._pair_losses",
+      "file": "GraphNeuralNet.py",
+      "line": 255,
+      "metrics": {
+        "loc": 45.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 41.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.577,
+        0.357,
+        0.0661
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphNeuralNet._backward",
+      "file": "GraphNeuralNet.py",
+      "line": 301,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0071,
+        0.9923,
+        0.0006
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._update",
+      "file": "GraphNeuralNet.py",
+      "line": 318,
+      "metrics": {
+        "loc": 17.0,
+        "complexity": 10.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 11.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4808,
+        0.5001,
+        0.0191
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphNeuralNet.fit",
+      "file": "GraphNeuralNet.py",
+      "line": 336,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2211,
+        0.7628,
+        0.0161
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.continue_fitting",
+      "file": "GraphNeuralNet.py",
+      "line": 350,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.072,
+        0.9123,
+        0.0157
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._run_epochs",
+      "file": "GraphNeuralNet.py",
+      "line": 356,
+      "metrics": {
+        "loc": 70.0,
+        "complexity": 11.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 47.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6973,
+        0.2312,
+        0.0716
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._type_index",
+      "file": "GraphNeuralNet.py",
+      "line": 429,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2319,
+        0.7516,
+        0.0165
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._missing_score",
+      "file": "GraphNeuralNet.py",
+      "line": 436,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0244,
+        0.9695,
+        0.0061
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet._score_pair",
+      "file": "GraphNeuralNet.py",
+      "line": 439,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 12.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.307,
+        0.6613,
+        0.0318
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.score_fact",
+      "file": "GraphNeuralNet.py",
+      "line": 456,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0743,
+        0.9105,
+        0.0152
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.score_facts",
+      "file": "GraphNeuralNet.py",
+      "line": 463,
+      "metrics": {
+        "loc": 20.0,
+        "complexity": 8.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 11.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3842,
+        0.6064,
+        0.0095
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphNeuralNet.state",
+      "file": "GraphNeuralNet.py",
+      "line": 486,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0063,
+        0.9926,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.load_state",
+      "file": "GraphNeuralNet.py",
+      "line": 500,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 15.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0144,
+        0.9839,
+        0.0017
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphNeuralNet.report",
+      "file": "GraphNeuralNet.py",
+      "line": 516,
+      "metrics": {
+        "loc": 19.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0092,
+        0.9897,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "entity_label",
+      "file": "GraphStore.py",
+      "line": 18,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0293,
+        0.9682,
+        0.0025
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GEdge.key",
+      "file": "GraphStore.py",
+      "line": 43,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0068,
+        0.9917,
+        0.0015
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.__init__",
+      "file": "GraphStore.py",
+      "line": 50,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.002,
+        0.9977,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.upsert_node",
+      "file": "GraphStore.py",
+      "line": 61,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1313,
+        0.8622,
+        0.0065
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.upsert_edge",
+      "file": "GraphStore.py",
+      "line": 75,
+      "metrics": {
+        "loc": 18.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 12.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3837,
+        0.5844,
+        0.0319
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphStore.add_fact",
+      "file": "GraphStore.py",
+      "line": 94,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 12.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0073,
+        0.9919,
+        0.0008
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.remove_edge",
+      "file": "GraphStore.py",
+      "line": 104,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 6.0,
+        "nesting": 5.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6206,
+        0.3538,
+        0.0256
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphStore.get_node",
+      "file": "GraphStore.py",
+      "line": 118,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0022,
+        0.9974,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.get_nodes",
+      "file": "GraphStore.py",
+      "line": 121,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0011,
+        0.9988,
+        0.0001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.get_edges",
+      "file": "GraphStore.py",
+      "line": 127,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 9.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2416,
+        0.7477,
+        0.0107
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.neighbors",
+      "file": "GraphStore.py",
+      "line": 142,
+      "metrics": {
+        "loc": 15.0,
+        "complexity": 10.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.5281,
+        0.4584,
+        0.0136
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "GraphStore.has_edge",
+      "file": "GraphStore.py",
+      "line": 158,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1056,
+        0.8872,
+        0.0072
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.out_degree",
+      "file": "GraphStore.py",
+      "line": 166,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.002,
+        0.9977,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.in_degree",
+      "file": "GraphStore.py",
+      "line": 169,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.002,
+        0.9977,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.degree",
+      "file": "GraphStore.py",
+      "line": 172,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.002,
+        0.9977,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.path_between",
+      "file": "GraphStore.py",
+      "line": 175,
+      "metrics": {
+        "loc": 26.0,
+        "complexity": 11.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7649,
+        0.221,
+        0.0141
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.labels",
+      "file": "GraphStore.py",
+      "line": 204,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0061,
+        0.9926,
+        0.0013
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.edge_types",
+      "file": "GraphStore.py",
+      "line": 207,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0064,
+        0.9923,
+        0.0014
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.stats",
+      "file": "GraphStore.py",
+      "line": 210,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0085,
+        0.9903,
+        0.0012
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.node_order",
+      "file": "GraphStore.py",
+      "line": 227,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0064,
+        0.9923,
+        0.0014
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.feature_matrix",
+      "file": "GraphStore.py",
+      "line": 230,
+      "metrics": {
+        "loc": 23.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0691,
+        0.9274,
+        0.0035
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.adjacency",
+      "file": "GraphStore.py",
+      "line": 254,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0403,
+        0.9573,
+        0.0024
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.dump",
+      "file": "GraphStore.py",
+      "line": 270,
+      "metrics": {
+        "loc": 17.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0083,
+        0.9905,
+        0.0013
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.from_dict",
+      "file": "GraphStore.py",
+      "line": 289,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0179,
+        0.9812,
+        0.0009
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "GraphStore.from_knowledge_base",
+      "file": "GraphStore.py",
+      "line": 304,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0089,
+        0.9905,
+        0.0006
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "Verifier.check_fact",
+      "file": "KnowledgeBase.py",
+      "line": 59,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 14.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.5719,
+        0.4154,
+        0.0128
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "Verifier.contradictions",
+      "file": "KnowledgeBase.py",
+      "line": 77,
+      "metrics": {
+        "loc": 26.0,
+        "complexity": 11.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.5275,
+        0.4605,
+        0.012
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "KnowledgeBase.__init__",
+      "file": "KnowledgeBase.py",
+      "line": 108,
+      "metrics": {
+        "loc": 12.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0068,
+        0.9923,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase._register",
+      "file": "KnowledgeBase.py",
+      "line": 123,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0067,
+        0.9922,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.entities",
+      "file": "KnowledgeBase.py",
+      "line": 127,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0121,
+        0.9857,
+        0.0022
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase._next_id",
+      "file": "KnowledgeBase.py",
+      "line": 130,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0123,
+        0.9854,
+        0.0023
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.add_fact",
+      "file": "KnowledgeBase.py",
+      "line": 136,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0142,
+        0.9847,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.add_fact_raw",
+      "file": "KnowledgeBase.py",
+      "line": 145,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 10.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0537,
+        0.9405,
+        0.0058
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.defined_names",
+      "file": "KnowledgeBase.py",
+      "line": 162,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0423,
+        0.9545,
+        0.0032
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.module_of_entity",
+      "file": "KnowledgeBase.py",
+      "line": 169,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0508,
+        0.947,
+        0.0022
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.imported_modules",
+      "file": "KnowledgeBase.py",
+      "line": 181,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 6.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2141,
+        0.777,
+        0.0088
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.anomalies",
+      "file": "KnowledgeBase.py",
+      "line": 192,
+      "metrics": {
+        "loc": 43.0,
+        "complexity": 16.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 27.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7876,
+        0.1932,
+        0.0192
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase._find_import_cycles",
+      "file": "KnowledgeBase.py",
+      "line": 236,
+      "metrics": {
+        "loc": 27.0,
+        "complexity": 8.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 15.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2014,
+        0.7907,
+        0.0078
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.dfs",
+      "file": "KnowledgeBase.py",
+      "line": 244,
+      "metrics": {
+        "loc": 15.0,
+        "complexity": 6.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3431,
+        0.6491,
+        0.0079
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "KnowledgeBase.compress",
+      "file": "KnowledgeBase.py",
+      "line": 266,
+      "metrics": {
+        "loc": 33.0,
+        "complexity": 10.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3854,
+        0.6042,
+        0.0104
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "KnowledgeBase.implied",
+      "file": "KnowledgeBase.py",
+      "line": 282,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0406,
+        0.9567,
+        0.0027
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase._sync_entities",
+      "file": "KnowledgeBase.py",
+      "line": 300,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0131,
+        0.9855,
+        0.0014
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.stats",
+      "file": "KnowledgeBase.py",
+      "line": 309,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 4.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 12.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0297,
+        0.9673,
+        0.0029
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.to_dict",
+      "file": "KnowledgeBase.py",
+      "line": 324,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.019,
+        0.9794,
+        0.0016
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.from_dict",
+      "file": "KnowledgeBase.py",
+      "line": 340,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 11.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0159,
+        0.9831,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase.from_python",
+      "file": "KnowledgeBase.py",
+      "line": 355,
+      "metrics": {
+        "loc": 29.0,
+        "complexity": 9.0,
+        "nesting": 3.0,
+        "exceptions": 3.0,
+        "calls": 18.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6662,
+        0.241,
+        0.0928
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeBase._extract_file",
+      "file": "KnowledgeBase.py",
+      "line": 385,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.011,
+        0.9873,
+        0.0017
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.__init__",
+      "file": "KnowledgeBase.py",
+      "line": 392,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0332,
+        0.9612,
+        0.0056
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor._add",
+      "file": "KnowledgeBase.py",
+      "line": 398,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0067,
+        0.9922,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_Import",
+      "file": "KnowledgeBase.py",
+      "line": 401,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0561,
+        0.9416,
+        0.0022
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_ImportFrom",
+      "file": "KnowledgeBase.py",
+      "line": 415,
+      "metrics": {
+        "loc": 18.0,
+        "complexity": 9.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 12.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4912,
+        0.5005,
+        0.0083
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "_Extractor.visit_ClassDef",
+      "file": "KnowledgeBase.py",
+      "line": 434,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.006,
+        0.993,
+        0.0009
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_FunctionDef",
+      "file": "KnowledgeBase.py",
+      "line": 439,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0067,
+        0.9922,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_AsyncFunctionDef",
+      "file": "KnowledgeBase.py",
+      "line": 442,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0067,
+        0.9922,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor._define_function",
+      "file": "KnowledgeBase.py",
+      "line": 445,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0127,
+        0.9862,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_Call",
+      "file": "KnowledgeBase.py",
+      "line": 455,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0497,
+        0.9481,
+        0.0022
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_Name",
+      "file": "KnowledgeBase.py",
+      "line": 466,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.006,
+        0.993,
+        0.0009
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_Extractor.visit_ExceptHandler",
+      "file": "KnowledgeBase.py",
+      "line": 470,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.181,
+        0.8123,
+        0.0066
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.__init__",
+      "file": "KnowledgeStore.py",
+      "line": 90,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0014,
+        0.9984,
+        0.0002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.sync_kb",
+      "file": "KnowledgeStore.py",
+      "line": 97,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0278,
+        0.9709,
+        0.0013
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.upsert_entity",
+      "file": "KnowledgeStore.py",
+      "line": 116,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0047,
+        0.9949,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.entity_type",
+      "file": "KnowledgeStore.py",
+      "line": 128,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0016,
+        0.9981,
+        0.0003
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.add_fact",
+      "file": "KnowledgeStore.py",
+      "line": 132,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 7.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2353,
+        0.7051,
+        0.0596
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.facts",
+      "file": "KnowledgeStore.py",
+      "line": 146,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.001,
+        0.9989,
+        0.0001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.facts_by_predicate",
+      "file": "KnowledgeStore.py",
+      "line": 160,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0055,
+        0.9935,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.facts_by_phase",
+      "file": "KnowledgeStore.py",
+      "line": 166,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0055,
+        0.9935,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.count",
+      "file": "KnowledgeStore.py",
+      "line": 172,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0056,
+        0.9933,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore._type_of",
+      "file": "KnowledgeStore.py",
+      "line": 178,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0287,
+        0.9687,
+        0.0026
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.set_anomalies",
+      "file": "KnowledgeStore.py",
+      "line": 186,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0097,
+        0.9896,
+        0.0007
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.anomalies",
+      "file": "KnowledgeStore.py",
+      "line": 198,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0008,
+        0.9991,
+        0.0001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.start_run",
+      "file": "KnowledgeStore.py",
+      "line": 209,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0813,
+        0.9041,
+        0.0146
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.log_generation",
+      "file": "KnowledgeStore.py",
+      "line": 219,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 9.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3043,
+        0.5788,
+        0.1169
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.log_mutation",
+      "file": "KnowledgeStore.py",
+      "line": 230,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 10.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3369,
+        0.5215,
+        0.1416
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "KnowledgeStore.log_snapshot",
+      "file": "KnowledgeStore.py",
+      "line": 242,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 7.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2129,
+        0.7265,
+        0.0606
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.generation_trajectory",
+      "file": "KnowledgeStore.py",
+      "line": 253,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0013,
+        0.9984,
+        0.0002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.mutations_by_op",
+      "file": "KnowledgeStore.py",
+      "line": 261,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0013,
+        0.9985,
+        0.0002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.mutation_scores",
+      "file": "KnowledgeStore.py",
+      "line": 270,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0016,
+        0.9981,
+        0.0003
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.score_distribution",
+      "file": "KnowledgeStore.py",
+      "line": 276,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1816,
+        0.8111,
+        0.0073
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.snapshot_trajectory",
+      "file": "KnowledgeStore.py",
+      "line": 286,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0013,
+        0.9984,
+        0.0002
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.dump",
+      "file": "KnowledgeStore.py",
+      "line": 294,
+      "metrics": {
+        "loc": 12.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0165,
+        0.9813,
+        0.0023
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "KnowledgeStore.close",
+      "file": "KnowledgeStore.py",
+      "line": 307,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0064,
+        0.9923,
+        0.0014
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.__init__",
+      "file": "main.py",
+      "line": 27,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0007,
+        0.001,
+        0.9982
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.model_processor",
+      "file": "main.py",
+      "line": 35,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0033,
+        0.0042,
+        0.9925
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.model_processor",
+      "file": "main.py",
+      "line": 42,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0015,
+        0.0022,
+        0.9963
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._load_config",
+      "file": "main.py",
+      "line": 45,
+      "metrics": {
+        "loc": 51.0,
+        "complexity": 10.0,
+        "nesting": 4.0,
+        "exceptions": 1.0,
+        "calls": 15.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2273,
+        0.0727,
+        0.6999
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._prepare_processor",
+      "file": "main.py",
+      "line": 97,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0011,
+        0.0016,
+        0.9973
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._finish",
+      "file": "main.py",
+      "line": 102,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0005,
+        0.0006,
+        0.9989
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.analyze_project_sequential",
+      "file": "main.py",
+      "line": 111,
+      "metrics": {
+        "loc": 23.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0011,
+        0.0012,
+        0.9977
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.analyze_project_parallel",
+      "file": "main.py",
+      "line": 135,
+      "metrics": {
+        "loc": 23.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 3.0,
+        "async": 1.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1886,
+        0.1873,
+        0.6241
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.code_review",
+      "file": "main.py",
+      "line": 159,
+      "metrics": {
+        "loc": 37.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 18.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0147,
+        0.0105,
+        0.9747
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.run_wake_sleep",
+      "file": "main.py",
+      "line": 197,
+      "metrics": {
+        "loc": 33.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 14.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0065,
+        0.0064,
+        0.9871
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.run_metrics",
+      "file": "main.py",
+      "line": 231,
+      "metrics": {
+        "loc": 23.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0044,
+        0.0035,
+        0.9922
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.save_results",
+      "file": "main.py",
+      "line": 255,
+      "metrics": {
+        "loc": 37.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 29.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0741,
+        0.0375,
+        0.8883
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "main",
+      "file": "main.py",
+      "line": 294,
+      "metrics": {
+        "loc": 140.0,
+        "complexity": 18.0,
+        "nesting": 6.0,
+        "exceptions": 3.0,
+        "calls": 47.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4788,
+        0.1925,
+        0.3286
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "load_dotenv_if_present",
+      "file": "main.py",
+      "line": 306,
+      "metrics": {
+        "loc": 21.0,
+        "complexity": 9.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 13.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0969,
+        0.0529,
+        0.8502
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.__init__",
+      "file": "main.py",
+      "line": 330,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0011,
+        0.0015,
+        0.9974
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor._mock_usage",
+      "file": "main.py",
+      "line": 334,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0028,
+        0.0038,
+        0.9934
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.token_report",
+      "file": "main.py",
+      "line": 339,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0038,
+        0.0058,
+        0.9905
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.process_with_models_sequential",
+      "file": "main.py",
+      "line": 342,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0007,
+        0.001,
+        0.9983
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.process_with_models_parallel",
+      "file": "main.py",
+      "line": 357,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 1.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1708,
+        0.1977,
+        0.6315
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.generate_code_review",
+      "file": "main.py",
+      "line": 360,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0082,
+        0.0104,
+        0.9815
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.generate_structured_knowledge",
+      "file": "main.py",
+      "line": 371,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0015,
+        0.0022,
+        0.9963
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.review_structured_knowledge",
+      "file": "main.py",
+      "line": 374,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0012,
+        0.0017,
+        0.9971
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "MockModelProcessor.decompile_knowledge",
+      "file": "main.py",
+      "line": 378,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 17.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0012,
+        0.0017,
+        0.9971
+      ],
+      "significant": [
+        "C3"
+      ],
+      "dominant": "C3",
+      "n_significant": 1
+    },
+    {
+      "name": "_halstead_from_counts",
+      "file": "MetricsTree.py",
+      "line": 53,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 4.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1572,
+        0.6954,
+        0.1473
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_maintainability_index",
+      "file": "MetricsTree.py",
+      "line": 69,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0858,
+        0.8089,
+        0.1053
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_halstead_counts",
+      "file": "MetricsTree.py",
+      "line": 76,
+      "metrics": {
+        "loc": 28.0,
+        "complexity": 8.0,
+        "nesting": 5.0,
+        "exceptions": 1.0,
+        "calls": 9.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.8658,
+        0.0861,
+        0.0481
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_cyclomatic",
+      "file": "MetricsTree.py",
+      "line": 106,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 6.0,
+        "nesting": 5.0,
+        "exceptions": 0.0,
+        "calls": 10.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.635,
+        0.261,
+        0.1039
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_npath",
+      "file": "MetricsTree.py",
+      "line": 121,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 6.0,
+        "nesting": 5.0,
+        "exceptions": 0.0,
+        "calls": 10.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.635,
+        0.261,
+        0.1039
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_cognitive",
+      "file": "MetricsTree.py",
+      "line": 136,
+      "metrics": {
+        "loc": 65.0,
+        "complexity": 16.0,
+        "nesting": 5.0,
+        "exceptions": 0.0,
+        "calls": 29.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7976,
+        0.1188,
+        0.0836
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "walk_stmts",
+      "file": "MetricsTree.py",
+      "line": 146,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0819,
+        0.8331,
+        0.085
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "walk_orelse",
+      "file": "MetricsTree.py",
+      "line": 150,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1059,
+        0.8125,
+        0.0816
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "walk_stmt",
+      "file": "MetricsTree.py",
+      "line": 160,
+      "metrics": {
+        "loc": 22.0,
+        "complexity": 7.0,
+        "nesting": 5.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7633,
+        0.1646,
+        0.0721
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_loc_stats",
+      "file": "MetricsTree.py",
+      "line": 203,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0909,
+        0.8034,
+        0.1057
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricNode.aggregate",
+      "file": "MetricsTree.py",
+      "line": 228,
+      "metrics": {
+        "loc": 30.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3932,
+        0.5033,
+        0.1035
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "MetricNode.to_dict",
+      "file": "MetricsTree.py",
+      "line": 259,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0832,
+        0.8176,
+        0.0992
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_FunctionBuilder.__init__",
+      "file": "MetricsTree.py",
+      "line": 277,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.102,
+        0.7499,
+        0.1481
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_FunctionBuilder._function_node",
+      "file": "MetricsTree.py",
+      "line": 283,
+      "metrics": {
+        "loc": 32.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 14.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2775,
+        0.5508,
+        0.1717
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_FunctionBuilder._class_node",
+      "file": "MetricsTree.py",
+      "line": 316,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1881,
+        0.7184,
+        0.0935
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_FunctionBuilder.build_file",
+      "file": "MetricsTree.py",
+      "line": 325,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3768,
+        0.5143,
+        0.1088
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "MetricsTree.__init__",
+      "file": "MetricsTree.py",
+      "line": 339,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0744,
+        0.8183,
+        0.1072
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.build",
+      "file": "MetricsTree.py",
+      "line": 347,
+      "metrics": {
+        "loc": 38.0,
+        "complexity": 10.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 23.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.9381,
+        0.0375,
+        0.0244
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.render_text",
+      "file": "MetricsTree.py",
+      "line": 388,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0645,
+        0.8463,
+        0.0893
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree._row",
+      "file": "MetricsTree.py",
+      "line": 396,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 4.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1196,
+        0.774,
+        0.1064
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.col",
+      "file": "MetricsTree.py",
+      "line": 399,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2249,
+        0.6691,
+        0.1059
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree._format_node",
+      "file": "MetricsTree.py",
+      "line": 413,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 6.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2114,
+        0.6854,
+        0.1032
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree._iter_functions",
+      "file": "MetricsTree.py",
+      "line": 429,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1002,
+        0.8152,
+        0.0846
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.hotspots",
+      "file": "MetricsTree.py",
+      "line": 437,
+      "metrics": {
+        "loc": 32.0,
+        "complexity": 14.0,
+        "nesting": 6.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.773,
+        0.1438,
+        0.0832
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.summary",
+      "file": "MetricsTree.py",
+      "line": 472,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 15.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1337,
+        0.7465,
+        0.1198
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.to_dict",
+      "file": "MetricsTree.py",
+      "line": 487,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0686,
+        0.8321,
+        0.0993
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.to_json",
+      "file": "MetricsTree.py",
+      "line": 493,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0671,
+        0.8324,
+        0.1005
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MetricsTree.save_json",
+      "file": "MetricsTree.py",
+      "line": 496,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 9.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0637,
+        0.8458,
+        0.0905
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "iter_dotenv_candidates",
+      "file": "ModelProcessor.py",
+      "line": 20,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 5.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.42,
+        0.3651,
+        0.2149
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "load_dotenv_files",
+      "file": "ModelProcessor.py",
+      "line": 32,
+      "metrics": {
+        "loc": 17.0,
+        "complexity": 11.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 12.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6502,
+        0.2013,
+        0.1485
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.__init__",
+      "file": "ModelProcessor.py",
+      "line": 52,
+      "metrics": {
+        "loc": 35.0,
+        "complexity": 10.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 17.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.503,
+        0.2907,
+        0.2063
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.token_report",
+      "file": "ModelProcessor.py",
+      "line": 90,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0896,
+        0.6508,
+        0.2596
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._extract_usage",
+      "file": "ModelProcessor.py",
+      "line": 95,
+      "metrics": {
+        "loc": 18.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1872,
+        0.5632,
+        0.2496
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._complete_sync",
+      "file": "ModelProcessor.py",
+      "line": 114,
+      "metrics": {
+        "loc": 17.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 9.0,
+        "params": 6.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4492,
+        0.2748,
+        0.276
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._complete_async",
+      "file": "ModelProcessor.py",
+      "line": 132,
+      "metrics": {
+        "loc": 17.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 9.0,
+        "params": 6.0,
+        "async": 1.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3514,
+        0.3,
+        0.3486
+      ],
+      "significant": [
+        "C1",
+        "C3"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "ModelProcessor._extract_message_text",
+      "file": "ModelProcessor.py",
+      "line": 150,
+      "metrics": {
+        "loc": 26.0,
+        "complexity": 12.0,
+        "nesting": 3.0,
+        "exceptions": 2.0,
+        "calls": 12.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7301,
+        0.1375,
+        0.1324
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._build_messages",
+      "file": "ModelProcessor.py",
+      "line": 177,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1289,
+        0.6168,
+        0.2543
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._chat_kwargs",
+      "file": "ModelProcessor.py",
+      "line": 186,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1374,
+        0.5809,
+        0.2818
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._build_unified_prompt",
+      "file": "ModelProcessor.py",
+      "line": 199,
+      "metrics": {
+        "loc": 18.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1078,
+        0.6201,
+        0.2721
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.process_with_models_parallel",
+      "file": "ModelProcessor.py",
+      "line": 218,
+      "metrics": {
+        "loc": 41.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 14.0,
+        "params": 2.0,
+        "async": 1.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4218,
+        0.2721,
+        0.3061
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._process_single_model_async",
+      "file": "ModelProcessor.py",
+      "line": 260,
+      "metrics": {
+        "loc": 25.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 6.0,
+        "params": 3.0,
+        "async": 1.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3493,
+        0.3057,
+        0.3449
+      ],
+      "significant": [
+        "C1",
+        "C3"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "ModelProcessor.process_with_models_sequential",
+      "file": "ModelProcessor.py",
+      "line": 286,
+      "metrics": {
+        "loc": 41.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 11.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7297,
+        0.1454,
+        0.1248
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.generate_code_review",
+      "file": "ModelProcessor.py",
+      "line": 328,
+      "metrics": {
+        "loc": 71.0,
+        "complexity": 11.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 13.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.796,
+        0.0976,
+        0.1064
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._model_for",
+      "file": "ModelProcessor.py",
+      "line": 402,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.117,
+        0.6299,
+        0.2532
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.generate_structured_knowledge",
+      "file": "ModelProcessor.py",
+      "line": 407,
+      "metrics": {
+        "loc": 32.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4966,
+        0.2825,
+        0.2209
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._parse_facts_json",
+      "file": "ModelProcessor.py",
+      "line": 441,
+      "metrics": {
+        "loc": 34.0,
+        "complexity": 15.0,
+        "nesting": 3.0,
+        "exceptions": 2.0,
+        "calls": 28.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7427,
+        0.1299,
+        0.1274
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.review_structured_knowledge",
+      "file": "ModelProcessor.py",
+      "line": 476,
+      "metrics": {
+        "loc": 24.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 6.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.5048,
+        0.2734,
+        0.2218
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.decompile_knowledge",
+      "file": "ModelProcessor.py",
+      "line": 501,
+      "metrics": {
+        "loc": 31.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 10.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.5563,
+        0.2384,
+        0.2053
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.run_mutation_testing",
+      "file": "ModelProcessor.py",
+      "line": 533,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0991,
+        0.6062,
+        0.2947
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor.run_genetic_algorithm",
+      "file": "ModelProcessor.py",
+      "line": 541,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0935,
+        0.6138,
+        0.2927
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._generate_summary",
+      "file": "ModelProcessor.py",
+      "line": 546,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.28,
+        0.4834,
+        0.2366
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ModelProcessor._generate_recommendations",
+      "file": "ModelProcessor.py",
+      "line": 563,
+      "metrics": {
+        "loc": 22.0,
+        "complexity": 8.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 10.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4409,
+        0.3429,
+        0.2162
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "extract_python_blocks",
+      "file": "MutationEngine.py",
+      "line": 60,
+      "metrics": {
+        "loc": 39.0,
+        "complexity": 14.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 16.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.8539,
+        0.111,
+        0.035
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "_flush",
+      "file": "MutationEngine.py",
+      "line": 76,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1648,
+        0.7777,
+        0.0575
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_is_python",
+      "file": "MutationEngine.py",
+      "line": 101,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.038,
+        0.9299,
+        0.0321
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_parses",
+      "file": "MutationEngine.py",
+      "line": 105,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3434,
+        0.5715,
+        0.0851
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "_compiles",
+      "file": "MutationEngine.py",
+      "line": 113,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.326,
+        0.5867,
+        0.0873
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.__init__",
+      "file": "MutationEngine.py",
+      "line": 124,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0415,
+        0.9258,
+        0.0327
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator._mark",
+      "file": "MutationEngine.py",
+      "line": 133,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0514,
+        0.92,
+        0.0286
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator._copy_pos",
+      "file": "MutationEngine.py",
+      "line": 141,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0411,
+        0.9395,
+        0.0194
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_Compare",
+      "file": "MutationEngine.py",
+      "line": 148,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 6.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2755,
+        0.6908,
+        0.0337
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_BoolOp",
+      "file": "MutationEngine.py",
+      "line": 163,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1668,
+        0.8021,
+        0.0311
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_BinOp",
+      "file": "MutationEngine.py",
+      "line": 173,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1668,
+        0.8021,
+        0.0311
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_UnaryOp",
+      "file": "MutationEngine.py",
+      "line": 183,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 4.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1234,
+        0.8458,
+        0.0308
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_If",
+      "file": "MutationEngine.py",
+      "line": 191,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1699,
+        0.7986,
+        0.0315
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_FunctionDef",
+      "file": "MutationEngine.py",
+      "line": 201,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0298,
+        0.945,
+        0.0252
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator.visit_AsyncFunctionDef",
+      "file": "MutationEngine.py",
+      "line": 204,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0298,
+        0.945,
+        0.0252
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "_SingleMutator._delete_statement",
+      "file": "MutationEngine.py",
+      "line": 207,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 7.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.471,
+        0.4854,
+        0.0436
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "MutationEngine.__init__",
+      "file": "MutationEngine.py",
+      "line": 223,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0398,
+        0.9264,
+        0.0337
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "MutationEngine.mutate",
+      "file": "MutationEngine.py",
+      "line": 227,
+      "metrics": {
+        "loc": 71.0,
+        "complexity": 15.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 31.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7825,
+        0.142,
+        0.0754
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "MutationEngine._generate_block_mutants",
+      "file": "MutationEngine.py",
+      "line": 299,
+      "metrics": {
+        "loc": 32.0,
+        "complexity": 8.0,
+        "nesting": 3.0,
+        "exceptions": 2.0,
+        "calls": 9.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7927,
+        0.1334,
+        0.0739
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "MutationEngine._execute_mutants",
+      "file": "MutationEngine.py",
+      "line": 332,
+      "metrics": {
+        "loc": 43.0,
+        "complexity": 7.0,
+        "nesting": 3.0,
+        "exceptions": 2.0,
+        "calls": 11.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 8.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7942,
+        0.1282,
+        0.0776
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.__init__",
+      "file": "ProjectAnalyzer.py",
+      "line": 8,
+      "metrics": {
+        "loc": 12.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 3.0,
+        "mut_density": 0.25
+      },
+      "membership": [
+        0.2836,
+        0.6423,
+        0.0741
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.generate_tree",
+      "file": "ProjectAnalyzer.py",
+      "line": 21,
+      "metrics": {
+        "loc": 21.0,
+        "complexity": 8.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 8.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 5.0,
+        "mut_density": 0.2381
+      },
+      "membership": [
+        0.5993,
+        0.3097,
+        0.0909
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.collect_context",
+      "file": "ProjectAnalyzer.py",
+      "line": 43,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0063,
+        0.9927,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._build_project_structure",
+      "file": "ProjectAnalyzer.py",
+      "line": 55,
+      "metrics": {
+        "loc": 28.0,
+        "complexity": 8.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 1.0,
+        "mut_density": 0.0357
+      },
+      "membership": [
+        0.6738,
+        0.3113,
+        0.0149
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._count_files_by_type",
+      "file": "ProjectAnalyzer.py",
+      "line": 84,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1724,
+        0.8192,
+        0.0083
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._find_cicd_configs",
+      "file": "ProjectAnalyzer.py",
+      "line": 96,
+      "metrics": {
+        "loc": 33.0,
+        "complexity": 7.0,
+        "nesting": 4.0,
+        "exceptions": 0.0,
+        "calls": 14.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7383,
+        0.2496,
+        0.0122
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._collect_dependencies",
+      "file": "ProjectAnalyzer.py",
+      "line": 130,
+      "metrics": {
+        "loc": 40.0,
+        "complexity": 15.0,
+        "nesting": 10.0,
+        "exceptions": 1.0,
+        "calls": 20.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.7505,
+        0.175,
+        0.0745
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._read_readme",
+      "file": "ProjectAnalyzer.py",
+      "line": 171,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 5.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6705,
+        0.3147,
+        0.0148
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._find_license",
+      "file": "ProjectAnalyzer.py",
+      "line": 185,
+      "metrics": {
+        "loc": 13.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 5.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6705,
+        0.3147,
+        0.0148
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.run_cicd_pipeline",
+      "file": "ProjectAnalyzer.py",
+      "line": 199,
+      "metrics": {
+        "loc": 30.0,
+        "complexity": 9.0,
+        "nesting": 5.0,
+        "exceptions": 1.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.9242,
+        0.0673,
+        0.0085
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._simulate_github_pipeline",
+      "file": "ProjectAnalyzer.py",
+      "line": 230,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0056,
+        0.9934,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._simulate_gitlab_pipeline",
+      "file": "ProjectAnalyzer.py",
+      "line": 240,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0056,
+        0.9935,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer._simulate_jenkins_pipeline",
+      "file": "ProjectAnalyzer.py",
+      "line": 249,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0056,
+        0.9935,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.get_cicd_status",
+      "file": "ProjectAnalyzer.py",
+      "line": 258,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0059,
+        0.993,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.export_context",
+      "file": "ProjectAnalyzer.py",
+      "line": 268,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0055,
+        0.9935,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.analyze_and_export",
+      "file": "ProjectAnalyzer.py",
+      "line": 274,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0056,
+        0.9933,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ProjectAnalyzer.get_project_summary",
+      "file": "ProjectAnalyzer.py",
+      "line": 280,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 9.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0079,
+        0.9909,
+        0.0011
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "PipelineWorker.__init__",
+      "file": "pyqt_demo.py",
+      "line": 22,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 3.0,
+        "mut_density": 0.75
+      },
+      "membership": [
+        0.3128,
+        0.4718,
+        0.2153
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "PipelineWorker.run",
+      "file": "pyqt_demo.py",
+      "line": 27,
+      "metrics": {
+        "loc": 29.0,
+        "complexity": 8.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 14.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 4.0,
+        "mut_density": 0.1379
+      },
+      "membership": [
+        0.6478,
+        0.2562,
+        0.096
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.__init__",
+      "file": "pyqt_demo.py",
+      "line": 59,
+      "metrics": {
+        "loc": 79.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 75.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4965,
+        0.3099,
+        0.1936
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.open_file",
+      "file": "pyqt_demo.py",
+      "line": 139,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0258,
+        0.9672,
+        0.007
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.choose_project",
+      "file": "pyqt_demo.py",
+      "line": 145,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0217,
+        0.9712,
+        0.0071
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.run_pipeline",
+      "file": "pyqt_demo.py",
+      "line": 150,
+      "metrics": {
+        "loc": 14.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 16.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0988,
+        0.8857,
+        0.0155
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.stop_pipeline",
+      "file": "pyqt_demo.py",
+      "line": 165,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0235,
+        0.9697,
+        0.0069
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.pipeline_completed",
+      "file": "pyqt_demo.py",
+      "line": 170,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0126,
+        0.9829,
+        0.0045
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.pipeline_failed",
+      "file": "pyqt_demo.py",
+      "line": 178,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0102,
+        0.9849,
+        0.005
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ReviewDemo.save_config",
+      "file": "pyqt_demo.py",
+      "line": 182,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 13.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0537,
+        0.9354,
+        0.0109
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "main",
+      "file": "pyqt_demo.py",
+      "line": 195,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 0.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0426,
+        0.9354,
+        0.022
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "QualityEngine.__init__",
+      "file": "QualityEngine.py",
+      "line": 20,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 3.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 4.0,
+        "mut_density": 1.0
+      },
+      "membership": [
+        0.3529,
+        0.4492,
+        0.1979
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "QualityEngine.mutation_testing",
+      "file": "QualityEngine.py",
+      "line": 25,
+      "metrics": {
+        "loc": 16.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 1.0,
+        "mut_density": 0.0625
+      },
+      "membership": [
+        0.0594,
+        0.9317,
+        0.0088
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "QualityEngine.genetic_improvement",
+      "file": "QualityEngine.py",
+      "line": 42,
+      "metrics": {
+        "loc": 32.0,
+        "complexity": 5.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 28.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 4.0,
+        "mut_density": 0.125
+      },
+      "membership": [
+        0.5721,
+        0.356,
+        0.0719
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "QualityEngine._crossover",
+      "file": "QualityEngine.py",
+      "line": 76,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 8.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 4.0,
+        "mutants": 1.0,
+        "mut_density": 0.1667
+      },
+      "membership": [
+        0.0349,
+        0.9595,
+        0.0055
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ResultFormatter.__init__",
+      "file": "ResultFormatter.py",
+      "line": 7,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 1.0,
+        "mut_density": 0.5
+      },
+      "membership": [
+        0.1951,
+        0.7479,
+        0.057
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ResultFormatter.format_results",
+      "file": "ResultFormatter.py",
+      "line": 10,
+      "metrics": {
+        "loc": 27.0,
+        "complexity": 6.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 23.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 6.0,
+        "mut_density": 0.2222
+      },
+      "membership": [
+        0.5087,
+        0.3774,
+        0.1139
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C1",
+      "n_significant": 2
+    },
+    {
+      "name": "ResultFormatter.display_results",
+      "file": "ResultFormatter.py",
+      "line": 38,
+      "metrics": {
+        "loc": 34.0,
+        "complexity": 8.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 26.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 2.0,
+        "mut_density": 0.0588
+      },
+      "membership": [
+        0.8816,
+        0.1057,
+        0.0126
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ResultFormatter.format_code_review",
+      "file": "ResultFormatter.py",
+      "line": 73,
+      "metrics": {
+        "loc": 32.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 30.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3988,
+        0.5842,
+        0.017
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "ResultFormatter.display_code_review",
+      "file": "ResultFormatter.py",
+      "line": 106,
+      "metrics": {
+        "loc": 11.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 6.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.4624,
+        0.5244,
+        0.0132
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "ResultFormatter.format_wake_sleep",
+      "file": "ResultFormatter.py",
+      "line": 118,
+      "metrics": {
+        "loc": 76.0,
+        "complexity": 23.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 79.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6125,
+        0.2655,
+        0.122
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "ResultFormatter.display_wake_sleep",
+      "file": "ResultFormatter.py",
+      "line": 195,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 3.0,
+        "nesting": 2.0,
+        "exceptions": 1.0,
+        "calls": 6.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.437,
+        0.5493,
+        0.0138
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "ResultFormatter.save_to_file",
+      "file": "ResultFormatter.py",
+      "line": 204,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 6.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3216,
+        0.6632,
+        0.0152
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ResultFormatter.save_json",
+      "file": "ResultFormatter.py",
+      "line": 215,
+      "metrics": {
+        "loc": 10.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 1.0,
+        "calls": 6.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.3216,
+        0.6632,
+        0.0152
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "ResultFormatter.format_summary",
+      "file": "ResultFormatter.py",
+      "line": 226,
+      "metrics": {
+        "loc": 20.0,
+        "complexity": 4.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 16.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 3.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0736,
+        0.9232,
+        0.0032
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "usage_number",
+      "file": "TokenMeter.py",
+      "line": 18,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 5.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 6.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.005,
+        0.9945,
+        0.0006
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "LlmCall.to_dict",
+      "file": "TokenMeter.py",
+      "line": 39,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0081,
+        0.9889,
+        0.0029
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.__init__",
+      "file": "TokenMeter.py",
+      "line": 51,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0031,
+        0.9958,
+        0.001
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.active_scenario",
+      "file": "TokenMeter.py",
+      "line": 59,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0084,
+        0.9886,
+        0.003
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.scenario",
+      "file": "TokenMeter.py",
+      "line": 63,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.002,
+        0.9976,
+        0.0004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.record",
+      "file": "TokenMeter.py",
+      "line": 72,
+      "metrics": {
+        "loc": 25.0,
+        "complexity": 6.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 9.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.418,
+        0.4399,
+        0.1422
+      ],
+      "significant": [
+        "C1",
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 2
+    },
+    {
+      "name": "TokenMeter._aggregate",
+      "file": "TokenMeter.py",
+      "line": 101,
+      "metrics": {
+        "loc": 25.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0299,
+        0.9659,
+        0.0041
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.by_scenario",
+      "file": "TokenMeter.py",
+      "line": 127,
+      "metrics": {
+        "loc": 5.0,
+        "complexity": 2.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 4.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0079,
+        0.9905,
+        0.0016
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.report",
+      "file": "TokenMeter.py",
+      "line": 133,
+      "metrics": {
+        "loc": 7.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 3.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0071,
+        0.9907,
+        0.0022
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.to_text",
+      "file": "TokenMeter.py",
+      "line": 143,
+      "metrics": {
+        "loc": 20.0,
+        "complexity": 3.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 16.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0844,
+        0.9079,
+        0.0076
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.save_json",
+      "file": "TokenMeter.py",
+      "line": 166,
+      "metrics": {
+        "loc": 6.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 5.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0022,
+        0.9972,
+        0.0006
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.reset",
+      "file": "TokenMeter.py",
+      "line": 173,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0081,
+        0.9889,
+        0.0029
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "TokenMeter.now",
+      "file": "TokenMeter.py",
+      "line": 176,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 6.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0081,
+        0.9889,
+        0.0029
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.__init__",
+      "file": "UIInput.py",
+      "line": 6,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0241,
+        0.9719,
+        0.004
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.get_project_analysis_prompts",
+      "file": "UIInput.py",
+      "line": 9,
+      "metrics": {
+        "loc": 21.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0361,
+        0.9591,
+        0.0048
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.get_code_review_prompts",
+      "file": "UIInput.py",
+      "line": 31,
+      "metrics": {
+        "loc": 22.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 0.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0377,
+        0.9573,
+        0.005
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.display_analysis_results",
+      "file": "UIInput.py",
+      "line": 54,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0175,
+        0.9799,
+        0.0026
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.display_code_review",
+      "file": "UIInput.py",
+      "line": 58,
+      "metrics": {
+        "loc": 3.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0175,
+        0.9799,
+        0.0026
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.save_analysis_results",
+      "file": "UIInput.py",
+      "line": 62,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0239,
+        0.9727,
+        0.0034
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "UIInput.save_code_review",
+      "file": "UIInput.py",
+      "line": 67,
+      "metrics": {
+        "loc": 4.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 2.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0239,
+        0.9727,
+        0.0034
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine.__init__",
+      "file": "WakeSleepEngine.py",
+      "line": 31,
+      "metrics": {
+        "loc": 19.0,
+        "complexity": 2.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 7.0,
+        "params": 7.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.2797,
+        0.5908,
+        0.1296
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine.wake",
+      "file": "WakeSleepEngine.py",
+      "line": 53,
+      "metrics": {
+        "loc": 56.0,
+        "complexity": 8.0,
+        "nesting": 5.0,
+        "exceptions": 1.0,
+        "calls": 22.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.9528,
+        0.0341,
+        0.013
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine.sleep",
+      "file": "WakeSleepEngine.py",
+      "line": 112,
+      "metrics": {
+        "loc": 122.0,
+        "complexity": 23.0,
+        "nesting": 2.0,
+        "exceptions": 0.0,
+        "calls": 52.0,
+        "params": 5.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6213,
+        0.2182,
+        0.1605
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._generate_candidates",
+      "file": "WakeSleepEngine.py",
+      "line": 237,
+      "metrics": {
+        "loc": 95.0,
+        "complexity": 27.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 48.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.6855,
+        0.1915,
+        0.123
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._fresh",
+      "file": "WakeSleepEngine.py",
+      "line": 336,
+      "metrics": {
+        "loc": 2.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 1.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0178,
+        0.9726,
+        0.0095
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._mut_add_call",
+      "file": "WakeSleepEngine.py",
+      "line": 339,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0476,
+        0.9308,
+        0.0217
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._mut_link",
+      "file": "WakeSleepEngine.py",
+      "line": 348,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0476,
+        0.9308,
+        0.0217
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._mut_reference",
+      "file": "WakeSleepEngine.py",
+      "line": 357,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 1.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0476,
+        0.9308,
+        0.0217
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._mut_invert",
+      "file": "WakeSleepEngine.py",
+      "line": 366,
+      "metrics": {
+        "loc": 25.0,
+        "complexity": 8.0,
+        "nesting": 1.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.1727,
+        0.8082,
+        0.019
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._mut_drop",
+      "file": "WakeSleepEngine.py",
+      "line": 392,
+      "metrics": {
+        "loc": 8.0,
+        "complexity": 4.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 1.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0215,
+        0.9705,
+        0.008
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._mut_merge",
+      "file": "WakeSleepEngine.py",
+      "line": 401,
+      "metrics": {
+        "loc": 9.0,
+        "complexity": 4.0,
+        "nesting": 0.0,
+        "exceptions": 0.0,
+        "calls": 2.0,
+        "params": 4.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.0584,
+        0.9199,
+        0.0216
+      ],
+      "significant": [
+        "C2"
+      ],
+      "dominant": "C2",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine.decompile",
+      "file": "WakeSleepEngine.py",
+      "line": 413,
+      "metrics": {
+        "loc": 15.0,
+        "complexity": 5.0,
+        "nesting": 3.0,
+        "exceptions": 1.0,
+        "calls": 4.0,
+        "params": 3.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.8367,
+        0.1439,
+        0.0194
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    },
+    {
+      "name": "WakeSleepEngine._decompile_template",
+      "file": "WakeSleepEngine.py",
+      "line": 430,
+      "metrics": {
+        "loc": 33.0,
+        "complexity": 12.0,
+        "nesting": 3.0,
+        "exceptions": 0.0,
+        "calls": 25.0,
+        "params": 2.0,
+        "async": 0.0,
+        "imports": 7.0,
+        "mutants": 0.0,
+        "mut_density": 0.0
+      },
+      "membership": [
+        0.9005,
+        0.0855,
+        0.014
+      ],
+      "significant": [
+        "C1"
+      ],
+      "dominant": "C1",
+      "n_significant": 1
+    }
+  ],
+  "centers": [
+    [
+      0.2323,
+      0.2038,
+      0.3082,
+      0.2083,
+      0.2138,
+      0.2663,
+      0.0127,
+      0.2757,
+      0.056,
+      0.0229
+    ],
+    [
+      0.0509,
+      0.0358,
+      0.0657,
+      0.0087,
+      0.0569,
+      0.2099,
+      0.0019,
+      0.1941,
+      0.0097,
+      0.0082
+    ],
+    [
+      0.0916,
+      0.0391,
+      0.0643,
+      0.0352,
+      0.0815,
+      0.2598,
+      0.0513,
+      0.9453,
+      0.0059,
+      0.006
+    ]
+  ],
+  "multi_cluster_units": 32,
+  "all_cluster_units": 0,
+  "llm_used": false,
+  "status": "success",
+  "duration_wall_seconds": 0.18,
+  "mutation_summary": "Generated 78 mutants; 78 compiled successfully. Executed 12 against the test suite: 0 killed, 12 survived."
+}
