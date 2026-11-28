@@ -4,7 +4,7 @@ Runs the cold (LLM-free) wake-sleep cycle, AST-based mutation testing with
 compilation and optional test execution, determinism checks and a generation
 sweep, and (optionally) the hot LLM wake loop through Selectel Token Factory.
 All statistics are stored in an in-memory SQLite database (KnowledgeStore)
-and mirrored to JSON; four paper-grade figures are rendered with matplotlib.
+and mirrored to JSON; five paper-grade figures are rendered with matplotlib.
 
 Usage (from the python/ directory):
     python experiments.py                 # all experiments incl. LLM + execution
@@ -17,6 +17,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
+from typing import Optional
 
 import matplotlib
 
@@ -24,6 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
+from ClusteringEngine import ClusteringEngine
 from ContextBuilder import ContextBuilder
 from KnowledgeBase import KnowledgeBase
 from MutationEngine import MutationEngine
@@ -243,6 +245,37 @@ def run_exp4_generation_sweep() -> dict:
     return data
 
 
+def run_exp6_clustering(mutants: Optional[list] = None, execute: bool = True) -> dict:
+    """Exp 6: multi-criteria fuzzy clustering of methods (FCM, LLMs off).
+
+    Reuses the exp2 mutant set when provided; otherwise runs the mutation
+    pipeline itself so the experiment stays standalone.
+    """
+    print("\n=== Exp 6: multi-criteria fuzzy clustering of methods ===")
+    if mutants is None:
+        builder = ContextBuilder()
+        context = builder.build_prompt_context(str(PYTHON_DIR))
+        engine = MutationEngine(execution_timeout=120, max_executed=12)
+        mutation = engine.mutate(context, project_dir=str(PYTHON_DIR),
+                                 test_command=TEST_COMMAND if execute else None)
+        mutants = mutation["mutants"]
+        mutation_summary = mutation["mutation_summary"]
+    else:
+        mutation_summary = "mutant set reused from exp2"
+    t0 = time.time()
+    result = ClusteringEngine(c=3, m=2.0, seed=7).run(
+        project_dir=str(PYTHON_DIR), mutants=mutants
+    )
+    result["duration_wall_seconds"] = round(time.time() - t0, 2)
+    result["mutation_summary"] = mutation_summary
+    save_json("exp6_clustering.json", result)
+    print(f"  units={result['n_units']}, in >=2 significant clusters: "
+          f"{result['multi_cluster_units']}, in all {result['params']['c']}: "
+          f"{result['all_cluster_units']}")
+    print(f"  {mutation_summary}")
+    return result
+
+
 def run_exp5_llm_wake() -> dict:
     """Exp 5: hot wake loop through Selectel Token Factory (LLMs on)."""
     print("\n=== Exp 5: hot wake loop (LLMs on, Selectel Token Factory) ===")
@@ -291,7 +324,7 @@ def run_exp5_llm_wake() -> dict:
 # ======================================================================
 
 def fig1_architecture() -> Path:
-    print("\n[FIG 1] Architecture diagram")
+    print("\n[FIG 1] Architecture diagram (algorithm 1: bounded hypotheses + token economy)")
     fig, ax = plt.subplots(figsize=(10, 7))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
@@ -318,20 +351,26 @@ def fig1_architecture() -> Path:
             fontsize=11.5, fontweight="bold", color="#4a4a4a")
 
     box(0.7, 8.6, 3.6, 0.7, "Raw project data (source files)", "white", C_BLUE)
-    box(0.7, 7.4, 3.6, 0.7, "Context builder  B(P)", "white", C_BLUE)
+    box(0.7, 7.4, 3.6, 0.7, "Context builder  B(P)   [0 tokens]", "white", C_BLUE)
     box(0.7, 6.2, 3.6, 0.7, "Generator LLM (model 1)\nstrict JSON facts", "white", C_BLUE)
     box(0.7, 5.0, 3.6, 0.7, "Reviewer LLM (model 2)", "white", C_BLUE)
     arrow(2.5, 8.6, 2.5, 8.15)
     arrow(2.5, 7.4, 2.5, 6.95)
     arrow(2.5, 6.2, 2.5, 5.75)
 
-    box(5.7, 8.6, 3.6, 0.7, "Mutation operators\nlink / invert / merge / drop / promote",
-        "white", C_GRAY)
-    box(5.7, 7.4, 3.6, 0.7, "Deterministic verifier\n(consistency + anomalies)", "white", C_GRAY)
-    box(5.7, 6.2, 3.6, 0.7, "Survivors = new knowledge\n(abductive discoveries)",
-        "white", C_GRAY)
-    box(5.7, 5.0, 3.6, 0.7, "Ontology compression\n(refactoring, zero LLM tokens)",
-        "white", C_GRAY)
+    box(5.7, 8.6, 3.6, 0.7,
+        "Abductive hypothesis operators\nlink / invert / merge / drop / promote",
+        "white", C_GRAY, fontsize=8.8)
+    box(5.7, 7.4, 3.6, 0.7,
+        "Deterministic verifier + score\n≤ Cn candidates/gen, best survivor applied\n"
+        "rejected: discarded, not accumulated",
+        "white", C_GRAY, fontsize=8.2)
+    box(5.7, 6.2, 3.6, 0.7,
+        "Survivors = new knowledge\n(1 per generation, bounded growth)",
+        "white", C_GRAY, fontsize=8.8)
+    box(5.7, 5.0, 3.6, 0.7,
+        "Ontology compression\n(dedup + transitive imports, 0 tokens)",
+        "white", C_GRAY, fontsize=8.8)
     arrow(7.5, 8.6, 7.5, 8.15)
     arrow(7.5, 7.4, 7.5, 6.95)
     arrow(7.5, 6.2, 7.5, 5.75)
@@ -350,12 +389,20 @@ def fig1_architecture() -> Path:
         "Code mutation testing (cold loop)\nAST mutants -> compile() -> test execution\n"
         "(killed / survived -> mutation score)", "#fdeeee", C_RED)
     box(5.2, 1.4, 4.1, 1.2,
-        "Decompiler LLM (one-shot)\nformal findings -> human language", "white", C_GREEN)
+        "Decompiler LLM (optional, one call)\nformal findings -> human language", "white", C_GREEN)
     arrow(3.2, 3.4, 2.7, 2.65)
     arrow(6.8, 3.4, 7.3, 2.65)
-    box(3.9, 0.2, 2.2, 0.7, "Report", "white", "k")
-    arrow(2.7, 1.4, 4.4, 0.95)
-    arrow(7.3, 1.4, 5.6, 0.95)
+    box(3.9, 0.85, 2.2, 0.7, "Report", "white", "k")
+    arrow(2.7, 1.4, 4.4, 1.5)
+    arrow(7.3, 1.4, 5.6, 1.5)
+
+    # token economy band: where LLM tokens are (and are not) spent
+    box(0.3, 0.05, 9.4, 0.62,
+        "Token economy (TokenMeter): LLM tokens are spent only in the wake (generator + reviewer) "
+        "and the optional one-shot decompile - at most 3 calls per cycle.\n"
+        "Sleep loop: 0 tokens; rejected hypotheses are discarded, not stored; ontology "
+        "compression shrinks the context of the next wake.",
+        "#fdf3e3", C_ORANGE, fontsize=8)
 
     # cycle arrow
     ax.annotate("", xy=(0.62, 9.7), xytext=(9.4, 9.7),
@@ -507,6 +554,66 @@ def fig4_abduction(exp1: dict, exp4: dict, exp3: dict) -> Path:
     return out
 
 
+def fig5_clustering(exp6: dict) -> Path:
+    print("[FIG 5] Fuzzy multi-criteria clustering of methods")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5.4),
+                                   gridspec_kw={"width_ratios": [1.3, 1]})
+    rows = exp6["units"]
+    n = len(rows)
+    c = exp6["params"]["c"]
+    mu = [r["membership"] for r in rows]
+
+    # (a) membership matrix, rows sorted by dominant cluster
+    order = sorted(range(n),
+                   key=lambda i: (rows[i]["dominant"], rows[i]["file"], rows[i]["line"]))
+    M = [mu[i] for i in order]
+    counts = [sum(1 for r in rows if r["dominant"] == f"C{k + 1}") for k in range(c)]
+    im = ax1.imshow(M, aspect="auto", cmap="Blues", vmin=0.0, vmax=1.0)
+    ax1.set_xticks(range(c))
+    ax1.set_xticklabels([f"C{k + 1}" for k in range(c)], fontsize=10)
+    ax1.set_yticks([])
+    top = 0
+    for k in range(c - 1):
+        top += counts[k]
+        ax1.axhline(top - 0.5, color="white", lw=0.9)
+    ax1.set_title(f"(a) Membership matrix: {n} methods × {c} clusters\n"
+                  f"(rows sorted by dominant cluster: C1 {counts[0]}, "
+                  f"C2 {counts[1]}, C3 {counts[2]})")
+    ax1.set_ylabel("method (one row each)")
+    fig.colorbar(im, ax=ax1, shrink=0.9, label="membership μ")
+
+    # (b) cluster centers: weighted mean of the normalized metrics
+    short = ["loc", "ccx", "nstd", "exc", "call", "arg", "asyn", "impt", "mut", "dens"]
+    centers = exp6["centers"]
+    x = range(len(short))
+    width = 0.27
+    colors = [C_BLUE, C_GREEN, C_ORANGE]
+    for k in range(c):
+        ax2.bar([i + (k - 1) * width for i in x],
+                [centers[k][i] for i in x],
+                width=width, color=colors[k], label=f"C{k + 1}")
+    ax2.set_xticks(list(x))
+    ax2.set_xticklabels(short, rotation=30, ha="right", fontsize=8.5)
+    ax2.set_xlim(-0.6, len(short) - 0.4)
+    ax2.set_ylim(0, 1.08)
+    ax2.set_ylabel("cluster center (normalized metric)")
+    ax2.set_title("(b) Cluster centers (metric profiles)")
+    ax2.legend(frameon=False, fontsize=9)
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle(
+        f"Fuzzy multi-criteria clustering of methods (FCM c={c}, m={exp6['params']['m']}, "
+        f"seed={exp6['params']['seed']}; 0 LLM tokens)",
+        fontsize=13, fontweight="bold",
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    out = FIGURES_DIR / "fig5_clustering_membership.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
 def figs_supplementary(exp1: dict, exp3: dict) -> None:
     print("[FIGS +] Supplementary figures")
     SUPPLEMENT_DIR.mkdir(parents=True, exist_ok=True)
@@ -559,6 +666,7 @@ def main():
     exp2 = run_exp2_code_mutation(execute=not args.no_exec)
     exp3 = run_exp3_determinism()
     exp4 = run_exp4_generation_sweep()
+    exp6 = run_exp6_clustering(mutants=exp2["mutants"])
     if args.no_llm:
         exp5 = None
     else:
@@ -572,6 +680,7 @@ def main():
     fig2_mutation(exp2)
     fig3_evolution(exp1)
     fig4_abduction(exp1, exp4, exp3)
+    fig5_clustering(exp6)
     figs_supplementary(exp1, exp3)
 
     print(f"\n[OK] All experiments finished in {time.time() - t0:.1f}s")
