@@ -2,14 +2,18 @@ import os
 import json
 import asyncio
 import logging
+import sys
 from pathlib import Path
 from typing import Dict, Any
 
 from ContextBuilder import ContextBuilder
+from MetricsTree import MetricsTree
 from ModelProcessor import ModelProcessor, iter_dotenv_candidates
 from ResultFormatter import ResultFormatter
+from TokenMeter import TokenMeter
 from UIInput import UIInput
 from WakeSleepEngine import WakeSleepEngine
+from dsl import QualityDsl
 
 
 logging.basicConfig(
@@ -23,9 +27,20 @@ class ProjectAnalyzer:
     def __init__(self, config_path: str = "config.json"):
         self.config = self._load_config(config_path)
         self.context_builder = ContextBuilder()
-        self.model_processor = ModelProcessor(self.config)
+        self._model_processor = None
         self.formatter = ResultFormatter()
         self.ui = UIInput()
+
+    @property
+    def model_processor(self):
+        """Lazily built so key-free modes (e.g. metrics) need no API key."""
+        if self._model_processor is None:
+            self._model_processor = ModelProcessor(self.config)
+        return self._model_processor
+
+    @model_processor.setter
+    def model_processor(self, value):
+        self._model_processor = value
 
     def _load_config(self, config_path: str) -> Dict[str, Any]:
         """Load configuration from config.json.
@@ -84,6 +99,15 @@ class ProjectAnalyzer:
         self.model_processor.project_dir = project_dir
         self.model_processor.test_command = test_command
 
+    def _finish(self, results: Dict[str, Any]) -> Dict[str, Any]:
+        """Attach the per-scenario token report and print it (no LLM needed)."""
+        if self._model_processor is not None:
+            results["token_usage"] = self._model_processor.token_report()
+            print(self._model_processor.token_meter.to_text())
+        else:
+            results["token_usage"] = {"scenarios": {}, "calls": [], "total_tokens": 0}
+        return results
+
     def analyze_project_sequential(self, project_dir: str, test_command: str = None) -> Dict[str, Any]:
         """Analyze project using sequential model processing"""
         logger.info(f"[*] Analyzing project sequentially: {project_dir}")
@@ -92,20 +116,21 @@ class ProjectAnalyzer:
         logger.info("[*] Building project context...")
         project_context = self.context_builder.build_prompt_context(project_dir)
         self._prepare_processor(project_dir, test_command)
-        
+
         # Process with models sequentially
         logger.info("[*] Processing with models sequentially...")
-        results = self.model_processor.process_with_models_sequential(project_context)
-        
+        with self.model_processor.token_meter.scenario("sequential"):
+            results = self.model_processor.process_with_models_sequential(project_context)
+
         # Display results (support both dict and list return types)
         display_items = results.get('results', results) if isinstance(results, dict) else results
         self.formatter.display_results(display_items)
-        
-        return {
+
+        return self._finish({
             "mode": "sequential",
             "results": results.get('results', results) if isinstance(results, dict) else results,
             "project_dir": project_dir
-        }
+        })
 
     async def analyze_project_parallel(self, project_dir: str, test_command: str = None) -> Dict[str, Any]:
         """Analyze project using parallel model processing"""
@@ -118,17 +143,18 @@ class ProjectAnalyzer:
 
         # Process with models in parallel
         logger.info("[*] Processing with models in parallel...")
-        results = await self.model_processor.process_with_models_parallel(project_context)
-        
+        with self.model_processor.token_meter.scenario("parallel"):
+            results = await self.model_processor.process_with_models_parallel(project_context)
+
         # Display results (support both dict and list return types)
         display_items = results.get('results', results) if isinstance(results, dict) else results
         self.formatter.display_results(display_items)
-        
-        return {
+
+        return self._finish({
             "mode": "parallel",
             "results": results.get('results', results) if isinstance(results, dict) else results,
             "project_dir": project_dir
-        }
+        })
 
     def code_review(self, project_dir: str, analysis_results: list = None,
                     test_command: str = None) -> Dict[str, Any]:
@@ -136,37 +162,37 @@ class ProjectAnalyzer:
         logger.info(f"[*] Generating code review: {project_dir}")
 
         # Build project context
+        logger.info("[*] Building project context...")
+        project_context = self.context_builder.build_prompt_context(project_dir)
         if not analysis_results:
-            logger.info("[*] Building project context...")
-            project_context = self.context_builder.build_prompt_context(project_dir)
             self._prepare_processor(project_dir, test_command)
-
-            # First run analysis if not provided
-            logger.info("[*] Running initial analysis...")
-            analysis_results = self.model_processor.process_with_models_sequential(project_context)
-        else:
-            project_context = self.context_builder.build_prompt_context(project_dir)
 
         quality_data = analysis_results if isinstance(analysis_results, dict) else {}
         model_results = quality_data.get("model_results", quality_data.get("results", analysis_results))
-        
+
         # Generate code review
         logger.info("[*] Generating code review...")
-        review = self.model_processor.generate_code_review(
-            project_context,
-            model_results,
-            quality_data.get("mutation_testing"),
-            quality_data.get("genetic_improvement"),
-        )
-        
+        with self.model_processor.token_meter.scenario("code_review"):
+            if not analysis_results:
+                analysis_results = self.model_processor.process_with_models_sequential(project_context)
+                quality_data = analysis_results if isinstance(analysis_results, dict) else {}
+                model_results = quality_data.get("model_results",
+                                                 quality_data.get("results", analysis_results))
+            review = self.model_processor.generate_code_review(
+                project_context,
+                model_results,
+                quality_data.get("mutation_testing"),
+                quality_data.get("genetic_improvement"),
+            )
+
         # Display review
         self.formatter.display_code_review(review)
-        
-        return {
+
+        return self._finish({
             "mode": "code_review",
             "review": review,
             "project_dir": project_dir
-        }
+        })
 
     def run_wake_sleep(self, project_dir: str, test_command: str = None,
                        generations: int = 3) -> Dict[str, Any]:
@@ -175,20 +201,21 @@ class ProjectAnalyzer:
         self._prepare_processor(project_dir, test_command)
 
         engine = WakeSleepEngine(self.context_builder, self.model_processor,
-                                 generations=generations)
+                                  sleep_generations=generations)
 
-        logger.info("[*] WAKE phase (hot loop: LLMs on)...")
-        wake = engine.wake(project_dir)
+        with self.model_processor.token_meter.scenario("wake_sleep"):
+            logger.info("[*] WAKE phase (hot loop: LLMs on)...")
+            wake = engine.wake(project_dir)
 
-        logger.info("[*] Building project context for the cold loop...")
-        project_context = self.context_builder.build_prompt_context(project_dir)
+            logger.info("[*] Building project context for the cold loop...")
+            project_context = self.context_builder.build_prompt_context(project_dir)
 
-        logger.info("[*] SLEEP phase (cold loop: LLMs off)...")
-        sleep = engine.sleep(project_context, project_dir=project_dir,
-                             test_command=test_command)
+            logger.info("[*] SLEEP phase (cold loop: LLMs off)...")
+            sleep = engine.sleep(project_context, project_dir=project_dir,
+                                  test_command=test_command)
 
-        logger.info("[*] Decompiling results into human language...")
-        decompiled = engine.decompile(wake, sleep)
+            logger.info("[*] Decompiling results into human language...")
+            decompiled = engine.decompile(wake, sleep)
 
         report = {
             "mode": "wake_sleep",
@@ -199,7 +226,31 @@ class ProjectAnalyzer:
             "status": "success",
         }
         self.formatter.display_wake_sleep(report)
-        return report
+        return self._finish(report)
+
+    def run_metrics(self, project_dir: str) -> Dict[str, Any]:
+        """Compute the code-metrics tree (MetricsTree) with DSL thresholds."""
+        logger.info(f"[*] Computing code metrics tree: {project_dir}")
+        dsl = QualityDsl.load()
+        tree = MetricsTree.build(project_dir, thresholds=dsl.thresholds or None)
+        report = tree.to_dict()
+        report["mode"] = "metrics"
+        report["project_dir"] = project_dir
+        report["hotspots"] = tree.hotspots()
+        report["render"] = tree.render_text(sort_by="cyclomatic")
+        print(tree.render_text(sort_by="cyclomatic"))
+
+        hotspots = report["hotspots"]
+        if hotspots:
+            print(f"\n[!] Metric hotspots: {len(hotspots)}")
+            for hotspot in hotspots[:10]:
+                print(f"    [{hotspot['severity']}] {hotspot['metric']}="
+                      f"{hotspot['value']} at {hotspot['qualified']} "
+                      f"(threshold {hotspot['threshold']})")
+        else:
+            print("\n[OK] No metric hotspots above the DSL thresholds.")
+
+        return self._finish(report)
 
     def save_results(self, results: Dict[str, Any], output_dir: str = ".") -> None:
         """Save analysis results to files"""
@@ -226,6 +277,12 @@ class ProjectAnalyzer:
             content = self.formatter.format_wake_sleep(results)
             self.formatter.save_to_file(content, str(text_file))
             self.formatter.save_json(results, str(json_file))
+        elif mode == "metrics":
+            text_file = output_path / f"{project_name}_metrics_{timestamp}.txt"
+            json_file = output_path / f"{project_name}_metrics_{timestamp}.json"
+            content = results.get('render', '')
+            self.formatter.save_to_file(content, str(text_file))
+            self.formatter.save_json(results, str(json_file))
         else:
             text_file = output_path / f"{project_name}_analysis_{mode}_{timestamp}.txt"
             json_file = output_path / f"{project_name}_analysis_{mode}_{timestamp}.json"
@@ -237,6 +294,14 @@ class ProjectAnalyzer:
 def main():
     """Main entry point"""
     import argparse
+
+    # Keep the CLI alive on non-UTF-8 consoles (e.g. cp1251) when printing
+    # tree glyphs; unprintable characters are replaced instead of crashing.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
 
     def load_dotenv_if_present():
         """Load simple .env / .env.selectel files (cwd/script dir and parents) into os.environ."""
@@ -264,6 +329,15 @@ def main():
     class MockModelProcessor:
         def __init__(self, *args, **kwargs):
             self.model_list = ["mock-model"]
+            self.token_meter = TokenMeter()
+
+        def _mock_usage(self, step: str, prompt: int, completion: int) -> None:
+            self.token_meter.record(step, "mock-model",
+                                    {"prompt_tokens": prompt,
+                                     "completion_tokens": completion}, 0.05)
+
+        def token_report(self):
+            return self.token_meter.report()
 
         def process_with_models_sequential(self, project_data: str):
             result = {
@@ -272,6 +346,7 @@ def main():
                 "status": "success",
                 "response_length": 46
             }
+            self._mock_usage("model_analysis", 512, 256)
             return {
                 "results": [result],
                 "model_results": [result],
@@ -283,6 +358,7 @@ def main():
             return self.process_with_models_sequential(project_data)
 
         def generate_code_review(self, project_data: str, results, *args, **kwargs):
+            self._mock_usage("code_review", 1024, 512)
             return {
                 "review": "Mock code review: no obvious issues found.",
                 "summary": "Mock summary",
@@ -305,8 +381,8 @@ def main():
 
     parser = argparse.ArgumentParser(description='Project Analyzer using Selectel Token Factory AI Models')
     parser.add_argument('project_dir', nargs='?', default='.', help='Path to project directory to analyze (default: current directory)')
-    parser.add_argument('--mode', choices=['sequential', 'parallel', 'review', 'wake-sleep'], default='sequential',
-                       help='Analysis mode')
+    parser.add_argument('--mode', choices=['sequential', 'parallel', 'review', 'wake-sleep', 'metrics'], default='sequential',
+                        help='Analysis mode')
     parser.add_argument('--output', default='.', help='Output directory for results')
     parser.add_argument('--config', default='config.json', help='Path to config file')
     parser.add_argument('--dry-run', action='store_true', help='Run without external API calls (mock)')
@@ -342,8 +418,11 @@ def main():
         elif args.mode == 'wake-sleep':
             logger.info("[*] Running in WAKE-SLEEP mode")
             results = analyzer.run_wake_sleep(args.project_dir,
-                                              test_command=args.test_command,
-                                              generations=args.generations)
+                                               test_command=args.test_command,
+                                               generations=args.generations)
+        elif args.mode == 'metrics':
+            logger.info("[*] Running in METRICS mode")
+            results = analyzer.run_metrics(args.project_dir)
 
         # Save results
         analyzer.save_results(results, args.output)

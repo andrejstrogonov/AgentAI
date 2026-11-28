@@ -1,17 +1,26 @@
-"""Deterministic mutation testing and genetic recommendation helpers."""
+"""Deterministic mutation testing and genetic recommendation helpers.
+
+Recommendation rules, LLM-output mining, candidate fitness and metric
+thresholds are declared in the quality DSL (``rules.dsl``) instead of
+hardcoded Python rules; see ``dsl.py`` for the grammar.
+"""
 
 import random
-import re
 from typing import Any, Dict, List, Optional
 
 from MutationEngine import MutationEngine
+from dsl import QualityDsl
+
+FALLBACK_CANDIDATE = "Add focused tests around error handling and boundary conditions."
 
 
 class QualityEngine:
     """Run lightweight local quality analysis without an external model."""
 
-    def __init__(self, mutation_engine: Optional[MutationEngine] = None):
+    def __init__(self, mutation_engine: Optional[MutationEngine] = None,
+                 dsl: Optional[QualityDsl] = None):
         self.mutation_engine = mutation_engine or MutationEngine()
+        self.dsl = dsl or QualityDsl.load()
 
     def mutation_testing(
         self,
@@ -35,15 +44,16 @@ class QualityEngine:
     ) -> Dict[str, Any]:
         """Evolve actionable recommendations from model output and local signals."""
         random_generator = random.Random(seed)
-        candidates = self._recommendation_candidates(project_data, results or [])
+        candidates = self.dsl.recommendation_candidates(project_data, results or [])
         population = list(dict.fromkeys(candidates))
         if not population:
-            population = ["Add focused tests around error handling and boundary conditions."]
+            population = [FALLBACK_CANDIDATE]
 
+        fitness = self.dsl.fitness
         generations = []
         for _ in range(3):
-            ranked = sorted(population, key=self._fitness, reverse=True)
-            generations.append({"size": len(population), "best_fitness": self._fitness(ranked[0])})
+            ranked = sorted(population, key=fitness, reverse=True)
+            generations.append({"size": len(population), "best_fitness": fitness(ranked[0])})
             parents = ranked[: max(1, min(3, len(ranked)))]
             children = []
             while len(children) < min(8, max(2, len(population))):
@@ -52,38 +62,15 @@ class QualityEngine:
                 children.append(self._crossover(first, second))
             population = list(dict.fromkeys(parents + children))
 
-        best = max(population, key=self._fitness)
+        best = max(population, key=fitness)
         return {
-            "generation_summary": f"Evolved {len(generations)} generations; best fitness {self._fitness(best):.2f}.",
+            "generation_summary": f"Evolved {len(generations)} generations; best fitness {fitness(best):.2f}.",
             "best_solution": best,
-            "recommendations": sorted(dict.fromkeys(population), key=self._fitness, reverse=True)[:5],
+            "recommendations": sorted(dict.fromkeys(population), key=fitness, reverse=True)[:5],
             "generations": generations,
-            "fitness": self._fitness(best),
+            "fitness": fitness(best),
             "status": "success",
         }
-
-    @staticmethod
-    def _recommendation_candidates(project_data: str, results: List[Dict[str, Any]]) -> List[str]:
-        text = "\n".join(str(item.get("response") or "") for item in results)
-        candidates = [
-            line.strip(" -*") for line in text.splitlines()
-            if len(line.strip(" -*")) >= 25 and re.search(r"test|fix|error|exception|bug|recommend", line, re.I)
-        ]
-        if "try:" in project_data or "except" in project_data:
-            candidates.append("Add tests for exception paths and verify error messages remain actionable.")
-        if "async def" in project_data or "asyncio" in project_data:
-            candidates.append("Test async cancellation, timeout, and failure propagation explicitly.")
-        if "if " in project_data:
-            candidates.append("Cover both branches of each conditional with boundary-value tests.")
-        return candidates
-
-    @staticmethod
-    def _fitness(candidate: str) -> float:
-        score = 0.0
-        score += min(len(candidate), 140) / 140
-        score += 0.35 if re.search(r"test|tests", candidate, re.I) else 0
-        score += 0.25 if re.search(r"error|exception|boundary|async", candidate, re.I) else 0
-        return round(score, 4)
 
     @staticmethod
     def _crossover(first: str, second: str) -> str:

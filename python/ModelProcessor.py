@@ -1,13 +1,15 @@
 import asyncio
 import json
 import logging
-from typing import List, Dict, Any
+import time
+from typing import List, Dict, Any, Optional
 from pathlib import Path
 import os
 
 from openai import AsyncOpenAI, OpenAI
 
 from QualityEngine import QualityEngine
+from TokenMeter import TokenMeter, usage_number
 
 
 DEFAULT_BASE_URL = "https://api.tf.selcloud.ru/v1"
@@ -81,6 +83,69 @@ class ModelProcessor:
         self.sync_client = OpenAI(**client_kwargs)
         self.logger = logging.getLogger(__name__)
         self.quality_engine = QualityEngine()
+        self.token_meter = TokenMeter()
+
+    # ------------------------------------------------------------- token meter
+
+    def token_report(self) -> Dict[str, Any]:
+        """Per-scenario token-consumption report (see TokenMeter)."""
+        return self.token_meter.report()
+
+    @staticmethod
+    def _extract_usage(message) -> Optional[Dict[str, int]]:
+        """Pull prompt/completion/total token counts from a completion response."""
+        if isinstance(message, dict):
+            usage = message.get("usage")
+        else:
+            usage = getattr(message, "usage", None)
+        if usage is None:
+            return None
+        prompt = usage_number(usage, "prompt_tokens")
+        completion = usage_number(usage, "completion_tokens")
+        total = usage_number(usage, "total_tokens")
+        if not total:
+            total = prompt + completion
+        return {
+            "prompt_tokens": prompt,
+            "completion_tokens": completion,
+            "total_tokens": total,
+        }
+
+    def _complete_sync(self, step: str, model: str, messages: List[Dict[str, str]],
+                       max_tokens: int, temperature: float):
+        """chat.completions.create (sync) with token metering and timing."""
+        started = time.perf_counter()
+        try:
+            message = self.sync_client.chat.completions.create(
+                model=model,
+                messages=messages,
+                **self._chat_kwargs(max_tokens, temperature),
+            )
+        except Exception as error:
+            self.token_meter.record(step, model, None, time.perf_counter() - started,
+                                    status=f"error:{type(error).__name__}")
+            raise
+        self.token_meter.record(step, model, self._extract_usage(message),
+                                time.perf_counter() - started)
+        return message
+
+    async def _complete_async(self, step: str, model: str, messages: List[Dict[str, str]],
+                              max_tokens: int, temperature: float):
+        """chat.completions.create (async) with token metering and timing."""
+        started = time.perf_counter()
+        try:
+            message = await self.async_client.chat.completions.create(
+                model=model,
+                messages=messages,
+                **self._chat_kwargs(max_tokens, temperature),
+            )
+        except Exception as error:
+            self.token_meter.record(step, model, None, time.perf_counter() - started,
+                                    status=f"error:{type(error).__name__}")
+            raise
+        self.token_meter.record(step, model, self._extract_usage(message),
+                                time.perf_counter() - started)
+        return message
 
     def _extract_message_text(self, message) -> str:
         """Normalize an OpenAI-compatible chat completion response into plain text."""
@@ -195,10 +260,9 @@ class ModelProcessor:
     async def _process_single_model_async(self, model_name: str, prompts: Dict[str, str]) -> Dict[str, Any]:
         """Обработка одной модели в async режиме (Selectel Token Factory, OpenAI-совместимый API)"""
         try:
-            message = await self.async_client.chat.completions.create(
-                model=model_name,
-                messages=self._build_messages(prompts),
-                **self._chat_kwargs(self.max_tokens, self.temperature),
+            message = await self._complete_async(
+                "model_analysis", model_name, self._build_messages(prompts),
+                self.max_tokens, self.temperature,
             )
 
             response_text = self._extract_message_text(message)
@@ -226,10 +290,9 @@ class ModelProcessor:
 
         for model_name in self.model_list:
             try:
-                message = self.sync_client.chat.completions.create(
-                    model=model_name,
-                    messages=self._build_messages(prompts),
-                    **self._chat_kwargs(self.max_tokens, self.temperature),
+                message = self._complete_sync(
+                    "model_analysis", model_name, self._build_messages(prompts),
+                    self.max_tokens, self.temperature,
                 )
 
                 response_text = self._extract_message_text(message)
@@ -305,13 +368,13 @@ class ModelProcessor:
             review_model = self.model_list[0] if self.model_list else DEFAULT_MODEL
             system_text = "You are a senior code reviewer. Provide detailed, actionable feedback."
 
-            review_message = self.sync_client.chat.completions.create(
-                model=review_model,
-                messages=[
+            review_message = self._complete_sync(
+                "code_review", review_model,
+                [
                     {"role": "system", "content": system_text},
                     {"role": "user", "content": review_prompt},
                 ],
-                **self._chat_kwargs(4096, 0.3),
+                4096, 0.3,
             )
 
             return {
@@ -356,13 +419,13 @@ class ModelProcessor:
         )
         model = self._model_for(0)
         try:
-            message = self.sync_client.chat.completions.create(
-                model=model,
-                messages=[
+            message = self._complete_sync(
+                "wake_generator", model,
+                [
                     {"role": "system", "content": "You are a precise compiler from source code to knowledge graphs. Output only valid JSON."},
                     {"role": "user", "content": prompt},
                 ],
-                **self._chat_kwargs(2048, 0.1),
+                2048, 0.1,
             )
             text = self._extract_message_text(message)
             return {
@@ -423,13 +486,13 @@ class ModelProcessor:
             f"GENERATED FACTS:\n{facts_text}\n\nPROJECT CODE:\n{project_data[:15000]}"
         )
         try:
-            message = self.sync_client.chat.completions.create(
-                model=model,
-                messages=[
+            message = self._complete_sync(
+                "wake_reviewer", model,
+                [
                     {"role": "system", "content": "You are a strict reviewer of machine-generated knowledge facts."},
                     {"role": "user", "content": prompt},
                 ],
-                **self._chat_kwargs(2048, 0.2),
+                2048, 0.2,
             )
             return {"status": "success", "model": model, "review": self._extract_message_text(message)}
         except Exception as e:
@@ -455,13 +518,13 @@ class ModelProcessor:
             + json.dumps(payload, indent=2, ensure_ascii=False)[:12000]
         )
         try:
-            message = self.sync_client.chat.completions.create(
-                model=model,
-                messages=[
+            message = self._complete_sync(
+                "decompiler", model,
+                [
                     {"role": "system", "content": "You translate formal knowledge-graph findings into clear human language."},
                     {"role": "user", "content": prompt},
                 ],
-                **self._chat_kwargs(1500, 0.2),
+                1500, 0.2,
             )
             return {"status": "success", "model": model, "llm_used": True, "text": self._extract_message_text(message)}
         except Exception as e:
