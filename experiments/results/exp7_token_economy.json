@@ -1,0 +1,229 @@
+{
+  "experiment": "token_economy",
+  "token_estimate": "ceil(characters / 4); prompt tokens only, completion excluded",
+  "default_max_file_chars": 5000,
+  "full_prompt_tokens": 61500,
+  "definitions_total": 311,
+  "full_context_chars": 245997,
+  "compression_sweep": [
+    {
+      "max_file_chars": 500,
+      "context_chars": 10648,
+      "prompt_tokens": 2662,
+      "compression_percent": 95.7,
+      "methods_total": 311,
+      "methods_covered": 2,
+      "coverage_percent": 0.6,
+      "tokens_per_coverage_point": 4139.4
+    },
+    {
+      "max_file_chars": 1000,
+      "context_chars": 19648,
+      "prompt_tokens": 4912,
+      "compression_percent": 92.0,
+      "methods_total": 311,
+      "methods_covered": 10,
+      "coverage_percent": 3.2,
+      "tokens_per_coverage_point": 1527.6
+    },
+    {
+      "max_file_chars": 1500,
+      "context_chars": 28648,
+      "prompt_tokens": 7162,
+      "compression_percent": 88.4,
+      "methods_total": 311,
+      "methods_covered": 18,
+      "coverage_percent": 5.8,
+      "tokens_per_coverage_point": 1237.4
+    },
+    {
+      "max_file_chars": 2000,
+      "context_chars": 37648,
+      "prompt_tokens": 9412,
+      "compression_percent": 84.7,
+      "methods_total": 311,
+      "methods_covered": 27,
+      "coverage_percent": 8.7,
+      "tokens_per_coverage_point": 1084.1
+    },
+    {
+      "max_file_chars": 2500,
+      "context_chars": 46648,
+      "prompt_tokens": 11662,
+      "compression_percent": 81.0,
+      "methods_total": 311,
+      "methods_covered": 41,
+      "coverage_percent": 13.2,
+      "tokens_per_coverage_point": 884.6
+    },
+    {
+      "max_file_chars": 3000,
+      "context_chars": 55369,
+      "prompt_tokens": 13843,
+      "compression_percent": 77.5,
+      "methods_total": 311,
+      "methods_covered": 53,
+      "coverage_percent": 17.0,
+      "tokens_per_coverage_point": 812.3
+    },
+    {
+      "max_file_chars": 4000,
+      "context_chars": 71665,
+      "prompt_tokens": 17917,
+      "compression_percent": 70.9,
+      "methods_total": 311,
+      "methods_covered": 76,
+      "coverage_percent": 24.4,
+      "tokens_per_coverage_point": 733.2
+    },
+    {
+      "max_file_chars": 5000,
+      "context_chars": 87665,
+      "prompt_tokens": 21917,
+      "compression_percent": 64.4,
+      "methods_total": 311,
+      "methods_covered": 99,
+      "coverage_percent": 31.8,
+      "tokens_per_coverage_point": 688.5
+    },
+    {
+      "max_file_chars": 7000,
+      "context_chars": 119291,
+      "prompt_tokens": 29823,
+      "compression_percent": 51.5,
+      "methods_total": 311,
+      "methods_covered": 148,
+      "coverage_percent": 47.6,
+      "tokens_per_coverage_point": 626.7
+    },
+    {
+      "max_file_chars": 10000,
+      "context_chars": 162422,
+      "prompt_tokens": 40606,
+      "compression_percent": 34.0,
+      "methods_total": 311,
+      "methods_covered": 197,
+      "coverage_percent": 63.3,
+      "tokens_per_coverage_point": 641.0
+    },
+    {
+      "max_file_chars": 15000,
+      "context_chars": 209132,
+      "prompt_tokens": 52283,
+      "compression_percent": 15.0,
+      "methods_total": 311,
+      "methods_covered": 254,
+      "coverage_percent": 81.7,
+      "tokens_per_coverage_point": 640.2
+    },
+    {
+      "max_file_chars": null,
+      "context_chars": 245997,
+      "prompt_tokens": 61500,
+      "compression_percent": 0.0,
+      "methods_total": 311,
+      "methods_covered": 311,
+      "coverage_percent": 100.0,
+      "tokens_per_coverage_point": 615.0
+    }
+  ],
+  "cycle_comparison": [
+    {
+      "generations": 1,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 43834.0,
+      "naive_prompt_tokens": 43834,
+      "savings_percent": 0.0,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 2
+    },
+    {
+      "generations": 2,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 21917.0,
+      "naive_prompt_tokens": 87668,
+      "savings_percent": 50.0,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 4
+    },
+    {
+      "generations": 3,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 14611.3,
+      "naive_prompt_tokens": 131502,
+      "savings_percent": 66.7,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 6
+    },
+    {
+      "generations": 4,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 10958.5,
+      "naive_prompt_tokens": 175336,
+      "savings_percent": 75.0,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 8
+    },
+    {
+      "generations": 5,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 8766.8,
+      "naive_prompt_tokens": 219170,
+      "savings_percent": 80.0,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 10
+    },
+    {
+      "generations": 6,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 7305.7,
+      "naive_prompt_tokens": 263004,
+      "savings_percent": 83.3,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 12
+    },
+    {
+      "generations": 7,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 6262.0,
+      "naive_prompt_tokens": 306838,
+      "savings_percent": 85.7,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 14
+    },
+    {
+      "generations": 8,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 5479.2,
+      "naive_prompt_tokens": 350672,
+      "savings_percent": 87.5,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 16
+    },
+    {
+      "generations": 9,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 4870.4,
+      "naive_prompt_tokens": 394506,
+      "savings_percent": 88.9,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 18
+    },
+    {
+      "generations": 10,
+      "proposed_prompt_tokens": 43834,
+      "proposed_amortized_per_generation": 4383.4,
+      "naive_prompt_tokens": 438340,
+      "savings_percent": 90.0,
+      "proposed_llm_calls": 2,
+      "naive_llm_calls": 20
+    }
+  ],
+  "assumptions": [
+    "The wake prompt is the project context built by ContextBuilder.",
+    "One wake cycle = generator call + reviewer call = 2 LLM calls.",
+    "The deterministic sleep loop spends 0 LLM tokens.",
+    "The naive baseline re-runs generator+reviewer for every generation.",
+    "Completion tokens and the optional one-shot decompile are excluded."
+  ]
+}
