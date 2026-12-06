@@ -1,20 +1,25 @@
 """Experiment runner for the wake-sleep knowledge analysis pipeline.
 
 Runs the cold (LLM-free) wake-sleep cycle, AST-based mutation testing with
-compilation and optional test execution, determinism checks and a generation
-sweep, and (optionally) the hot LLM wake loop through Selectel Token Factory.
-All statistics are stored in an in-memory SQLite database (KnowledgeStore)
-and mirrored to JSON; five paper-grade figures are rendered with matplotlib.
+compilation and optional test execution, determinism checks, a generation
+sweep, a context-compression token-economy study, and (optionally) the hot
+LLM wake loop through Selectel Token Factory. All statistics are stored in an
+in-memory SQLite database (KnowledgeStore) and mirrored to JSON; six
+paper-grade figures are rendered with matplotlib.
 
 Usage (from the python/ directory):
     python experiments.py                 # all experiments incl. LLM + execution
     python experiments.py --no-llm        # offline: skip the hot LLM loop
     python experiments.py --no-exec       # skip mutant test execution (faster)
+    python experiments.py --token-only    # only the offline token-economy study
 """
 
 import argparse
+import ast
 import hashlib
 import json
+import shutil
+import tempfile
 import time
 from pathlib import Path
 from typing import Optional
@@ -276,6 +281,152 @@ def run_exp6_clustering(mutants: Optional[list] = None, execute: bool = True) ->
     return result
 
 
+def estimate_prompt_tokens(text: str) -> int:
+    """Deterministic local prompt-token estimate (~4 characters per token).
+
+    The estimate avoids a network call and a tokenizer dependency; it is used
+    only for the relative token-economy comparison, not for billing.
+    """
+    return (len(text) + 3) // 4
+
+
+def _production_project_view(project_dir: Path, destination: Path) -> Path:
+    """Copy the production files (no tests, no experiment runner) to a temp tree.
+
+    The token estimate must not depend on the experiment runner itself;
+    otherwise every edit to experiments.py would change the measured prompt.
+    """
+    builder = ContextBuilder()
+    view = destination / "AgentAI-production"
+    view.mkdir(parents=True, exist_ok=True)
+    for path in sorted(project_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(project_dir)
+        if any(part in builder.ignore_dirs for part in rel.parts):
+            continue
+        if path.name == "experiments.py" or "tests" in rel.parts:
+            continue
+        if path.suffix.lower() not in builder.valid_extensions:
+            continue
+        try:
+            if path.stat().st_size > builder.max_file_size:
+                continue
+        except OSError:
+            continue
+        target = view / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+    return view
+
+
+def run_exp7_token_economy(default_budget: int = 5000,
+                           budgets: Optional[list] = None,
+                           max_generations: int = 10) -> dict:
+    """Exp 7: prompt-token cost of the wake context and its trade-offs.
+
+    Two comparisons are computed locally without any LLM call:
+      (a) context compression (per-file character budget) vs. prompt tokens
+          and vs. the share of methods that still fit into the context;
+      (b) sleep generations G vs. token cost per generation: a naive agent
+          re-runs the generator+reviewer every generation, whereas the
+          wake-sleep architecture pays for one wake per cycle (sleep = 0).
+    """
+    print("\n=== Exp 7: token economy and context-compression trade-off ===")
+    budgets = budgets or [500, 1000, 1500, 2000, 2500, 3000, 4000,
+                          default_budget, 7000, 10000, 15000, None]
+
+    with tempfile.TemporaryDirectory(prefix="agentai_token_") as tmp:
+        view = _production_project_view(PYTHON_DIR, Path(tmp))
+        py_files = sorted(view.rglob("*.py"))
+
+        definitions = []
+        for path in py_files:
+            try:
+                source = path.read_text(encoding="utf-8", errors="replace")
+                tree = ast.parse(source)
+            except (OSError, SyntaxError):
+                continue
+            line_offsets = [0]
+            for line in source.splitlines(keepends=True):
+                line_offsets.append(line_offsets[-1] + len(line))
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    if node.end_lineno:
+                        end = line_offsets[min(node.end_lineno, len(line_offsets) - 1)]
+                        definitions.append(end)
+        total_definitions = len(definitions)
+
+        full_context = ContextBuilder(max_file_chars=10 ** 9).build_prompt_context(str(view))
+        full_tokens = estimate_prompt_tokens(full_context)
+
+        sweep = []
+        for budget in budgets:
+            limit = 10 ** 9 if budget is None else budget
+            context = ContextBuilder(max_file_chars=limit).build_prompt_context(str(view))
+            tokens = estimate_prompt_tokens(context)
+            if budget is None:
+                covered = total_definitions
+            else:
+                covered = sum(1 for end in definitions if end <= limit)
+            coverage = 100.0 * covered / total_definitions if total_definitions else 0.0
+            compression = 100.0 * (1.0 - tokens / full_tokens) if full_tokens else 0.0
+            sweep.append({
+                "max_file_chars": budget,
+                "context_chars": len(context),
+                "prompt_tokens": tokens,
+                "compression_percent": round(compression, 1),
+                "methods_total": total_definitions,
+                "methods_covered": covered,
+                "coverage_percent": round(coverage, 1),
+                "tokens_per_coverage_point": round(tokens / coverage, 1) if coverage else None,
+            })
+
+    default_row = next(row for row in sweep
+                       if row["max_file_chars"] == default_budget)
+    wake_tokens = 2 * default_row["prompt_tokens"]  # generator + reviewer
+    cycle_comparison = []
+    for generations in range(1, max_generations + 1):
+        naive_tokens = wake_tokens * generations
+        cycle_comparison.append({
+            "generations": generations,
+            "proposed_prompt_tokens": wake_tokens,
+            "proposed_amortized_per_generation": round(wake_tokens / generations, 1),
+            "naive_prompt_tokens": naive_tokens,
+            "savings_percent": round(100.0 * (1.0 - 1.0 / generations), 1),
+            "proposed_llm_calls": 2,
+            "naive_llm_calls": 2 * generations,
+        })
+
+    data = {
+        "experiment": "token_economy",
+        "token_estimate": "ceil(characters / 4); prompt tokens only, completion excluded",
+        "default_max_file_chars": default_budget,
+        "full_prompt_tokens": full_tokens,
+        "definitions_total": total_definitions,
+        "full_context_chars": len(full_context),
+        "compression_sweep": sweep,
+        "cycle_comparison": cycle_comparison,
+        "assumptions": [
+            "The wake prompt is the project context built by ContextBuilder.",
+            "One wake cycle = generator call + reviewer call = 2 LLM calls.",
+            "The deterministic sleep loop spends 0 LLM tokens.",
+            "The naive baseline re-runs generator+reviewer for every generation.",
+            "Completion tokens and the optional one-shot decompile are excluded.",
+        ],
+    }
+    save_json("exp7_token_economy.json", data)
+    print(f"  full context: {full_tokens} prompt tokens, "
+          f"{total_definitions} methods")
+    print(f"  default budget {default_budget} chars/file: "
+          f"{default_row['prompt_tokens']} tokens "
+          f"({default_row['compression_percent']}% compression), "
+          f"coverage {default_row['coverage_percent']}%")
+    print(f"  wake-sleep at G=10: {cycle_comparison[-1]['proposed_amortized_per_generation']} "
+          f"vs naive {wake_tokens} tokens per generation")
+    return data
+
+
 def run_exp5_llm_wake() -> dict:
     """Exp 5: hot wake loop through Selectel Token Factory (LLMs on)."""
     print("\n=== Exp 5: hot wake loop (LLMs on, Selectel Token Factory) ===")
@@ -320,7 +471,7 @@ def run_exp5_llm_wake() -> dict:
 
 
 # ======================================================================
-# Figures (4 for the paper, 2 supplementary)
+# Figures (6 main + 2 supplementary)
 # ======================================================================
 
 def fig1_architecture() -> Path:
@@ -614,6 +765,83 @@ def fig5_clustering(exp6: dict) -> Path:
     return out
 
 
+def fig6_token_economy(exp7: dict) -> Path:
+    print("[FIG 6] Token economy: compression trade-off and bounded calls")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
+
+    rows = exp7["compression_sweep"]
+    compression = [r["compression_percent"] for r in rows]
+    tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
+    coverage = [r["coverage_percent"] for r in rows]
+
+    ax1.plot(compression, tokens, "o-", color=C_BLUE, lw=2,
+             label="prompt tokens per wake (left)")
+    ax1.set_xlabel("context compression (% of full project text removed)")
+    ax1.set_ylabel("prompt tokens per wake, thousand", color=C_BLUE)
+    ax1.tick_params(axis="y", labelcolor=C_BLUE)
+    ax1.spines[["top"]].set_visible(False)
+
+    ax1b = ax1.twinx()
+    ax1b.plot(compression, coverage, "s--", color=C_ORANGE, lw=2,
+              label="methods fully inside context (right)")
+    ax1b.set_ylabel("methods fully inside context, %", color=C_ORANGE)
+    ax1b.tick_params(axis="y", labelcolor=C_ORANGE)
+    ax1b.set_ylim(-3, 105)
+
+    default = next(r for r in rows
+                   if r["max_file_chars"] == exp7["default_max_file_chars"])
+    ax1.axvline(default["compression_percent"], color=C_GRAY, ls=":", lw=1.2)
+    ax1.annotate(
+        f"default {default['max_file_chars']} chars/file\n"
+        f"{default['prompt_tokens'] / 1000.0:.1f}k tokens, "
+        f"{default['coverage_percent']:.0f}% coverage",
+        xy=(default["compression_percent"], default["prompt_tokens"] / 1000.0),
+        xytext=(default["compression_percent"] + 6,
+                max(2.0, default["prompt_tokens"] / 1000.0 - 12)),
+        fontsize=8.5, color="#444444",
+        arrowprops=dict(arrowstyle="->", color=C_GRAY, lw=1.0),
+    )
+    lines1, labels1 = ax1.get_legend_handles_labels()
+    lines2, labels2 = ax1b.get_legend_handles_labels()
+    ax1.legend(lines1 + lines2, labels1 + labels2, frameon=False,
+               loc="upper right", fontsize=8.5)
+    ax1.set_title("(a) More compression: fewer tokens, less coverage")
+
+    cycles = exp7["cycle_comparison"]
+    generations = [c["generations"] for c in cycles]
+    naive = [c["naive_prompt_tokens"] / 1000.0 for c in cycles]
+    amortized = [c["proposed_amortized_per_generation"] / 1000.0 for c in cycles]
+
+    ax2.plot(generations, naive, "o-", color=C_RED, lw=2,
+             label="naive: LLM re-analysis every generation")
+    ax2.plot(generations, amortized, "s-", color=C_GREEN, lw=2,
+             label="wake-sleep: wake cost amortized per generation")
+    ax2.set_xlabel("sleep generations G")
+    ax2.set_ylabel("prompt tokens per generation, thousand")
+    ax2.set_title("(b) Deeper sleep: lower amortized token cost")
+    ax2.legend(frameon=False, fontsize=8.5, loc="center right")
+    ax2.spines[["top", "right"]].set_visible(False)
+    ax2.annotate(
+        f"\u00d7{generations[-1]} fewer tokens\nper generation at G={generations[-1]}",
+        xy=(generations[-1], amortized[-1]),
+        xytext=(generations[-1] - 5.5, amortized[-1] + 10),
+        fontsize=8.5, color="#444444",
+        arrowprops=dict(arrowstyle="->", color=C_GRAY, lw=1.0),
+    )
+
+    fig.suptitle(
+        "Token economy of the wake-sleep architecture "
+        "(local estimate: prompt tokens ~ characters / 4)",
+        fontsize=13, fontweight="bold",
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIGURES_DIR / "fig6_token_economy.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
 def figs_supplementary(exp1: dict, exp3: dict) -> None:
     print("[FIGS +] Supplementary figures")
     SUPPLEMENT_DIR.mkdir(parents=True, exist_ok=True)
@@ -659,14 +887,25 @@ def main():
     parser.add_argument("--no-llm", action="store_true", help="skip the hot LLM wake loop")
     parser.add_argument("--no-exec", action="store_true", help="skip mutant test execution")
     parser.add_argument("--generations", type=int, default=5, help="generations for Exp 1")
+    parser.add_argument("--token-only", action="store_true",
+                        help="only run the offline token-economy study and its figure")
     args = parser.parse_args()
 
     t0 = time.time()
+    if args.token_only:
+        exp7 = run_exp7_token_economy()
+        fig6_token_economy(exp7)
+        print(f"\n[OK] Token-economy study finished in {time.time() - t0:.1f}s")
+        print(f"  results: {RESULTS_DIR}")
+        print(f"  figures: {FIGURES_DIR}")
+        return
+
     exp1 = run_exp1_cold_sleep(generations=args.generations)
     exp2 = run_exp2_code_mutation(execute=not args.no_exec)
     exp3 = run_exp3_determinism()
     exp4 = run_exp4_generation_sweep()
     exp6 = run_exp6_clustering(mutants=exp2["mutants"])
+    exp7 = run_exp7_token_economy()
     if args.no_llm:
         exp5 = None
     else:
@@ -681,6 +920,7 @@ def main():
     fig3_evolution(exp1)
     fig4_abduction(exp1, exp4, exp3)
     fig5_clustering(exp6)
+    fig6_token_economy(exp7)
     figs_supplementary(exp1, exp3)
 
     print(f"\n[OK] All experiments finished in {time.time() - t0:.1f}s")

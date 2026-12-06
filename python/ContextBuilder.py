@@ -5,8 +5,9 @@ from pathlib import Path
 
 
 class ContextBuilder:
-    def __init__(self):
+    def __init__(self, max_file_chars: int = 5000):
         self.logger = logging.getLogger(__name__)
+        self.max_file_chars = max(0, int(max_file_chars))
         self.valid_extensions = {
             '.py', '.js', '.jsx', '.ts', '.tsx', '.html', '.css', '.scss', '.json',
             '.yaml', '.yml', '.md', '.txt', '.xml', '.sql', '.java', '.cpp', '.c',
@@ -204,7 +205,7 @@ class ContextBuilder:
         ]
         for rel_path, content in chunks['file_contents'].items():
             parts.append(f"\n--- START: {rel_path} ---\n")
-            parts.append(content[:5000])  # Ограничиваем длину файла в контексте
+            parts.append(content[:self.max_file_chars])  # Ограничиваем длину файла в контексте
             parts.append(f"\n--- END: {rel_path} ---\n")
 
         if chunks['readme']:
