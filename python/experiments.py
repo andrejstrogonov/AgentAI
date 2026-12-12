@@ -12,15 +12,19 @@ Usage (from the python/ directory):
     python experiments.py --no-llm        # offline: skip the hot LLM loop
     python experiments.py --no-exec       # skip mutant test execution (faster)
     python experiments.py --token-only    # only the offline token-economy study
+    python experiments.py --quality-only  # offline code-quality visibility vs token budget
 """
 
 import argparse
 import ast
+import bisect
 import hashlib
 import json
+import math
 import shutil
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Optional
 
@@ -33,6 +37,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from ClusteringEngine import ClusteringEngine
 from ContextBuilder import ContextBuilder
 from KnowledgeBase import KnowledgeBase
+from MetricsTree import MetricsTree
 from MutationEngine import MutationEngine
 from WakeSleepEngine import WakeSleepEngine
 
@@ -424,6 +429,244 @@ def run_exp7_token_economy(default_budget: int = 5000,
           f"coverage {default_row['coverage_percent']}%")
     print(f"  wake-sleep at G=10: {cycle_comparison[-1]['proposed_amortized_per_generation']} "
           f"vs naive {wake_tokens} tokens per generation")
+    return data
+
+
+TOKEN_BUDGETS = [500, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 10000, 15000, None]
+UNLIMITED_BUDGET = 10 ** 9
+QUALITY_TOP_N = 10
+# MI is excluded: the project-level value is clamped to 0 even on the full tree, so its relative error is undefined.
+QUALITY_AGGREGATES = ("cyclomatic", "cognitive", "loc_physical", "halstead_volume")
+
+
+def _truncate_production_view(view: Path, destination: Path, limit: int) -> Path:
+    """Copy the production view with each Python file cut to `limit` characters, as the wake prompt shows it."""
+    root = destination / view.name
+    for path in sorted(view.rglob("*.py")):
+        target = root / path.relative_to(view)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source = path.read_text(encoding="utf-8", errors="replace")
+        target.write_text(source[:limit], encoding="utf-8")
+    return root
+
+
+def _percent(part: float, whole: float) -> Optional[float]:
+    return round(100.0 * part / whole, 1) if whole else None
+
+
+RISK_BANDS = ((10, "1-10"), (20, "11-20"), (50, "21-50"), (math.inf, ">50"))
+DISTRIBUTION_METRICS = ("cyclomatic", "cognitive", "halstead_volume", "mi")
+
+
+def _risk_band(cyclomatic: float) -> str:
+    return next(label for limit, label in RISK_BANDS if cyclomatic <= limit)
+
+
+def _band_shares(cyclomatic_values: list) -> dict:
+    counts = Counter(_risk_band(v) for v in cyclomatic_values)
+    return {label: _percent(counts[label], len(cyclomatic_values)) for _, label in RISK_BANDS}
+
+
+def _percentile(values: list, q: float) -> Optional[float]:
+    """Nearest-rank percentile; None for an empty sample."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    return ordered[max(0, math.ceil(q * len(ordered)) - 1)]
+
+
+def _summaries(metrics: list) -> dict:
+    return {name: {"median": _percentile([m[name] for m in metrics], 0.5),
+                   "p90": _percentile([m[name] for m in metrics], 0.9)}
+            for name in DISTRIBUTION_METRICS}
+
+
+def _ks_statistic(sample: list, reference: list) -> Optional[float]:
+    """Two-sample Kolmogorov-Smirnov distance: how far the visible distribution moved from the full one."""
+    if not sample or not reference:
+        return None
+    a, b = sorted(sample), sorted(reference)
+    return round(max(abs(bisect.bisect_right(a, v) / len(a) - bisect.bisect_right(b, v) / len(b))
+                     for v in set(a) | set(b)), 4)
+
+
+def _hotspots_by_file(tree: MetricsTree) -> dict:
+    grouped: dict = {}
+    for hotspot in tree.hotspots(top=UNLIMITED_BUDGET):
+        grouped.setdefault(hotspot["path"], set()).add((hotspot["qualified"], hotspot["metric"]))
+    return grouped
+
+
+def _quality_row(budget: Optional[int], full_tree: MetricsTree,
+                 trunc_tree: MetricsTree, prompt_tokens: int) -> dict:
+    full_funcs = {f.qualified: f for f in full_tree._iter_functions()}
+    trunc_funcs = {f.qualified: f for f in trunc_tree._iter_functions()}
+    visible = [q for q in full_funcs if q in trunc_funcs]
+    distorted = sum(1 for q in visible if trunc_funcs[q].metrics != full_funcs[q].metrics)
+
+    full_cc = sum(f.metrics["cyclomatic"] for f in full_funcs.values())
+    visible_cc = sum(full_funcs[q].metrics["cyclomatic"] for q in visible)
+
+    full_hot = {(h["qualified"], h["metric"]) for h in full_tree.hotspots(top=UNLIMITED_BUDGET)}
+    trunc_hot = {(h["qualified"], h["metric"]) for h in trunc_tree.hotspots(top=UNLIMITED_BUDGET)}
+    top_full = sorted(full_funcs, key=lambda q: (-full_funcs[q].metrics["cognitive"], q))[:QUALITY_TOP_N]
+    top_visible = sum(1 for q in top_full if q in trunc_funcs)
+
+    aggregates = {}
+    for metric in QUALITY_AGGREGATES:
+        full_value = full_tree.root.metrics.get(metric, 0)
+        trunc_value = trunc_tree.root.metrics.get(metric, 0)
+        aggregates[metric] = {
+            "full": round(full_value, 2),
+            "truncated": round(trunc_value, 2),
+            "error_percent": _percent(abs(trunc_value - full_value), full_value),
+        }
+    aggregates["hotspots"] = {
+        "full": len(full_hot),
+        "truncated": len(trunc_hot),
+        "error_percent": _percent(abs(len(trunc_hot) - len(full_hot)), len(full_hot)),
+    }
+
+    parse_error_files = {node.path for node in trunc_tree.root.children if "parse_error" in node.metrics}
+    full_hot_by_file = _hotspots_by_file(full_tree)
+    trunc_hot_by_file = _hotspots_by_file(trunc_tree)
+    functions_by_file = Counter(f.path for f in full_funcs.values())
+    visible_by_file = Counter(full_funcs[q].path for q in visible)
+    visible_cc_by_file = Counter()
+    for q in visible:
+        visible_cc_by_file[full_funcs[q].path] += full_funcs[q].metrics["cyclomatic"]
+
+    files = []
+    parsed_loc = total_loc = flipped = 0
+    for node in full_tree.root.children:
+        parse_failed = node.path in parse_error_files
+        verdict_flipped = parse_failed or (
+            full_hot_by_file.get(node.path, set()) != trunc_hot_by_file.get(node.path, set()))
+        loc = int(node.metrics.get("loc_physical", 0))
+        total_loc += loc
+        if not parse_failed:
+            parsed_loc += loc
+        flipped += verdict_flipped
+        files.append({
+            "file": node.path,
+            "loc": loc,
+            "functions": functions_by_file[node.path],
+            "visible": visible_by_file[node.path],
+            "cc_full": int(node.metrics.get("cyclomatic", 0)),
+            "cc_visible": visible_cc_by_file[node.path],
+            "parse_error": parse_failed,
+            "verdict_flipped": verdict_flipped,
+        })
+
+    full_metrics = [f.metrics for f in full_funcs.values()]
+    visible_metrics = [full_funcs[q].metrics for q in visible]
+    full_cc_values = [m["cyclomatic"] for m in full_metrics]
+    visible_cc_values = [m["cyclomatic"] for m in visible_metrics]
+    high_cc = full_tree.thresholds["cyclomatic"]["warn"]
+    high_full = sum(1 for v in full_cc_values if v >= high_cc)
+    high_visible = sum(1 for v in visible_cc_values if v >= high_cc)
+
+    return {
+        "max_file_chars": budget,
+        "prompt_tokens": prompt_tokens,
+        "functions_total": len(full_funcs),
+        "functions_visible": len(visible),
+        "functions_distorted": distorted,
+        "visibility_functions_percent": _percent(len(visible), len(full_funcs)),
+        "visibility_cc_percent": _percent(visible_cc, full_cc),
+        "hotspots_full": len(full_hot),
+        "hotspot_recall_percent": _percent(len(full_hot & trunc_hot), len(full_hot)),
+        "hotspots_false_positive": len(trunc_hot - full_hot),
+        "top10_coverage_percent": _percent(top_visible, QUALITY_TOP_N),
+        "parse_error_files": len(parse_error_files),
+        "distribution": {"full": _summaries(full_metrics), "visible": _summaries(visible_metrics)},
+        "risk_bands": {"full": _band_shares(full_cc_values), "visible": _band_shares(visible_cc_values)},
+        "high_risk_share_percent": {
+            "full": _percent(high_full, len(full_cc_values)),
+            "visible": _percent(high_visible, len(visible_cc_values)),
+        },
+        "high_risk_coverage_percent": _percent(high_visible, high_full),
+        "ks_cyclomatic": _ks_statistic(visible_cc_values, full_cc_values),
+        "line_coverage_percent": _percent(parsed_loc, total_loc),
+        "robustness_failure_percent": _percent(len(parse_error_files), len(files)),
+        "fragility_percent": _percent(flipped, len(files)),
+        "files_total": len(files),
+        "files_flipped": flipped,
+        "aggregates": aggregates,
+        "files": files,
+    }
+
+
+def run_exp8_quality_under_budget(budgets: Optional[list] = None) -> dict:
+    """Exp 8: Metrics Tree quality visible to the wake prompt at each token budget.
+
+    For every per-file character budget the production code is truncated exactly
+    as ContextBuilder truncates it, a second Metrics Tree is built on the truncated
+    copy, and the two trees are compared (visibility, hotspot recall, top-10
+    coverage, aggregate distortion). Token cost is the same estimate as Exp 7.
+    """
+    print("\n=== Exp 8: code-quality visibility under token budgets (Metrics Tree) ===")
+    budgets = budgets or TOKEN_BUDGETS
+
+    with tempfile.TemporaryDirectory(prefix="agentai_quality_") as tmp:
+        tmp_path = Path(tmp)
+        view = _production_project_view(PYTHON_DIR, tmp_path / "source")
+        full_tree = MetricsTree.build(view)
+
+        rows = []
+        for budget in budgets:
+            limit = UNLIMITED_BUDGET if budget is None else budget
+            truncated = _truncate_production_view(view, tmp_path / f"budget_{limit}", limit)
+            trunc_tree = MetricsTree.build(truncated)
+            context = ContextBuilder(max_file_chars=limit).build_prompt_context(str(view))
+            rows.append(_quality_row(budget, full_tree, trunc_tree, estimate_prompt_tokens(context)))
+
+    unlimited = rows[-1]
+    for row in rows:
+        row["compression_percent"] = round(
+            100.0 * (1.0 - row["prompt_tokens"] / unlimited["prompt_tokens"]), 1)
+
+    monotone = {
+        key: all(a[key] <= b[key] for a, b in zip(rows, rows[1:]))
+        for key in ("visibility_functions_percent", "visibility_cc_percent",
+                    "hotspot_recall_percent", "top10_coverage_percent",
+                    "line_coverage_percent", "high_risk_coverage_percent")
+    }
+    knee = next((r for r in rows if r["max_file_chars"] is not None
+                 and r["hotspot_recall_percent"] >= 95.0
+                 and r["top10_coverage_percent"] >= 90.0), None)
+
+    data = {
+        "experiment": "quality_under_budget",
+        "token_estimate": "ceil(characters / 4); prompt tokens only, same as Exp 7",
+        "methods_total": unlimited["functions_total"],
+        "hotspot_thresholds": full_tree.thresholds,
+        "rows": rows,
+        "monotone_non_decreasing": monotone,
+        "knee": None if knee is None else {
+            "max_file_chars": knee["max_file_chars"],
+            "prompt_tokens": knee["prompt_tokens"],
+            "compression_percent": knee["compression_percent"],
+            "criteria": "hotspot recall >= 95% and top-10 coverage >= 90%",
+        },
+        "assumptions": [
+            "The truncated view applies content[:max_file_chars] to every Python file, as ContextBuilder does.",
+            "A function is visible if its qualified name exists in the truncated Metrics Tree.",
+            "Hotspots use the default Metrics Tree thresholds; the quality DSL is not applied.",
+            "Aggregates are read from the tree root, as MetricsTree.summary() does; MI is omitted because its project-level value is clamped to 0.",
+            "Token cost is a local estimate; no LLM call is made.",
+        ],
+    }
+    save_json("exp8_quality_under_budget.json", data)
+    print(f"  methods: {data['methods_total']}, unlimited context: {unlimited['prompt_tokens']} tokens")
+    for row in rows:
+        print(f"  budget {str(row['max_file_chars']):>5}: tokens {row['prompt_tokens']:>6}, "
+              f"methods {row['visibility_functions_percent']:>5}%, "
+              f"CC {row['visibility_cc_percent']:>5}%, "
+              f"hotspots {row['hotspot_recall_percent']:>5}%, "
+              f"top-10 {row['top10_coverage_percent']:>5}%")
+    print(f"  monotone: {monotone}")
+    print(f"  knee: {data['knee']}")
     return data
 
 
@@ -842,6 +1085,188 @@ def fig6_token_economy(exp7: dict) -> Path:
     return out
 
 
+def fig7_quality_budget(exp8: dict) -> Path:
+    print("[FIG 7] Code-quality visibility and aggregate distortion vs token budget")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
+    rows = exp8["rows"]
+    tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
+
+    series = [
+        ("visibility_functions_percent", "methods visible", C_BLUE, "o-"),
+        ("visibility_cc_percent", "cyclomatic complexity visible", C_ORANGE, "s--"),
+        ("hotspot_recall_percent", "hotspots recalled", C_RED, "^-"),
+        ("top10_coverage_percent", "top-10 cognitive visible", C_GREEN, "D:"),
+    ]
+    for key, label, color, style in series:
+        ax1.plot(tokens, [r[key] for r in rows], style, color=color, lw=2, label=label)
+    ax1.set_xlabel("prompt tokens per wake, thousand")
+    ax1.set_ylabel("share of full-project value, %")
+    ax1.set_ylim(-3, 103)
+    ax1.set_title("(a) What the wake prompt sees")
+    ax1.legend(frameon=False, fontsize=8.5, loc="lower right")
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    distortion = [
+        ("cyclomatic", "CC", C_RED),
+        ("cognitive", "cognitive", C_ORANGE),
+        ("loc_physical", "LOC", C_BLUE),
+        ("halstead_volume", "Halstead volume", C_GREEN),
+        ("hotspots", "hotspot count", "#7b4fa0"),
+    ]
+    for key, label, color in distortion:
+        errors = [r["aggregates"][key]["error_percent"] for r in rows]
+        ax2.plot(tokens, errors, "o-", color=color, lw=2, label=label)
+    ax2.set_xlabel("prompt tokens per wake, thousand")
+    ax2.set_ylabel("|truncated - full| / full, %")
+    ax2.set_title("(b) Distortion of Metrics Tree aggregates")
+    ax2.legend(frameon=False, fontsize=8.5, loc="upper right")
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle(
+        "Code quality seen by the wake prompt vs token budget "
+        "(Metrics Tree, local, 0 LLM calls)",
+        fontsize=13, fontweight="bold",
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIGURES_DIR / "fig7_quality_budget.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
+def _plot_value(value: Optional[float]) -> float:
+    return float("nan") if value is None else value
+
+
+def fig8_distribution(exp8: dict) -> Path:
+    print("[FIG 8] Risk-band distribution of visible functions and CC percentiles vs token budget")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.8))
+    rows = exp8["rows"]
+    labels = ["full" if r["max_file_chars"] is None else str(r["max_file_chars"]) for r in rows]
+    positions = list(range(len(rows)))
+
+    bottom = [0.0] * len(rows)
+    band_colors = [C_GREEN, C_ORANGE, C_RED, "#6b1d1d"]
+    for (_, band), color in zip(RISK_BANDS, band_colors):
+        heights = [r["risk_bands"]["visible"][band] or 0.0 for r in rows]
+        ax1.bar(positions, heights, bottom=bottom, color=color, label=f"CC {band}")
+        bottom = [b + h for b, h in zip(bottom, heights)]
+    ax1.set_xticks(positions)
+    ax1.set_xticklabels(labels, rotation=45, fontsize=8)
+    ax1.set_xlabel("max_file_chars per file (full = no limit)")
+    ax1.set_ylabel("share of visible functions, %")
+    ax1.set_ylim(0, 100)
+    ax1.legend(frameon=False, fontsize=8, ncol=4, loc="upper left", bbox_to_anchor=(0.0, -0.3))
+    ax1.set_title("(a) Risk-band mix of visible functions")
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
+    median = [_plot_value(r["distribution"]["visible"]["cyclomatic"]["median"]) for r in rows]
+    p90 = [_plot_value(r["distribution"]["visible"]["cyclomatic"]["p90"]) for r in rows]
+    high = [_plot_value(r["high_risk_share_percent"]["visible"]) for r in rows]
+    full = rows[-1]["distribution"]["full"]["cyclomatic"]
+    ax2.plot(tokens, median, "o-", color=C_BLUE, lw=2, label="median CC, visible")
+    ax2.plot(tokens, p90, "s-", color=C_ORANGE, lw=2, label="p90 CC, visible")
+    ax2.axhline(full["median"], color=C_BLUE, ls=":", lw=1.2, label="median CC, full")
+    ax2.axhline(full["p90"], color=C_ORANGE, ls=":", lw=1.2, label="p90 CC, full")
+    ax2.set_xlabel("prompt tokens per wake, thousand")
+    ax2.set_ylabel("cyclomatic complexity per function")
+    ax2.spines[["top"]].set_visible(False)
+    twin = ax2.twinx()
+    twin.plot(tokens, high, "^--", color=C_RED, lw=2, label="CC >= 10 share, visible (right)")
+    twin.set_ylabel("high-risk share of visible functions, %", color=C_RED)
+    twin.tick_params(axis="y", labelcolor=C_RED)
+    handles1, labels1 = ax2.get_legend_handles_labels()
+    handles2, labels2 = twin.get_legend_handles_labels()
+    ax2.legend(handles1 + handles2, labels1 + labels2, frameon=False, fontsize=8, loc="upper left")
+    ax2.set_title("(b) Central tendency and tail shift")
+
+    fig.suptitle("Distribution of cyclomatic complexity seen by the wake prompt "
+                 "(Metrics Tree, 0 LLM calls)", fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIGURES_DIR / "fig8_distribution.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
+def fig10_metrics_distribution(exp8: dict) -> Path:
+    print("[FIG 10] Median and p90 of each main metric among visible functions vs token budget")
+    rows = exp8["rows"]
+    tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
+    titles = {"cyclomatic": "Cyclomatic complexity (McCabe)",
+              "cognitive": "Cognitive complexity",
+              "halstead_volume": "Halstead volume",
+              "mi": "Maintainability index (MI)"}
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8))
+    for ax, (metric, title) in zip(axes.flat, titles.items()):
+        full = rows[-1]["distribution"]["full"][metric]
+        median = [_plot_value(r["distribution"]["visible"][metric]["median"]) for r in rows]
+        p90 = [_plot_value(r["distribution"]["visible"][metric]["p90"]) for r in rows]
+        ax.plot(tokens, median, "o-", color=C_BLUE, lw=2, label="median, visible")
+        ax.plot(tokens, p90, "s-", color=C_ORANGE, lw=2, label="p90, visible")
+        ax.axhline(full["median"], color=C_BLUE, ls=":", lw=1.2, label="median, full")
+        ax.axhline(full["p90"], color=C_ORANGE, ls=":", lw=1.2, label="p90, full")
+        ax.set_title(title)
+        ax.set_xlabel("prompt tokens per wake, thousand")
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0, 0].legend(frameon=False, fontsize=8, loc="upper left")
+    fig.suptitle("Distribution of main Metrics Tree metrics among functions visible to the wake prompt "
+                 "(0 LLM calls)", fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    out = FIGURES_DIR / "fig10_metrics_distribution.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
+def fig9_coverage_fragility(exp8: dict) -> Path:
+    print("[FIG 9] Coverage and fragility vs token budget")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
+    rows = exp8["rows"]
+    tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
+
+    coverage = [
+        ("line_coverage_percent", "lines in parseable files", C_GRAY, "o-"),
+        ("visibility_functions_percent", "functions visible", C_BLUE, "s-"),
+        ("high_risk_coverage_percent", "high-risk functions (CC >= 10) visible", C_RED, "^-"),
+        ("hotspot_recall_percent", "hotspots recalled", C_ORANGE, "D--"),
+    ]
+    for key, label, color, style in coverage:
+        ax1.plot(tokens, [_plot_value(r[key]) for r in rows], style, color=color, lw=2, label=label)
+    ax1.set_xlabel("prompt tokens per wake, thousand")
+    ax1.set_ylabel("coverage of full-project value, %")
+    ax1.set_ylim(-3, 103)
+    ax1.set_title("(a) Coverage")
+    ax1.legend(frameon=False, fontsize=8, loc="lower right")
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    ax2.plot(tokens, [_plot_value(r["fragility_percent"]) for r in rows], "o-",
+             color=C_RED, lw=2, label="fragility: files whose verdict changes")
+    ax2.plot(tokens, [_plot_value(r["robustness_failure_percent"]) for r in rows], "s--",
+             color=C_ORANGE, lw=2, label="robustness failure: files not parsed")
+    ax2.plot(tokens, [_plot_value(r["ks_cyclomatic"]) * 100 for r in rows], "^:",
+             color=C_BLUE, lw=2, label="KS distance of CC distribution x100")
+    ax2.set_xlabel("prompt tokens per wake, thousand")
+    ax2.set_ylabel("% of files or distribution distance")
+    ax2.set_ylim(-3, 103)
+    ax2.set_title("(b) Fragility under truncated input")
+    ax2.legend(frameon=False, fontsize=8, loc="center right")
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle("Coverage and fragility of Metrics Tree analysis vs token budget "
+                 "(0 LLM calls)", fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIGURES_DIR / "fig9_coverage_fragility.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
 def figs_supplementary(exp1: dict, exp3: dict) -> None:
     print("[FIGS +] Supplementary figures")
     SUPPLEMENT_DIR.mkdir(parents=True, exist_ok=True)
@@ -889,6 +1314,8 @@ def main():
     parser.add_argument("--generations", type=int, default=5, help="generations for Exp 1")
     parser.add_argument("--token-only", action="store_true",
                         help="only run the offline token-economy study and its figure")
+    parser.add_argument("--quality-only", action="store_true",
+                        help="only run the offline code-quality vs token-budget study and its figure")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -900,12 +1327,22 @@ def main():
         print(f"  figures: {FIGURES_DIR}")
         return
 
+    if args.quality_only:
+        exp8 = run_exp8_quality_under_budget()
+        fig7_quality_budget(exp8)
+        fig8_distribution(exp8)
+        fig9_coverage_fragility(exp8)
+        fig10_metrics_distribution(exp8)
+        print(f"\n[OK] Quality-under-budget study finished in {time.time() - t0:.1f}s")
+        return
+
     exp1 = run_exp1_cold_sleep(generations=args.generations)
     exp2 = run_exp2_code_mutation(execute=not args.no_exec)
     exp3 = run_exp3_determinism()
     exp4 = run_exp4_generation_sweep()
     exp6 = run_exp6_clustering(mutants=exp2["mutants"])
     exp7 = run_exp7_token_economy()
+    exp8 = run_exp8_quality_under_budget()
     if args.no_llm:
         exp5 = None
     else:
@@ -921,6 +1358,10 @@ def main():
     fig4_abduction(exp1, exp4, exp3)
     fig5_clustering(exp6)
     fig6_token_economy(exp7)
+    fig7_quality_budget(exp8)
+    fig8_distribution(exp8)
+    fig9_coverage_fragility(exp8)
+    fig10_metrics_distribution(exp8)
     figs_supplementary(exp1, exp3)
 
     print(f"\n[OK] All experiments finished in {time.time() - t0:.1f}s")
