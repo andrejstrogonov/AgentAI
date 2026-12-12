@@ -263,7 +263,7 @@ def parse_config(text: str):
 def run_llm_tuning(model: str, strategy: str, run_seed: int, meter: TokenMeter):
     scenario = f"{model}:{strategy}:seed{run_seed}"
     tried, best, converged_at = [], None, None
-    tokens_total = 0
+    tokens_total, tokens_batch = 0, 0
     last_theta, last_batch = DEFAULT_THETA, run_batch(DEFAULT_THETA,
                                                       eval_seed(run_seed, -1))
     with meter.scenario(scenario):
@@ -286,6 +286,7 @@ def run_llm_tuning(model: str, strategy: str, run_seed: int, meter: TokenMeter):
             if theta is None:
                 theta = [0.5, 2.0 / 3.0, 1.0 / 3.0, 0.5]   # neutral fallback
             batch = run_batch(theta, eval_seed(run_seed, step))
+            tokens_batch += batch["tokens"]
             tried.append({"knobs": knobs(theta), **{key: batch[key]
                           for key in ("lead", "success", "escape_rate")}})
             fit = fitness_of(batch)
@@ -301,7 +302,9 @@ def run_llm_tuning(model: str, strategy: str, run_seed: int, meter: TokenMeter):
                     break
     return {"model": model, "strategy": strategy, "seed": run_seed,
             "iterations": len(tried), "converged_at": converged_at,
-            "tokens_total": tokens_total, "best_theta": best["theta"],
+            "tokens_total": tokens_total, "tokens_batch": tokens_batch,
+            "tokens_campaign": tokens_total + tokens_batch,
+            "best_theta": best["theta"],
             "best": {key: best[key] for key in ("lead", "success",
                                                 "escape_rate")},
             "tried": [{"knobs": describe(t["knobs"]),
@@ -335,8 +338,12 @@ def main():
                      and r["strategy"] == strategy]
             conv = [r["converged_at"] for r in group if r["converged_at"]]
             summary[f"{model}:{strategy}"] = {
-                "tokens_total": int(np.mean([r["tokens_total"] for r in group])),
-                "tokens_total_sd": int(np.std([r["tokens_total"] for r in group])),
+                "tokens_api": int(np.mean([r["tokens_total"] for r in group])),
+                "tokens_api_sd": int(np.std([r["tokens_total"] for r in group])),
+                "tokens_campaign": int(np.mean([r["tokens_campaign"]
+                                                for r in group])),
+                "tokens_campaign_sd": int(np.std([r["tokens_campaign"]
+                                                  for r in group])),
                 "converged_runs": len(conv),
                 "converged_at": round(float(np.mean(conv)), 1) if conv else None,
                 "final_lead": round(float(np.mean([r["final"]["lead"]
@@ -382,11 +389,12 @@ def make_figures(results: dict):
             errors.append(exp12.get(name, {}).get("tokens_total_sd", 0) / 1000.0)
             colors.append(C_BLUE)
         else:
-            values = [results["summary"][f"{m}:{s}"]["tokens_total"]
+            strategy = name.split(":")[1]
+            values = [results["summary"][f"{m}:{strategy}"]["tokens_campaign"]
                       for m in results["models"]]
             means.append(np.mean(values) / 1000.0)
             errors.append(np.std(values) / 1000.0)
-            colors.append(LLM_COLORS[s])
+            colors.append(LLM_COLORS[strategy])
     ax.barh(range(len(names)), means, xerr=errors, color=colors)
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels([EXP12_LABELS.get(n, STRATEGY_LABELS[n.split(":")[1]])
@@ -396,7 +404,8 @@ def make_figures(results: dict):
         ax.text(v + 5, i, f"{v:.0f}k", va="center", fontsize=8,
                 color="#444444")
     ax.set_xlabel("tokens until convergence/verification, thousand "
-                  "(exp12: estimate; exp13: real API usage)")
+                  "(exp12: batch-flow estimate; exp13: LLM API usage "
+                  "+ batch-flow estimate)")
     ax.set_title("Delivery-policy alignment cost: local methods vs LLM optimizer")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

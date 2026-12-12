@@ -1,0 +1,825 @@
+{
+  "runs": [
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "full",
+      "seed": 10,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 11571,
+      "best_theta": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "best": {
+        "lead": 27.159999999999997,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=0",
+          "lead": 27.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.78,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "lead": 32.16,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 27.66,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=0% repair=2",
+          "lead": 27.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 27.16,
+        "success": 93.3,
+        "escape_rate": 6.7,
+        "tokens": 90600
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "trunc",
+      "seed": 10,
+      "iterations": 6,
+      "converged_at": 6,
+      "tokens_total": 13802,
+      "best_theta": [
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.5
+      ],
+      "best": {
+        "lead": 29.660000000000004,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=1 executors=2 canary=5% repair=0",
+          "lead": 34.02,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.78,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "lead": 32.16,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 27.66,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=1",
+          "lead": 36.46,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 29.66,
+          "success": 100.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 30.86,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "snn_lnn",
+      "seed": 10,
+      "iterations": 1,
+      "converged_at": 1,
+      "tokens_total": 1405,
+      "best_theta": [
+        1.0,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.5
+      ],
+      "best": {
+        "lead": 28.28,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=1",
+          "lead": 28.28,
+          "success": 100.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 29.71,
+        "success": 90.0,
+        "escape_rate": 6.7,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "full",
+      "seed": 11,
+      "iterations": 2,
+      "converged_at": 2,
+      "tokens_total": 3844,
+      "best_theta": [
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0
+      ],
+      "best": {
+        "lead": 31.779999999999994,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=1",
+          "lead": 30.78,
+          "success": 80.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=2",
+          "lead": 31.78,
+          "success": 100.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 32.55,
+        "success": 96.7,
+        "escape_rate": 3.3,
+        "tokens": 102600
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "trunc",
+      "seed": 11,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 11426,
+      "best_theta": [
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.5
+      ],
+      "best": {
+        "lead": 31.279999999999994,
+        "success": 0.9,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=2 canary=5% repair=0",
+          "lead": 33.52,
+          "success": 50.0,
+          "escape_rate": 20.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.28,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 31.16,
+          "success": 70.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.78,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=1",
+          "lead": 31.78,
+          "success": 60.0,
+          "escape_rate": 20.0
+        }
+      ],
+      "final": {
+        "lead": 32.48,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "snn_lnn",
+      "seed": 11,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 8226,
+      "best_theta": [
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.5
+      ],
+      "best": {
+        "lead": 30.160000000000004,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=0% repair=0",
+          "lead": 29.28,
+          "success": 50.0,
+          "escape_rate": 20.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.28,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 28.16,
+          "success": 70.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 30.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 32.46,
+          "success": 70.0,
+          "escape_rate": 10.0
+        }
+      ],
+      "final": {
+        "lead": 30.86,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "full",
+      "seed": 10,
+      "iterations": 8,
+      "converged_at": null,
+      "tokens_total": 20284,
+      "best_theta": [
+        1.0,
+        1.0,
+        1.0,
+        0.5
+      ],
+      "best": {
+        "lead": 35.65999999999999,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=1 executors=4 canary=0% repair=0",
+          "lead": 29.78,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=0% repair=1",
+          "lead": 31.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=2",
+          "lead": 30.78,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "lead": 30.66,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=2",
+          "lead": 37.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=1",
+          "lead": 35.66,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 33.16,
+          "success": 60.0,
+          "escape_rate": 20.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 35.46,
+          "success": 70.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 36.63,
+        "success": 96.7,
+        "escape_rate": 0.0,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "trunc",
+      "seed": 10,
+      "iterations": 6,
+      "converged_at": 6,
+      "tokens_total": 20279,
+      "best_theta": [
+        0.5,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.5
+      ],
+      "best": {
+        "lead": 31.779999999999994,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=1 executors=2 canary=0% repair=0",
+          "lead": 33.02,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 32.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 33.28,
+          "success": 80.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "lead": 30.66,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=2",
+          "lead": 37.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 31.78,
+          "success": 100.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 32.71,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "snn_lnn",
+      "seed": 10,
+      "iterations": 8,
+      "converged_at": null,
+      "tokens_total": 20766,
+      "best_theta": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "best": {
+        "lead": 35.959999999999994,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=0% repair=0",
+          "lead": 26.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.78,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "lead": 32.16,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=2",
+          "lead": 35.96,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 33.28,
+          "success": 80.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=50% repair=2",
+          "lead": 37.28,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=1",
+          "lead": 37.76,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=2",
+          "lead": 37.66,
+          "success": 80.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 36.69,
+        "success": 100.0,
+        "escape_rate": 0.0,
+        "tokens": 102600
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "full",
+      "seed": 11,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 11729,
+      "best_theta": [
+        0.5,
+        1.0,
+        0.3333333333333333,
+        0.5
+      ],
+      "best": {
+        "lead": 30.660000000000004,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=1 executors=2 canary=0% repair=0",
+          "lead": 34.52,
+          "success": 60.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 31.78,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=0",
+          "lead": 27.16,
+          "success": 60.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=1 executors=8 canary=5% repair=1",
+          "lead": 30.66,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 35.28,
+          "success": 60.0,
+          "escape_rate": 20.0
+        }
+      ],
+      "final": {
+        "lead": 31.09,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "trunc",
+      "seed": 11,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 11171,
+      "best_theta": [
+        0.5,
+        0.6666666666666666,
+        0.3333333333333333,
+        0.5
+      ],
+      "best": {
+        "lead": 31.779999999999994,
+        "success": 0.9,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=0",
+          "lead": 33.28,
+          "success": 50.0,
+          "escape_rate": 20.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 31.78,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 28.16,
+          "success": 70.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 32.28,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=1",
+          "lead": 31.78,
+          "success": 60.0,
+          "escape_rate": 20.0
+        }
+      ],
+      "final": {
+        "lead": 32.71,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "snn_lnn",
+      "seed": 11,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 7082,
+      "best_theta": [
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.5
+      ],
+      "best": {
+        "lead": 31.279999999999994,
+        "success": 0.9,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=2 canary=0% repair=0",
+          "lead": 32.52,
+          "success": 50.0,
+          "escape_rate": 20.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.28,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=1",
+          "lead": 36.46,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 31.78,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=1",
+          "lead": 34.08,
+          "success": 70.0,
+          "escape_rate": 10.0
+        }
+      ],
+      "final": {
+        "lead": 32.48,
+        "success": 93.3,
+        "escape_rate": 3.3,
+        "tokens": 99800
+      }
+    }
+  ],
+  "summary": {
+    "qwen3.8-27b:full": {
+      "tokens_total": 7707,
+      "tokens_total_sd": 3863,
+      "converged_runs": 2,
+      "converged_at": 3.5,
+      "final_lead": 29.85,
+      "final_success": 95.0,
+      "final_escape": 5.0,
+      "calls": 16
+    },
+    "qwen3.8-27b:trunc": {
+      "tokens_total": 12614,
+      "tokens_total_sd": 1188,
+      "converged_runs": 2,
+      "converged_at": 5.5,
+      "final_lead": 31.67,
+      "final_success": 93.3,
+      "final_escape": 3.3,
+      "calls": 16
+    },
+    "qwen3.8-27b:snn_lnn": {
+      "tokens_total": 4815,
+      "tokens_total_sd": 3410,
+      "converged_runs": 2,
+      "converged_at": 3.0,
+      "final_lead": 30.29,
+      "final_success": 91.7,
+      "final_escape": 5.0,
+      "calls": 16
+    },
+    "deepseek-v4-flash:full": {
+      "tokens_total": 16006,
+      "tokens_total_sd": 4277,
+      "converged_runs": 1,
+      "converged_at": 5.0,
+      "final_lead": 33.86,
+      "final_success": 95.0,
+      "final_escape": 1.6,
+      "calls": 16
+    },
+    "deepseek-v4-flash:trunc": {
+      "tokens_total": 15725,
+      "tokens_total_sd": 4554,
+      "converged_runs": 2,
+      "converged_at": 5.5,
+      "final_lead": 32.71,
+      "final_success": 93.3,
+      "final_escape": 3.3,
+      "calls": 16
+    },
+    "deepseek-v4-flash:snn_lnn": {
+      "tokens_total": 13924,
+      "tokens_total_sd": 6842,
+      "converged_runs": 1,
+      "converged_at": 5.0,
+      "final_lead": 34.58,
+      "final_success": 96.7,
+      "final_escape": 1.6,
+      "calls": 16
+    }
+  },
+  "models": [
+    "qwen3.8-27b",
+    "deepseek-v4-flash"
+  ],
+  "iterations": 8,
+  "runs_per_model": 2,
+  "exp12_summary": {
+    "default": {
+      "final_lead": 45.17,
+      "final_success": 90.0,
+      "final_escape": 6.7,
+      "tokens_total": 0,
+      "converged_at": null
+    },
+    "rl_q": {
+      "final_lead": 35.66,
+      "final_lead_sd": 4.17,
+      "final_success": 95.5,
+      "final_escape": 2.2,
+      "tokens_total": 382000,
+      "tokens_total_sd": 451417,
+      "converged_at": 2.0,
+      "converged_runs": 2
+    },
+    "ga": {
+      "final_lead": 32.01,
+      "final_lead_sd": 0.76,
+      "final_success": 100.0,
+      "final_escape": 0.0,
+      "tokens_total": 312200,
+      "tokens_total_sd": 108948,
+      "converged_at": 9.3,
+      "converged_runs": 3,
+      "verified": true
+    },
+    "nelder_mead": {
+      "final_lead": 33.63,
+      "final_lead_sd": 1.31,
+      "final_success": 94.4,
+      "final_escape": 2.2,
+      "tokens_total": 341733,
+      "tokens_total_sd": 112597,
+      "converged_at": 10.3,
+      "converged_runs": 3,
+      "verified": true
+    },
+    "bc": {
+      "final_lead": 33.86,
+      "final_lead_sd": 0.0,
+      "final_success": 96.7,
+      "final_escape": 0.0,
+      "tokens_total": 463867,
+      "tokens_total_sd": 3492,
+      "converged_at": 13.3,
+      "converged_runs": 3,
+      "verified": true
+    },
+    "es": {
+      "final_lead": 33.63,
+      "final_lead_sd": 1.31,
+      "final_success": 94.4,
+      "final_escape": 2.2,
+      "tokens_total": 387800,
+      "tokens_total_sd": 218786,
+      "converged_at": 11.7,
+      "converged_runs": 3,
+      "verified": true
+    }
+  }
+}
