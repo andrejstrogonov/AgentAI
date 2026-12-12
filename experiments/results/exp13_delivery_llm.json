@@ -1,12 +1,86 @@
 {
   "runs": [
     {
-      "model": "qwen3.8-27b",
+      "model": "deepseek-v4-flash",
       "strategy": "full",
       "seed": 10,
       "iterations": 5,
       "converged_at": 5,
-      "tokens_total": 11571,
+      "tokens_total": 13857,
+      "tokens_batch": 153400,
+      "tokens_campaign": 167257,
+      "meter_report": {
+        "scenarios": {
+          "deepseek-v4-flash:full:seed10": {
+            "calls": 5,
+            "prompt_tokens": 4231,
+            "completion_tokens": 9626,
+            "total_tokens": 13857,
+            "duration_seconds": 36.606,
+            "by_model": {
+              "deepseek-v4-flash": {
+                "calls": 5,
+                "prompt_tokens": 4231,
+                "completion_tokens": 9626,
+                "total_tokens": 13857
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "deepseek-v4-flash:full:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 787,
+            "completion_tokens": 1224,
+            "total_tokens": 2011,
+            "duration_seconds": 5.0576,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 815,
+            "completion_tokens": 816,
+            "total_tokens": 1631,
+            "duration_seconds": 3.5949,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 846,
+            "completion_tokens": 2617,
+            "total_tokens": 3463,
+            "duration_seconds": 13.0721,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 876,
+            "completion_tokens": 969,
+            "total_tokens": 1845,
+            "duration_seconds": 4.4618,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 907,
+            "completion_tokens": 4000,
+            "total_tokens": 4907,
+            "duration_seconds": 10.42,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 13857
+      },
       "best_theta": [
         1.0,
         1.0,
@@ -14,40 +88,40 @@
         1.0
       ],
       "best": {
-        "lead": 27.159999999999997,
+        "lead": 26.659999999999997,
         "success": 1.0,
         "escape_rate": 0.0
       },
       "tried": [
         {
-          "knobs": "cache=2 executors=4 canary=5% repair=0",
-          "lead": 27.28,
+          "knobs": "cache=2 executors=8 canary=0% repair=0",
+          "lead": 24.66,
           "success": 80.0,
           "escape_rate": 0.0
         },
         {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.78,
-          "success": 80.0,
+          "knobs": "cache=2 executors=8 canary=0% repair=2",
+          "lead": 26.66,
+          "success": 100.0,
           "escape_rate": 0.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=20% repair=2",
-          "lead": 32.16,
+          "knobs": "cache=2 executors=8 canary=0% repair=2",
+          "lead": 28.16,
           "success": 90.0,
           "escape_rate": 10.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "knobs": "cache=2 executors=8 canary=5% repair=2",
           "lead": 27.66,
           "success": 90.0,
           "escape_rate": 10.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=0% repair=2",
-          "lead": 27.16,
-          "success": 100.0,
-          "escape_rate": 0.0
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 33.28,
+          "success": 80.0,
+          "escape_rate": 10.0
         }
       ],
       "final": {
@@ -58,34 +132,287 @@
       }
     },
     {
-      "model": "qwen3.8-27b",
-      "strategy": "trunc",
-      "seed": 10,
-      "iterations": 6,
-      "converged_at": 6,
-      "tokens_total": 13802,
+      "model": "deepseek-v4-flash",
+      "strategy": "full",
+      "seed": 11,
+      "iterations": 8,
+      "converged_at": null,
+      "tokens_total": 22843,
+      "tokens_batch": 251600,
+      "tokens_campaign": 274443,
+      "meter_report": {
+        "scenarios": {
+          "deepseek-v4-flash:full:seed11": {
+            "calls": 8,
+            "prompt_tokens": 7141,
+            "completion_tokens": 15702,
+            "total_tokens": 22843,
+            "duration_seconds": 65.929,
+            "by_model": {
+              "deepseek-v4-flash": {
+                "calls": 8,
+                "prompt_tokens": 7141,
+                "completion_tokens": 15702,
+                "total_tokens": 22843
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 787,
+            "completion_tokens": 3813,
+            "total_tokens": 4600,
+            "duration_seconds": 18.947,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 815,
+            "completion_tokens": 1494,
+            "total_tokens": 2309,
+            "duration_seconds": 6.4672,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 846,
+            "completion_tokens": 2162,
+            "total_tokens": 3008,
+            "duration_seconds": 10.8467,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 876,
+            "completion_tokens": 1008,
+            "total_tokens": 1884,
+            "duration_seconds": 3.8759,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 908,
+            "completion_tokens": 4000,
+            "total_tokens": 4908,
+            "duration_seconds": 12.5593,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 938,
+            "completion_tokens": 390,
+            "total_tokens": 1328,
+            "duration_seconds": 2.0331,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 970,
+            "completion_tokens": 1416,
+            "total_tokens": 2386,
+            "duration_seconds": 5.6992,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:full:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 1001,
+            "completion_tokens": 1419,
+            "total_tokens": 2420,
+            "duration_seconds": 5.5004,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 22843
+      },
       "best_theta": [
         1.0,
         1.0,
-        0.6666666666666666,
-        0.5
+        0.0,
+        0.0
       ],
       "best": {
-        "lead": 29.660000000000004,
+        "lead": 24.66,
+        "success": 0.9,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=50% repair=0",
+          "lead": 37.88,
+          "success": 70.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=0% repair=0",
+          "lead": 24.66,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=0% repair=0",
+          "lead": 26.16,
+          "success": 60.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 30.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 35.28,
+          "success": 60.0,
+          "escape_rate": 20.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 31.46,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 26.16,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 27.16,
+          "success": 90.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 25.16,
+        "success": 66.7,
+        "escape_rate": 3.3,
+        "tokens": 78000
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "snn_lnn",
+      "seed": 10,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 9166,
+      "tokens_batch": 161400,
+      "tokens_campaign": 170566,
+      "meter_report": {
+        "scenarios": {
+          "deepseek-v4-flash:snn_lnn:seed10": {
+            "calls": 5,
+            "prompt_tokens": 3141,
+            "completion_tokens": 6025,
+            "total_tokens": 9166,
+            "duration_seconds": 32.481,
+            "by_model": {
+              "deepseek-v4-flash": {
+                "calls": 5,
+                "prompt_tokens": 3141,
+                "completion_tokens": 6025,
+                "total_tokens": 9166
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 569,
+            "completion_tokens": 669,
+            "total_tokens": 1238,
+            "duration_seconds": 2.8604,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 597,
+            "completion_tokens": 486,
+            "total_tokens": 1083,
+            "duration_seconds": 3.1536,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 628,
+            "completion_tokens": 586,
+            "total_tokens": 1214,
+            "duration_seconds": 2.6271,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 658,
+            "completion_tokens": 284,
+            "total_tokens": 942,
+            "duration_seconds": 1.5522,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 689,
+            "completion_tokens": 4000,
+            "total_tokens": 4689,
+            "duration_seconds": 22.2881,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 9166
+      },
+      "best_theta": [
+        1.0,
+        1.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "best": {
+        "lead": 27.659999999999997,
         "success": 1.0,
         "escape_rate": 0.0
       },
       "tried": [
         {
-          "knobs": "cache=1 executors=2 canary=5% repair=0",
-          "lead": 34.02,
+          "knobs": "cache=2 executors=8 canary=0% repair=0",
+          "lead": 24.66,
           "success": 80.0,
           "escape_rate": 0.0
         },
         {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.78,
-          "success": 80.0,
+          "knobs": "cache=2 executors=8 canary=5% repair=2",
+          "lead": 27.66,
+          "success": 100.0,
           "escape_rate": 0.0
         },
         {
@@ -95,22 +422,147 @@
           "escape_rate": 10.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "knobs": "cache=2 executors=8 canary=5% repair=2",
           "lead": 27.66,
           "success": 90.0,
           "escape_rate": 10.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=50% repair=1",
-          "lead": 36.46,
-          "success": 90.0,
-          "escape_rate": 0.0
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 33.28,
+          "success": 80.0,
+          "escape_rate": 10.0
+        }
+      ],
+      "final": {
+        "lead": 27.93,
+        "success": 96.7,
+        "escape_rate": 3.3,
+        "tokens": 102600
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "snn_lnn",
+      "seed": 11,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 9861,
+      "tokens_batch": 157200,
+      "tokens_campaign": 167061,
+      "meter_report": {
+        "scenarios": {
+          "deepseek-v4-flash:snn_lnn:seed11": {
+            "calls": 5,
+            "prompt_tokens": 3141,
+            "completion_tokens": 6720,
+            "total_tokens": 9861,
+            "duration_seconds": 31.616,
+            "by_model": {
+              "deepseek-v4-flash": {
+                "calls": 5,
+                "prompt_tokens": 3141,
+                "completion_tokens": 6720,
+                "total_tokens": 9861
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 569,
+            "completion_tokens": 468,
+            "total_tokens": 1037,
+            "duration_seconds": 2.6653,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 596,
+            "completion_tokens": 1326,
+            "total_tokens": 1922,
+            "duration_seconds": 5.5345,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 628,
+            "completion_tokens": 2442,
+            "total_tokens": 3070,
+            "duration_seconds": 12.2504,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 658,
+            "completion_tokens": 485,
+            "total_tokens": 1143,
+            "duration_seconds": 1.9938,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:snn_lnn:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 690,
+            "completion_tokens": 1999,
+            "total_tokens": 2689,
+            "duration_seconds": 9.1717,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 9861
+      },
+      "best_theta": [
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.5
+      ],
+      "best": {
+        "lead": 29.660000000000004,
+        "success": 0.9,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=2 executors=4 canary=0% repair=0",
+          "lead": 29.28,
+          "success": 50.0,
+          "escape_rate": 20.0
         },
         {
           "knobs": "cache=2 executors=8 canary=20% repair=1",
           "lead": 29.66,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=0",
+          "lead": 30.16,
+          "success": 60.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 30.16,
           "success": 100.0,
           "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 30.16,
+          "success": 60.0,
+          "escape_rate": 20.0
         }
       ],
       "final": {
@@ -121,36 +573,460 @@
       }
     },
     {
-      "model": "qwen3.8-27b",
-      "strategy": "snn_lnn",
+      "model": "deepseek-v4-flash",
+      "strategy": "trunc",
       "seed": 10,
-      "iterations": 1,
-      "converged_at": 1,
-      "tokens_total": 1405,
+      "iterations": 6,
+      "converged_at": 6,
+      "tokens_total": 17848,
+      "tokens_batch": 197000,
+      "tokens_campaign": 214848,
+      "meter_report": {
+        "scenarios": {
+          "deepseek-v4-flash:trunc:seed10": {
+            "calls": 6,
+            "prompt_tokens": 4654,
+            "completion_tokens": 13194,
+            "total_tokens": 17848,
+            "duration_seconds": 46.622,
+            "by_model": {
+              "deepseek-v4-flash": {
+                "calls": 6,
+                "prompt_tokens": 4654,
+                "completion_tokens": 13194,
+                "total_tokens": 17848
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 700,
+            "completion_tokens": 836,
+            "total_tokens": 1536,
+            "duration_seconds": 3.5039,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 728,
+            "completion_tokens": 4000,
+            "total_tokens": 4728,
+            "duration_seconds": 9.6618,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 760,
+            "completion_tokens": 2466,
+            "total_tokens": 3226,
+            "duration_seconds": 9.9461,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 790,
+            "completion_tokens": 921,
+            "total_tokens": 1711,
+            "duration_seconds": 4.7866,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 822,
+            "completion_tokens": 971,
+            "total_tokens": 1793,
+            "duration_seconds": 3.8506,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed10",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 854,
+            "completion_tokens": 4000,
+            "total_tokens": 4854,
+            "duration_seconds": 14.8733,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 17848
+      },
       "best_theta": [
-        1.0,
+        0.5,
         0.6666666666666666,
         0.3333333333333333,
         0.5
       ],
       "best": {
-        "lead": 28.28,
+        "lead": 31.779999999999994,
         "success": 1.0,
         "escape_rate": 0.0
       },
       "tried": [
         {
-          "knobs": "cache=2 executors=4 canary=5% repair=1",
-          "lead": 28.28,
+          "knobs": "cache=1 executors=2 canary=0% repair=0",
+          "lead": 33.02,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 32.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=2",
+          "lead": 34.28,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "lead": 30.66,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=2",
+          "lead": 37.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=5% repair=1",
+          "lead": 31.78,
           "success": 100.0,
           "escape_rate": 0.0
         }
       ],
       "final": {
-        "lead": 29.71,
-        "success": 90.0,
-        "escape_rate": 6.7,
+        "lead": 32.71,
+        "success": 93.3,
+        "escape_rate": 3.3,
         "tokens": 99800
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "strategy": "trunc",
+      "seed": 11,
+      "iterations": 8,
+      "converged_at": null,
+      "tokens_total": 23208,
+      "tokens_batch": 248400,
+      "tokens_campaign": 271608,
+      "meter_report": {
+        "scenarios": {
+          "deepseek-v4-flash:trunc:seed11": {
+            "calls": 8,
+            "prompt_tokens": 6454,
+            "completion_tokens": 16754,
+            "total_tokens": 23208,
+            "duration_seconds": 64.897,
+            "by_model": {
+              "deepseek-v4-flash": {
+                "calls": 8,
+                "prompt_tokens": 6454,
+                "completion_tokens": 16754,
+                "total_tokens": 23208
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 700,
+            "completion_tokens": 2075,
+            "total_tokens": 2775,
+            "duration_seconds": 7.8993,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 728,
+            "completion_tokens": 2678,
+            "total_tokens": 3406,
+            "duration_seconds": 12.9434,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 761,
+            "completion_tokens": 686,
+            "total_tokens": 1447,
+            "duration_seconds": 2.7451,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 790,
+            "completion_tokens": 2240,
+            "total_tokens": 3030,
+            "duration_seconds": 8.4341,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 822,
+            "completion_tokens": 2791,
+            "total_tokens": 3613,
+            "duration_seconds": 10.1369,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 853,
+            "completion_tokens": 2288,
+            "total_tokens": 3141,
+            "duration_seconds": 8.0837,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 885,
+            "completion_tokens": 2437,
+            "total_tokens": 3322,
+            "duration_seconds": 8.9961,
+            "status": "ok"
+          },
+          {
+            "scenario": "deepseek-v4-flash:trunc:seed11",
+            "step": "propose",
+            "model": "deepseek-v4-flash",
+            "prompt_tokens": 915,
+            "completion_tokens": 1559,
+            "total_tokens": 2474,
+            "duration_seconds": 5.6586,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 23208
+      },
+      "best_theta": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "best": {
+        "lead": 34.65999999999999,
+        "success": 0.9,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=1 executors=2 canary=20% repair=0",
+          "lead": 38.52,
+          "success": 60.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 34.66,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 35.46,
+          "success": 70.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=1",
+          "lead": 36.16,
+          "success": 100.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
+          "lead": 32.46,
+          "success": 70.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 36.26,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 34.66,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 34.66,
+          "success": 80.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 34.93,
+        "success": 70.0,
+        "escape_rate": 0.0,
+        "tokens": 90000
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "strategy": "full",
+      "seed": 10,
+      "iterations": 5,
+      "converged_at": 5,
+      "tokens_total": 11378,
+      "tokens_batch": 156200,
+      "tokens_campaign": 167578,
+      "meter_report": {
+        "scenarios": {
+          "qwen3.8-27b:full:seed10": {
+            "calls": 5,
+            "prompt_tokens": 4634,
+            "completion_tokens": 6744,
+            "total_tokens": 11378,
+            "duration_seconds": 54.179,
+            "by_model": {
+              "qwen3.8-27b": {
+                "calls": 5,
+                "prompt_tokens": 4634,
+                "completion_tokens": 6744,
+                "total_tokens": 11378
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "qwen3.8-27b:full:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 862,
+            "completion_tokens": 1370,
+            "total_tokens": 2232,
+            "duration_seconds": 11.4159,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:full:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 892,
+            "completion_tokens": 1137,
+            "total_tokens": 2029,
+            "duration_seconds": 9.1011,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:full:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 925,
+            "completion_tokens": 2023,
+            "total_tokens": 2948,
+            "duration_seconds": 16.6814,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:full:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 960,
+            "completion_tokens": 876,
+            "total_tokens": 1836,
+            "duration_seconds": 6.7667,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:full:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 995,
+            "completion_tokens": 1338,
+            "total_tokens": 2333,
+            "duration_seconds": 10.2136,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 11378
+      },
+      "best_theta": [
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0
+      ],
+      "best": {
+        "lead": 32.779999999999994,
+        "success": 1.0,
+        "escape_rate": 0.0
+      },
+      "tried": [
+        {
+          "knobs": "cache=1 executors=4 canary=0% repair=0",
+          "lead": 29.78,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=0% repair=1",
+          "lead": 31.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=0% repair=2",
+          "lead": 29.78,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=5% repair=1",
+          "lead": 29.28,
+          "success": 90.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=4 canary=20% repair=2",
+          "lead": 32.78,
+          "success": 100.0,
+          "escape_rate": 0.0
+        }
+      ],
+      "final": {
+        "lead": 32.55,
+        "success": 96.7,
+        "escape_rate": 3.3,
+        "tokens": 102600
       }
     },
     {
@@ -159,7 +1035,51 @@
       "seed": 11,
       "iterations": 2,
       "converged_at": 2,
-      "tokens_total": 3844,
+      "tokens_total": 5021,
+      "tokens_batch": 69800,
+      "tokens_campaign": 74821,
+      "meter_report": {
+        "scenarios": {
+          "qwen3.8-27b:full:seed11": {
+            "calls": 2,
+            "prompt_tokens": 1753,
+            "completion_tokens": 3268,
+            "total_tokens": 5021,
+            "duration_seconds": 27.237,
+            "by_model": {
+              "qwen3.8-27b": {
+                "calls": 2,
+                "prompt_tokens": 1753,
+                "completion_tokens": 3268,
+                "total_tokens": 5021
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "qwen3.8-27b:full:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 861,
+            "completion_tokens": 1223,
+            "total_tokens": 2084,
+            "duration_seconds": 10.2773,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:full:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 892,
+            "completion_tokens": 2045,
+            "total_tokens": 2937,
+            "duration_seconds": 16.9593,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 5021
+      },
       "best_theta": [
         1.0,
         0.6666666666666666,
@@ -194,59 +1114,69 @@
     },
     {
       "model": "qwen3.8-27b",
-      "strategy": "trunc",
-      "seed": 11,
-      "iterations": 5,
-      "converged_at": 5,
-      "tokens_total": 11426,
+      "strategy": "snn_lnn",
+      "seed": 10,
+      "iterations": 1,
+      "converged_at": 1,
+      "tokens_total": 1934,
+      "tokens_batch": 28800,
+      "tokens_campaign": 30734,
+      "meter_report": {
+        "scenarios": {
+          "qwen3.8-27b:snn_lnn:seed10": {
+            "calls": 1,
+            "prompt_tokens": 629,
+            "completion_tokens": 1305,
+            "total_tokens": 1934,
+            "duration_seconds": 11.254,
+            "by_model": {
+              "qwen3.8-27b": {
+                "calls": 1,
+                "prompt_tokens": 629,
+                "completion_tokens": 1305,
+                "total_tokens": 1934
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "qwen3.8-27b:snn_lnn:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 629,
+            "completion_tokens": 1305,
+            "total_tokens": 1934,
+            "duration_seconds": 11.2537,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 1934
+      },
       "best_theta": [
         1.0,
         0.6666666666666666,
-        0.6666666666666666,
+        0.0,
         0.5
       ],
       "best": {
-        "lead": 31.279999999999994,
-        "success": 0.9,
+        "lead": 27.28,
+        "success": 1.0,
         "escape_rate": 0.0
       },
       "tried": [
         {
-          "knobs": "cache=2 executors=2 canary=5% repair=0",
-          "lead": 33.52,
-          "success": 50.0,
-          "escape_rate": 20.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.28,
-          "success": 90.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=20% repair=1",
-          "lead": 31.16,
-          "success": 70.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.78,
+          "knobs": "cache=2 executors=4 canary=0% repair=1",
+          "lead": 27.28,
           "success": 100.0,
           "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=5% repair=1",
-          "lead": 31.78,
-          "success": 60.0,
-          "escape_rate": 20.0
         }
       ],
       "final": {
-        "lead": 32.48,
-        "success": 93.3,
-        "escape_rate": 3.3,
-        "tokens": 99800
+        "lead": 28.95,
+        "success": 86.7,
+        "escape_rate": 10.0,
+        "tokens": 87800
       }
     },
     {
@@ -255,64 +1185,242 @@
       "seed": 11,
       "iterations": 5,
       "converged_at": 5,
-      "tokens_total": 8226,
+      "tokens_total": 9163,
+      "tokens_batch": 161400,
+      "tokens_campaign": 170563,
+      "meter_report": {
+        "scenarios": {
+          "qwen3.8-27b:snn_lnn:seed11": {
+            "calls": 5,
+            "prompt_tokens": 3478,
+            "completion_tokens": 5685,
+            "total_tokens": 9163,
+            "duration_seconds": 45.698,
+            "by_model": {
+              "qwen3.8-27b": {
+                "calls": 5,
+                "prompt_tokens": 3478,
+                "completion_tokens": 5685,
+                "total_tokens": 9163
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "qwen3.8-27b:snn_lnn:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 628,
+            "completion_tokens": 1232,
+            "total_tokens": 1860,
+            "duration_seconds": 10.1972,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:snn_lnn:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 663,
+            "completion_tokens": 1232,
+            "total_tokens": 1895,
+            "duration_seconds": 10.126,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:snn_lnn:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 694,
+            "completion_tokens": 1343,
+            "total_tokens": 2037,
+            "duration_seconds": 10.9111,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:snn_lnn:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 729,
+            "completion_tokens": 1296,
+            "total_tokens": 2025,
+            "duration_seconds": 10.1181,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:snn_lnn:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 764,
+            "completion_tokens": 582,
+            "total_tokens": 1346,
+            "duration_seconds": 4.3461,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 9163
+      },
       "best_theta": [
         1.0,
         1.0,
-        0.6666666666666666,
+        0.3333333333333333,
         0.5
       ],
       "best": {
-        "lead": 30.160000000000004,
-        "success": 1.0,
+        "lead": 26.660000000000004,
+        "success": 0.9,
         "escape_rate": 0.0
       },
       "tried": [
         {
-          "knobs": "cache=2 executors=4 canary=0% repair=0",
-          "lead": 29.28,
-          "success": 50.0,
-          "escape_rate": 20.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.28,
-          "success": 90.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=5% repair=1",
-          "lead": 28.16,
-          "success": 70.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=20% repair=1",
-          "lead": 30.16,
+          "knobs": "cache=1 executors=4 canary=20% repair=2",
+          "lead": 35.78,
           "success": 100.0,
           "escape_rate": 0.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=20% repair=1",
-          "lead": 32.46,
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 26.66,
+          "success": 90.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=0% repair=1",
+          "lead": 27.16,
           "success": 70.0,
           "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=0",
+          "lead": 27.16,
+          "success": 60.0,
+          "escape_rate": 10.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=1",
+          "lead": 30.16,
+          "success": 60.0,
+          "escape_rate": 20.0
         }
       ],
       "final": {
-        "lead": 30.86,
-        "success": 93.3,
-        "escape_rate": 3.3,
+        "lead": 28.09,
+        "success": 90.0,
+        "escape_rate": 6.7,
         "tokens": 99800
       }
     },
     {
-      "model": "deepseek-v4-flash",
-      "strategy": "full",
+      "model": "qwen3.8-27b",
+      "strategy": "trunc",
       "seed": 10,
       "iterations": 8,
       "converged_at": null,
-      "tokens_total": 20284,
+      "tokens_total": 19386,
+      "tokens_batch": 261000,
+      "tokens_campaign": 280386,
+      "meter_report": {
+        "scenarios": {
+          "qwen3.8-27b:trunc:seed10": {
+            "calls": 8,
+            "prompt_tokens": 7123,
+            "completion_tokens": 12263,
+            "total_tokens": 19386,
+            "duration_seconds": 96.526,
+            "by_model": {
+              "qwen3.8-27b": {
+                "calls": 8,
+                "prompt_tokens": 7123,
+                "completion_tokens": 12263,
+                "total_tokens": 19386
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 770,
+            "completion_tokens": 1212,
+            "total_tokens": 1982,
+            "duration_seconds": 10.021,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 800,
+            "completion_tokens": 1115,
+            "total_tokens": 1915,
+            "duration_seconds": 9.4601,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 837,
+            "completion_tokens": 1719,
+            "total_tokens": 2556,
+            "duration_seconds": 14.228,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 870,
+            "completion_tokens": 991,
+            "total_tokens": 1861,
+            "duration_seconds": 7.9255,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 909,
+            "completion_tokens": 2840,
+            "total_tokens": 3749,
+            "duration_seconds": 21.5016,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 943,
+            "completion_tokens": 1241,
+            "total_tokens": 2184,
+            "duration_seconds": 8.8915,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 980,
+            "completion_tokens": 1055,
+            "total_tokens": 2035,
+            "duration_seconds": 8.2028,
+            "status": "ok"
+          },
+          {
+            "scenario": "qwen3.8-27b:trunc:seed10",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 1014,
+            "completion_tokens": 2090,
+            "total_tokens": 3104,
+            "duration_seconds": 16.2956,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 19386
+      },
       "best_theta": [
         1.0,
         1.0,
@@ -326,33 +1434,33 @@
       },
       "tried": [
         {
-          "knobs": "cache=1 executors=4 canary=0% repair=0",
-          "lead": 29.78,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=0% repair=1",
-          "lead": 31.28,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=5% repair=2",
+          "knobs": "cache=1 executors=4 canary=5% repair=0",
           "lead": 30.78,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=1 executors=4 canary=20% repair=1",
+          "lead": 35.28,
+          "success": 80.0,
+          "escape_rate": 0.0
+        },
+        {
+          "knobs": "cache=2 executors=8 canary=5% repair=2",
+          "lead": 29.16,
           "success": 90.0,
           "escape_rate": 10.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=20% repair=2",
+          "knobs": "cache=2 executors=8 canary=20% repair=1",
           "lead": 30.66,
           "success": 90.0,
           "escape_rate": 10.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=50% repair=2",
-          "lead": 37.16,
-          "success": 100.0,
+          "knobs": "cache=2 executors=4 canary=50% repair=1",
+          "lead": 38.08,
+          "success": 90.0,
           "escape_rate": 0.0
         },
         {
@@ -362,15 +1470,15 @@
           "escape_rate": 0.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=20% repair=1",
-          "lead": 33.16,
+          "knobs": "cache=2 executors=8 canary=50% repair=0",
+          "lead": 34.66,
           "success": 60.0,
-          "escape_rate": 20.0
+          "escape_rate": 0.0
         },
         {
-          "knobs": "cache=2 executors=8 canary=50% repair=0",
-          "lead": 35.46,
-          "success": 70.0,
+          "knobs": "cache=2 executors=8 canary=50% repair=1",
+          "lead": 36.16,
+          "success": 90.0,
           "escape_rate": 0.0
         }
       ],
@@ -382,12 +1490,46 @@
       }
     },
     {
-      "model": "deepseek-v4-flash",
+      "model": "qwen3.8-27b",
       "strategy": "trunc",
-      "seed": 10,
-      "iterations": 6,
-      "converged_at": 6,
-      "tokens_total": 20279,
+      "seed": 11,
+      "iterations": 1,
+      "converged_at": 1,
+      "tokens_total": 2062,
+      "tokens_batch": 35600,
+      "tokens_campaign": 37662,
+      "meter_report": {
+        "scenarios": {
+          "qwen3.8-27b:trunc:seed11": {
+            "calls": 1,
+            "prompt_tokens": 769,
+            "completion_tokens": 1293,
+            "total_tokens": 2062,
+            "duration_seconds": 10.972,
+            "by_model": {
+              "qwen3.8-27b": {
+                "calls": 1,
+                "prompt_tokens": 769,
+                "completion_tokens": 1293,
+                "total_tokens": 2062
+              }
+            }
+          }
+        },
+        "calls": [
+          {
+            "scenario": "qwen3.8-27b:trunc:seed11",
+            "step": "propose",
+            "model": "qwen3.8-27b",
+            "prompt_tokens": 769,
+            "completion_tokens": 1293,
+            "total_tokens": 2062,
+            "duration_seconds": 10.972,
+            "status": "ok"
+          }
+        ],
+        "total_tokens": 2062
+      },
       "best_theta": [
         0.5,
         0.6666666666666666,
@@ -395,296 +1537,20 @@
         0.5
       ],
       "best": {
-        "lead": 31.779999999999994,
-        "success": 1.0,
-        "escape_rate": 0.0
-      },
-      "tried": [
-        {
-          "knobs": "cache=1 executors=2 canary=0% repair=0",
-          "lead": 33.02,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 32.28,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 33.28,
-          "success": 80.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=20% repair=2",
-          "lead": 30.66,
-          "success": 90.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=50% repair=2",
-          "lead": 37.16,
-          "success": 100.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 31.78,
-          "success": 100.0,
-          "escape_rate": 0.0
-        }
-      ],
-      "final": {
-        "lead": 32.71,
-        "success": 93.3,
-        "escape_rate": 3.3,
-        "tokens": 99800
-      }
-    },
-    {
-      "model": "deepseek-v4-flash",
-      "strategy": "snn_lnn",
-      "seed": 10,
-      "iterations": 8,
-      "converged_at": null,
-      "tokens_total": 20766,
-      "best_theta": [
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "best": {
-        "lead": 35.959999999999994,
-        "success": 1.0,
-        "escape_rate": 0.0
-      },
-      "tried": [
-        {
-          "knobs": "cache=2 executors=4 canary=0% repair=0",
-          "lead": 26.28,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.78,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=20% repair=2",
-          "lead": 32.16,
-          "success": 90.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=50% repair=2",
-          "lead": 35.96,
-          "success": 100.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 33.28,
-          "success": 80.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=50% repair=2",
-          "lead": 37.28,
-          "success": 100.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=50% repair=1",
-          "lead": 37.76,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=50% repair=2",
-          "lead": 37.66,
-          "success": 80.0,
-          "escape_rate": 0.0
-        }
-      ],
-      "final": {
-        "lead": 36.69,
-        "success": 100.0,
-        "escape_rate": 0.0,
-        "tokens": 102600
-      }
-    },
-    {
-      "model": "deepseek-v4-flash",
-      "strategy": "full",
-      "seed": 11,
-      "iterations": 5,
-      "converged_at": 5,
-      "tokens_total": 11729,
-      "best_theta": [
-        0.5,
-        1.0,
-        0.3333333333333333,
-        0.5
-      ],
-      "best": {
-        "lead": 30.660000000000004,
-        "success": 1.0,
-        "escape_rate": 0.0
-      },
-      "tried": [
-        {
-          "knobs": "cache=1 executors=2 canary=0% repair=0",
-          "lead": 34.52,
-          "success": 60.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 31.78,
-          "success": 90.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=5% repair=0",
-          "lead": 27.16,
-          "success": 60.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=1 executors=8 canary=5% repair=1",
-          "lead": 30.66,
-          "success": 100.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 35.28,
-          "success": 60.0,
-          "escape_rate": 20.0
-        }
-      ],
-      "final": {
-        "lead": 31.09,
-        "success": 93.3,
-        "escape_rate": 3.3,
-        "tokens": 99800
-      }
-    },
-    {
-      "model": "deepseek-v4-flash",
-      "strategy": "trunc",
-      "seed": 11,
-      "iterations": 5,
-      "converged_at": 5,
-      "tokens_total": 11171,
-      "best_theta": [
-        0.5,
-        0.6666666666666666,
-        0.3333333333333333,
-        0.5
-      ],
-      "best": {
-        "lead": 31.779999999999994,
+        "lead": 32.779999999999994,
         "success": 0.9,
         "escape_rate": 0.0
       },
       "tried": [
         {
-          "knobs": "cache=2 executors=4 canary=20% repair=0",
-          "lead": 33.28,
-          "success": 50.0,
-          "escape_rate": 20.0
-        },
-        {
           "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 31.78,
+          "lead": 32.78,
           "success": 90.0,
           "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=5% repair=1",
-          "lead": 28.16,
-          "success": 70.0,
-          "escape_rate": 10.0
-        },
-        {
-          "knobs": "cache=1 executors=4 canary=5% repair=1",
-          "lead": 32.28,
-          "success": 100.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=5% repair=1",
-          "lead": 31.78,
-          "success": 60.0,
-          "escape_rate": 20.0
         }
       ],
       "final": {
         "lead": 32.71,
-        "success": 93.3,
-        "escape_rate": 3.3,
-        "tokens": 99800
-      }
-    },
-    {
-      "model": "deepseek-v4-flash",
-      "strategy": "snn_lnn",
-      "seed": 11,
-      "iterations": 5,
-      "converged_at": 5,
-      "tokens_total": 7082,
-      "best_theta": [
-        1.0,
-        0.6666666666666666,
-        0.6666666666666666,
-        0.5
-      ],
-      "best": {
-        "lead": 31.279999999999994,
-        "success": 0.9,
-        "escape_rate": 0.0
-      },
-      "tried": [
-        {
-          "knobs": "cache=2 executors=2 canary=0% repair=0",
-          "lead": 32.52,
-          "success": 50.0,
-          "escape_rate": 20.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.28,
-          "success": 90.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=8 canary=50% repair=1",
-          "lead": 36.46,
-          "success": 80.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 31.78,
-          "success": 100.0,
-          "escape_rate": 0.0
-        },
-        {
-          "knobs": "cache=2 executors=4 canary=20% repair=1",
-          "lead": 34.08,
-          "success": 70.0,
-          "escape_rate": 10.0
-        }
-      ],
-      "final": {
-        "lead": 32.48,
         "success": 93.3,
         "escape_rate": 3.3,
         "tokens": 99800
@@ -693,63 +1559,75 @@
   ],
   "summary": {
     "qwen3.8-27b:full": {
-      "tokens_total": 7707,
-      "tokens_total_sd": 3863,
+      "tokens_api": 8199,
+      "tokens_api_sd": 3178,
+      "tokens_campaign": 121199,
+      "tokens_campaign_sd": 46378,
       "converged_runs": 2,
       "converged_at": 3.5,
-      "final_lead": 29.85,
-      "final_success": 95.0,
-      "final_escape": 5.0,
+      "final_lead": 32.55,
+      "final_success": 96.7,
+      "final_escape": 3.3,
       "calls": 16
     },
     "qwen3.8-27b:trunc": {
-      "tokens_total": 12614,
-      "tokens_total_sd": 1188,
-      "converged_runs": 2,
-      "converged_at": 5.5,
-      "final_lead": 31.67,
-      "final_success": 93.3,
-      "final_escape": 3.3,
-      "calls": 16
-    },
-    "qwen3.8-27b:snn_lnn": {
-      "tokens_total": 4815,
-      "tokens_total_sd": 3410,
-      "converged_runs": 2,
-      "converged_at": 3.0,
-      "final_lead": 30.29,
-      "final_success": 91.7,
-      "final_escape": 5.0,
-      "calls": 16
-    },
-    "deepseek-v4-flash:full": {
-      "tokens_total": 16006,
-      "tokens_total_sd": 4277,
+      "tokens_api": 10724,
+      "tokens_api_sd": 8662,
+      "tokens_campaign": 159024,
+      "tokens_campaign_sd": 121362,
       "converged_runs": 1,
-      "converged_at": 5.0,
-      "final_lead": 33.86,
+      "converged_at": 1.0,
+      "final_lead": 34.67,
       "final_success": 95.0,
       "final_escape": 1.6,
       "calls": 16
     },
-    "deepseek-v4-flash:trunc": {
-      "tokens_total": 15725,
-      "tokens_total_sd": 4554,
+    "qwen3.8-27b:snn_lnn": {
+      "tokens_api": 5548,
+      "tokens_api_sd": 3614,
+      "tokens_campaign": 100648,
+      "tokens_campaign_sd": 69914,
       "converged_runs": 2,
-      "converged_at": 5.5,
-      "final_lead": 32.71,
-      "final_success": 93.3,
-      "final_escape": 3.3,
+      "converged_at": 3.0,
+      "final_lead": 28.52,
+      "final_success": 88.3,
+      "final_escape": 8.3,
+      "calls": 16
+    },
+    "deepseek-v4-flash:full": {
+      "tokens_api": 18350,
+      "tokens_api_sd": 4493,
+      "tokens_campaign": 220850,
+      "tokens_campaign_sd": 53593,
+      "converged_runs": 1,
+      "converged_at": 5.0,
+      "final_lead": 26.16,
+      "final_success": 80.0,
+      "final_escape": 5.0,
+      "calls": 16
+    },
+    "deepseek-v4-flash:trunc": {
+      "tokens_api": 20528,
+      "tokens_api_sd": 2680,
+      "tokens_campaign": 243228,
+      "tokens_campaign_sd": 28380,
+      "converged_runs": 1,
+      "converged_at": 6.0,
+      "final_lead": 33.82,
+      "final_success": 81.7,
+      "final_escape": 1.6,
       "calls": 16
     },
     "deepseek-v4-flash:snn_lnn": {
-      "tokens_total": 13924,
-      "tokens_total_sd": 6842,
-      "converged_runs": 1,
+      "tokens_api": 9513,
+      "tokens_api_sd": 347,
+      "tokens_campaign": 168813,
+      "tokens_campaign_sd": 1752,
+      "converged_runs": 2,
       "converged_at": 5.0,
-      "final_lead": 34.58,
-      "final_success": 96.7,
-      "final_escape": 1.6,
+      "final_lead": 29.39,
+      "final_success": 95.0,
+      "final_escape": 3.3,
       "calls": 16
     }
   },
@@ -759,6 +1637,10 @@
   ],
   "iterations": 8,
   "runs_per_model": 2,
+  "cache": {
+    "hits": 0,
+    "misses": 59
+  },
   "exp12_summary": {
     "default": {
       "final_lead": 45.17,

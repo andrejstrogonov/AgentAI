@@ -15,9 +15,14 @@ Token consumption is taken from the real `usage` fields of the API responses
 and recorded with TokenMeter. No synthetic token estimates are used.
 
 Usage (from the python/ directory):
-    python experiments_delivery_llm.py          # 2 models x 2 runs x 3 strategies
+    python experiments_delivery_llm.py
+        # 2 models x 2 runs x 3 strategies, RUNS_PER_MODEL parallel jobs;
+        # API responses are cached in experiments/results/llm_cache.json,
+        # so re-runs are free and reproducible.
 """
 
+import concurrent.futures
+import hashlib
 import json
 import re
 import time
@@ -46,6 +51,10 @@ VERIFY_SEED_BASE = 1000
 TEMPERATURE = 0.2
 MAX_TOKENS = 4000
 HTTP_TIMEOUT = 180
+WORKERS = 6                 # parallel LLM jobs
+CACHE_PATH = RESULTS_DIR / "llm_cache.json"
+_CACHE = {}
+_CACHE_STATS = {"hits": 0, "misses": 0}
 
 CANARY_LEVELS = [0, 5, 20, 50]
 
@@ -95,9 +104,23 @@ def load_api_key() -> str:
     raise RuntimeError("SELECTEL_API_KEY is not set and no .env file found")
 
 
+def load_cache():
+    if CACHE_PATH.is_file():
+        try:
+            _CACHE.update(json.loads(CACHE_PATH.read_text(encoding="utf-8")))
+        except json.JSONDecodeError:
+            pass
+
+
+def save_cache():
+    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CACHE_PATH.write_text(json.dumps(_CACHE, ensure_ascii=False),
+                          encoding="utf-8")
+
+
 def chat(model: str, messages: list, meter: TokenMeter, scenario: str,
          step: str) -> dict:
-    """One chat-completion call; returns {"text", "usage", "duration"}."""
+    """One chat-completion call with disk cache; returns {"text", "usage"}."""
     body = json.dumps({
         "model": model,
         "messages": messages,
@@ -105,11 +128,13 @@ def chat(model: str, messages: list, meter: TokenMeter, scenario: str,
         "max_tokens": MAX_TOKENS,
         "reasoning_effort": CONFIG.get("reasoning_effort", "low"),
     }).encode()
-    request = urllib.request.Request(
-        CONFIG["base_url"].rstrip("/") + "/chat/completions",
-        data=body, method="POST",
-        headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {load_api_key()}"})
+    key = hashlib.sha1(body).hexdigest()
+    if key in _CACHE:
+        _CACHE_STATS["hits"] += 1
+        meter.record(step, model, _CACHE[key]["usage"], duration=0.0,
+                     status="cache")
+        return {**_CACHE[key], "cached": True}
+    _CACHE_STATS["misses"] += 1
     start = time.time()
     last_error = None
     for _ in range(3):
@@ -129,8 +154,11 @@ def chat(model: str, messages: list, meter: TokenMeter, scenario: str,
                 raise ValueError("empty model response")
             call = meter.record(step, model, usage,
                                 duration=time.time() - start)
-            return {"text": text, "usage": usage,
-                    "duration": call.duration_seconds}
+            result = {"text": text, "usage": usage,
+                      "duration": call.duration_seconds}
+            _CACHE[key] = {"text": text, "usage": usage}
+            save_cache()
+            return result
         except Exception as error:            # noqa: BLE001 - network robustness
             last_error = error
             time.sleep(3)
@@ -157,36 +185,51 @@ def fragment_set(k: dict, batch: dict, rng) -> list:
         ("jenkins_build", f"Jenkins build #{version.replace('.', '')}: "
          f"compiled {int(rng.integers(18, 34))} modules with cache level "
          f"{k['cache']} (cache hit rate {hits:.0f}%). Build stage "
-         f"{(12 - 3.5 * k['cache']):.1f} min. 1 warning: deprecated API in "
-         f"package 'updater'. Agent: built-in node, 2 executors busy."),
+         f"{(12 - 3.5 * k['cache']):.1f} min. Warnings: deprecated API in "
+         f"package 'updater', 2 stale lock files removed. Agent: built-in "
+         f"node, {k['shards']} executor(s) busy, queue wait "
+         f"{rng.uniform(0, 2):.1f} min. Workspace cleanup: skipped."),
         ("jenkins_test", f"Test stage: {int(rng.integers(210, 420))} tests on "
          f"{k['shards']} executor(s), wall time "
          f"{18.0 * (0.28 + 0.72 / k['shards']):.1f} min. {n_flaky} flaky "
-         f"retries. Coverage {rng.uniform(61, 84):.1f}%. Slowest suite: "
-         f"integration_updates ({rng.uniform(3, 9):.1f} min)."),
+         f"retries, 0 hard failures. Coverage {rng.uniform(61, 84):.1f}%. "
+         f"Slowest suite: integration_updates ({rng.uniform(3, 9):.1f} min). "
+         f"Shard skew: {rng.uniform(2, 18):.0f}%. Retries consumed "
+         f"{rng.uniform(0.2, 1.5):.1f} min of executor time."),
         ("velopack", f"vpk pack: created AgentAI-win-{version}.nupkg "
          f"({size_mb:.1f} MB), delta package {delta_pct:.0f}% of full size, "
-         f"channel 'win', packing took 4.0 min. releasesDir updated."),
+         f"channel 'win', packing took 4.0 min. Manifest validation: passed. "
+         f"Releases directory updated, latest pointer moved. Signing: "
+         f"{'skipped (dev)' if rng.random() < 0.5 else 'authenticode OK'}."),
         ("nexus", f"Nexus repository: PUT AgentAI/win/AgentAI-win-{version}"
          f".nupkg -> 200 OK in 3.0 min. Repository health: OK, storage usage "
-         f"{rng.uniform(52, 78):.0f}%. Downloaded by 0/0 targets yet."),
+         f"{rng.uniform(52, 78):.0f}%, {int(rng.integers(8, 30))} cached "
+         f"versions retained by policy. Delta packages reuse the base layer, "
+         f"saving {delta_pct:.0f}% per client update. No quota warnings."),
         ("komodo", f"Komodo deploy: canary share {k['canary']}% "
          f"({n_can} of {n_releases} instances). Rollout "
          f"{(6 + 0.2 * k['canary']):.1f} min. {reg} regression(s) escaped, "
          f"rollback procedure {'triggered' if reg else 'not needed'}. "
-         f"Deploy agent version 2.{int(rng.integers(1, 9))}."),
+         f"Health gates: CPU, memory, crash rate - all evaluated. Deploy "
+         f"agent version 2.{int(rng.integers(1, 9))}, plan lock acquired."),
         ("monitoring", f"Prometheus/Grafana digest: delivery batch lead time "
          f"{batch['lead']:.1f} min, delivered {100 * batch['success']:.0f}%, "
          f"escaped regressions {100 * batch['escape_rate']:.0f}%. p95 UI "
          f"latency {p95:.0f} ms, crash-free sessions "
-         f"{rng.uniform(97.0, 99.9):.1f}%. 2 alert rules evaluated."),
+         f"{rng.uniform(97.0, 99.9):.1f}%, update adoption "
+         f"{rng.uniform(40, 90):.0f}% in 24h. 2 alert rules evaluated, "
+         f"{int(rng.integers(0, 2))} fired."),
         ("repair_log", f"Model repair: {repair_attempts} attempt(s) at depth "
          f"{k['repair']}, each attempt reads the failure log (5600 chars) "
          f"and proposes a fix; success rate 65% per attempt, 5.0 min and "
-         f"1400 tokens per attempt."),
+         f"1400 tokens per attempt. Repaired stages re-enter the Jenkins "
+         f"queue with priority. Unresolved failures mark the release as "
+         f"failed and notify the on-call engineer."),
         ("release_notes", f"Release notes draft: 'AgentAI {version} improves "
          f"update reliability; packaged with Velopack; published via Nexus; "
-         f"monitored by Prometheus'. Draft generated from the batch digest."),
+         f"monitored by Prometheus'. Highlights: faster startup, delta "
+         f"updates {delta_pct:.0f}% smaller, canary rollout report attached. "
+         f"Draft generated from the batch digest by the release model."),
     ]
 
 
@@ -260,7 +303,8 @@ def parse_config(text: str):
 # LLM-as-optimizer run
 # ======================================================================
 
-def run_llm_tuning(model: str, strategy: str, run_seed: int, meter: TokenMeter):
+def run_llm_tuning(model: str, strategy: str, run_seed: int):
+    meter = TokenMeter(f"delivery_llm:{model}:{strategy}:seed{run_seed}")
     scenario = f"{model}:{strategy}:seed{run_seed}"
     tried, best, converged_at = [], None, None
     tokens_total, tokens_batch = 0, 0
@@ -304,6 +348,7 @@ def run_llm_tuning(model: str, strategy: str, run_seed: int, meter: TokenMeter):
             "iterations": len(tried), "converged_at": converged_at,
             "tokens_total": tokens_total, "tokens_batch": tokens_batch,
             "tokens_campaign": tokens_total + tokens_batch,
+            "meter_report": meter.report(),
             "best_theta": best["theta"],
             "best": {key: best[key] for key in ("lead", "success",
                                                 "escape_rate")},
@@ -320,17 +365,25 @@ def run_llm_tuning(model: str, strategy: str, run_seed: int, meter: TokenMeter):
 # ======================================================================
 
 def main():
-    meter = TokenMeter("delivery_llm")
+    load_cache()
+    tasks = [(model, strategy, 10 + run_index)
+             for model in CONFIG["models"]
+             for run_index in range(RUNS_PER_MODEL)
+             for strategy in ("full", "trunc", "snn_lnn")]
     runs = []
-    for model in CONFIG["models"]:
-        for run_index in range(RUNS_PER_MODEL):
-            for strategy in ("full", "trunc", "snn_lnn"):
-                run_seed = 10 + run_index
-                out = run_llm_tuning(model, strategy, run_seed, meter)
-                runs.append(out)
-                print(f"{model}/{strategy}/seed{run_seed}: "
-                      f"converged_at={out['converged_at']} "
-                      f"tokens={out['tokens_total']} final={out['final']}")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        futures = {pool.submit(run_llm_tuning, model, strategy, run_seed):
+                   (model, strategy, run_seed) for model, strategy, run_seed
+                   in tasks}
+        for future in concurrent.futures.as_completed(futures):
+            out = future.result()
+            runs.append(out)
+            print(f"[done] {out['model']}/{out['strategy']}"
+                  f"/seed{out['seed']}: converged_at={out['converged_at']} "
+                  f"api_tokens={out['tokens_total']} "
+                  f"campaign_tokens={out['tokens_campaign']} "
+                  f"final={out['final']}")
+    runs.sort(key=lambda r: (r["model"], r["strategy"], r["seed"]))
     summary = {}
     for model in CONFIG["models"]:
         for strategy in ("full", "trunc", "snn_lnn"):
@@ -356,6 +409,7 @@ def main():
     results = {"runs": runs, "summary": summary,
                "models": CONFIG["models"], "iterations": ITERATIONS,
                "runs_per_model": RUNS_PER_MODEL,
+               "cache": _CACHE_STATS,
                "exp12_summary": load_exp12_summary()}
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS_DIR / "exp13_delivery_llm.json"
@@ -396,9 +450,10 @@ def make_figures(results: dict):
             errors.append(np.std(values) / 1000.0)
             colors.append(LLM_COLORS[strategy])
     ax.barh(range(len(names)), means, xerr=errors, color=colors)
+    labels = [EXP12_LABELS.get(n) or STRATEGY_LABELS[n.split(":")[1]]
+              for n in names]
     ax.set_yticks(range(len(names)))
-    ax.set_yticklabels([EXP12_LABELS.get(n, STRATEGY_LABELS[n.split(":")[1]])
-                        for n in names], fontsize=8.5)
+    ax.set_yticklabels(labels, fontsize=8.5)
     ax.invert_yaxis()
     for i, v in enumerate(means):
         ax.text(v + 5, i, f"{v:.0f}k", va="center", fontsize=8,
