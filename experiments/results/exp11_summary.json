@@ -1,0 +1,1331 @@
+{
+  "experiment": "paradigm_comparison_summary",
+  "full_prompt_tokens": 61926,
+  "chat_turns": 3,
+  "truncation_budgets": [
+    5000,
+    10000,
+    15000
+  ],
+  "quality_floor": {
+    "hotspot_recall_percent": 95.0,
+    "top10_coverage_percent": 90.0
+  },
+  "analysis": {
+    "chat_full": {
+      "tokens": 61926,
+      "turns": 1,
+      "hotspot_recall_percent": 100.0,
+      "top10_coverage_percent": 100.0,
+      "loss_free": true
+    },
+    "truncation": [
+      {
+        "budget_chars": 5000,
+        "prompt_tokens": 21917,
+        "hotspot_recall_percent": 9.2,
+        "top10_coverage_percent": 20.0,
+        "loss_free": false
+      },
+      {
+        "budget_chars": 10000,
+        "prompt_tokens": 40606,
+        "hotspot_recall_percent": 23.1,
+        "top10_coverage_percent": 40.0,
+        "loss_free": false
+      },
+      {
+        "budget_chars": 15000,
+        "prompt_tokens": 52283,
+        "hotspot_recall_percent": 61.7,
+        "top10_coverage_percent": 60.0,
+        "loss_free": false
+      }
+    ],
+    "neural": {
+      "min_budget_tokens": 55000,
+      "tokens": 55000,
+      "files_selected": 15,
+      "hotspot_recall_percent": 95.6,
+      "top10_coverage_percent": 90.0,
+      "loss_free": true,
+      "rows": [
+        {
+          "budget_tokens": 500,
+          "hotspot_recall_percent": 0.0,
+          "top10_coverage_percent": 0.0,
+          "visibility_functions_percent": 0.0,
+          "visibility_cc_percent": 0.0,
+          "files_selected": 1
+        },
+        {
+          "budget_tokens": 1000,
+          "hotspot_recall_percent": 0.7,
+          "top10_coverage_percent": 0.0,
+          "visibility_functions_percent": 2.4,
+          "visibility_cc_percent": 0.5,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 1500,
+          "hotspot_recall_percent": 0.7,
+          "top10_coverage_percent": 0.0,
+          "visibility_functions_percent": 2.4,
+          "visibility_cc_percent": 0.5,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 2000,
+          "hotspot_recall_percent": 2.0,
+          "top10_coverage_percent": 0.0,
+          "visibility_functions_percent": 4.4,
+          "visibility_cc_percent": 2.3,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 2500,
+          "hotspot_recall_percent": 4.7,
+          "top10_coverage_percent": 0.0,
+          "visibility_functions_percent": 4.1,
+          "visibility_cc_percent": 4.0,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 3000,
+          "hotspot_recall_percent": 5.4,
+          "top10_coverage_percent": 0.0,
+          "visibility_functions_percent": 6.4,
+          "visibility_cc_percent": 4.6,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 3500,
+          "hotspot_recall_percent": 7.8,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 3.4,
+          "visibility_cc_percent": 7.3,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 4000,
+          "hotspot_recall_percent": 8.5,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 5.8,
+          "visibility_cc_percent": 7.9,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 4500,
+          "hotspot_recall_percent": 8.5,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 5.8,
+          "visibility_cc_percent": 7.9,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 5000,
+          "hotspot_recall_percent": 10.5,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 10.5,
+          "visibility_cc_percent": 10.4,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 5500,
+          "hotspot_recall_percent": 10.5,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 10.5,
+          "visibility_cc_percent": 10.4,
+          "files_selected": 2
+        },
+        {
+          "budget_tokens": 6000,
+          "hotspot_recall_percent": 11.2,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 12.9,
+          "visibility_cc_percent": 10.9,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 6500,
+          "hotspot_recall_percent": 12.2,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 14.2,
+          "visibility_cc_percent": 11.7,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 7000,
+          "hotspot_recall_percent": 12.5,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 14.9,
+          "visibility_cc_percent": 12.7,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 7500,
+          "hotspot_recall_percent": 15.3,
+          "top10_coverage_percent": 10.0,
+          "visibility_functions_percent": 14.6,
+          "visibility_cc_percent": 14.4,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 8000,
+          "hotspot_recall_percent": 18.0,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 19.0,
+          "visibility_cc_percent": 17.5,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 8500,
+          "hotspot_recall_percent": 18.3,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 13.9,
+          "visibility_cc_percent": 17.7,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 9000,
+          "hotspot_recall_percent": 19.0,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 16.3,
+          "visibility_cc_percent": 18.2,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 9500,
+          "hotspot_recall_percent": 19.0,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 16.3,
+          "visibility_cc_percent": 18.2,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 10000,
+          "hotspot_recall_percent": 20.3,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 18.3,
+          "visibility_cc_percent": 20.0,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 10500,
+          "hotspot_recall_percent": 21.0,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 19.3,
+          "visibility_cc_percent": 20.3,
+          "files_selected": 3
+        },
+        {
+          "budget_tokens": 11000,
+          "hotspot_recall_percent": 21.7,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 21.7,
+          "visibility_cc_percent": 20.9,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 11500,
+          "hotspot_recall_percent": 21.7,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 21.7,
+          "visibility_cc_percent": 20.9,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 12000,
+          "hotspot_recall_percent": 23.1,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 23.7,
+          "visibility_cc_percent": 22.7,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 12500,
+          "hotspot_recall_percent": 25.8,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 23.4,
+          "visibility_cc_percent": 24.4,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 13000,
+          "hotspot_recall_percent": 25.8,
+          "top10_coverage_percent": 20.0,
+          "visibility_functions_percent": 23.4,
+          "visibility_cc_percent": 24.4,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 13500,
+          "hotspot_recall_percent": 28.8,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 22.7,
+          "visibility_cc_percent": 27.7,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 14000,
+          "hotspot_recall_percent": 28.8,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 22.7,
+          "visibility_cc_percent": 27.7,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 14500,
+          "hotspot_recall_percent": 29.5,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 25.1,
+          "visibility_cc_percent": 28.2,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 15000,
+          "hotspot_recall_percent": 30.5,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 26.4,
+          "visibility_cc_percent": 29.0,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 15500,
+          "hotspot_recall_percent": 30.8,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 27.1,
+          "visibility_cc_percent": 30.0,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 16000,
+          "hotspot_recall_percent": 33.6,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 26.8,
+          "visibility_cc_percent": 31.7,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 16500,
+          "hotspot_recall_percent": 32.5,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 27.5,
+          "visibility_cc_percent": 28.9,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 17000,
+          "hotspot_recall_percent": 32.5,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 27.5,
+          "visibility_cc_percent": 28.9,
+          "files_selected": 4
+        },
+        {
+          "budget_tokens": 17500,
+          "hotspot_recall_percent": 33.2,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 29.8,
+          "visibility_cc_percent": 29.4,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 18000,
+          "hotspot_recall_percent": 34.2,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 31.2,
+          "visibility_cc_percent": 30.2,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 18500,
+          "hotspot_recall_percent": 34.6,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 31.9,
+          "visibility_cc_percent": 31.2,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 19000,
+          "hotspot_recall_percent": 37.3,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 31.5,
+          "visibility_cc_percent": 32.9,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 19500,
+          "hotspot_recall_percent": 38.0,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 33.9,
+          "visibility_cc_percent": 33.4,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 20000,
+          "hotspot_recall_percent": 40.3,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 30.8,
+          "visibility_cc_percent": 36.2,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 20500,
+          "hotspot_recall_percent": 41.0,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 33.2,
+          "visibility_cc_percent": 36.7,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 21000,
+          "hotspot_recall_percent": 41.0,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 33.2,
+          "visibility_cc_percent": 36.7,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 21500,
+          "hotspot_recall_percent": 42.4,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 35.3,
+          "visibility_cc_percent": 38.5,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 22000,
+          "hotspot_recall_percent": 45.1,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 34.9,
+          "visibility_cc_percent": 40.2,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 22500,
+          "hotspot_recall_percent": 40.7,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 36.9,
+          "visibility_cc_percent": 36.5,
+          "files_selected": 5
+        },
+        {
+          "budget_tokens": 23000,
+          "hotspot_recall_percent": 41.4,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 39.3,
+          "visibility_cc_percent": 37.0,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 23500,
+          "hotspot_recall_percent": 41.4,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 39.3,
+          "visibility_cc_percent": 37.0,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 24000,
+          "hotspot_recall_percent": 42.7,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 41.4,
+          "visibility_cc_percent": 38.8,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 24500,
+          "hotspot_recall_percent": 42.7,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 41.4,
+          "visibility_cc_percent": 38.8,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 25000,
+          "hotspot_recall_percent": 45.4,
+          "top10_coverage_percent": 30.0,
+          "visibility_functions_percent": 41.0,
+          "visibility_cc_percent": 40.5,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 25500,
+          "hotspot_recall_percent": 48.5,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 40.3,
+          "visibility_cc_percent": 43.8,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 26000,
+          "hotspot_recall_percent": 48.5,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 40.3,
+          "visibility_cc_percent": 43.8,
+          "files_selected": 6
+        },
+        {
+          "budget_tokens": 26500,
+          "hotspot_recall_percent": 49.2,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 42.7,
+          "visibility_cc_percent": 44.3,
+          "files_selected": 7
+        },
+        {
+          "budget_tokens": 27000,
+          "hotspot_recall_percent": 50.2,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 44.1,
+          "visibility_cc_percent": 45.2,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 27500,
+          "hotspot_recall_percent": 50.5,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 44.7,
+          "visibility_cc_percent": 46.2,
+          "files_selected": 7
+        },
+        {
+          "budget_tokens": 28000,
+          "hotspot_recall_percent": 53.2,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 44.4,
+          "visibility_cc_percent": 47.9,
+          "files_selected": 7
+        },
+        {
+          "budget_tokens": 28500,
+          "hotspot_recall_percent": 53.9,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 46.8,
+          "visibility_cc_percent": 48.4,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 29000,
+          "hotspot_recall_percent": 54.6,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 46.8,
+          "visibility_cc_percent": 50.9,
+          "files_selected": 7
+        },
+        {
+          "budget_tokens": 29500,
+          "hotspot_recall_percent": 54.6,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 46.8,
+          "visibility_cc_percent": 50.9,
+          "files_selected": 7
+        },
+        {
+          "budget_tokens": 30000,
+          "hotspot_recall_percent": 55.3,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 49.2,
+          "visibility_cc_percent": 51.4,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 30500,
+          "hotspot_recall_percent": 56.3,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 50.5,
+          "visibility_cc_percent": 52.2,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 31000,
+          "hotspot_recall_percent": 56.6,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 51.2,
+          "visibility_cc_percent": 53.2,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 31500,
+          "hotspot_recall_percent": 59.3,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 50.8,
+          "visibility_cc_percent": 54.9,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 32000,
+          "hotspot_recall_percent": 60.0,
+          "top10_coverage_percent": 40.0,
+          "visibility_functions_percent": 53.2,
+          "visibility_cc_percent": 55.4,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 32500,
+          "hotspot_recall_percent": 62.0,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 55.3,
+          "visibility_cc_percent": 58.1,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 33000,
+          "hotspot_recall_percent": 62.7,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 57.6,
+          "visibility_cc_percent": 58.6,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 33500,
+          "hotspot_recall_percent": 62.7,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 57.6,
+          "visibility_cc_percent": 58.6,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 34000,
+          "hotspot_recall_percent": 62.4,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 51.2,
+          "visibility_cc_percent": 59.3,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 34500,
+          "hotspot_recall_percent": 62.4,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 51.2,
+          "visibility_cc_percent": 59.3,
+          "files_selected": 8
+        },
+        {
+          "budget_tokens": 35000,
+          "hotspot_recall_percent": 63.1,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 53.6,
+          "visibility_cc_percent": 59.8,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 35500,
+          "hotspot_recall_percent": 64.1,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 54.9,
+          "visibility_cc_percent": 60.6,
+          "files_selected": 10
+        },
+        {
+          "budget_tokens": 36000,
+          "hotspot_recall_percent": 64.4,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 55.6,
+          "visibility_cc_percent": 61.7,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 36500,
+          "hotspot_recall_percent": 67.1,
+          "top10_coverage_percent": 50.0,
+          "visibility_functions_percent": 55.3,
+          "visibility_cc_percent": 63.4,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 37000,
+          "hotspot_recall_percent": 69.8,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 59.7,
+          "visibility_cc_percent": 66.5,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 37500,
+          "hotspot_recall_percent": 69.8,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 59.7,
+          "visibility_cc_percent": 66.5,
+          "files_selected": 9
+        },
+        {
+          "budget_tokens": 38000,
+          "hotspot_recall_percent": 70.5,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 62.0,
+          "visibility_cc_percent": 67.0,
+          "files_selected": 10
+        },
+        {
+          "budget_tokens": 38500,
+          "hotspot_recall_percent": 71.5,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 63.4,
+          "visibility_cc_percent": 67.8,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 39000,
+          "hotspot_recall_percent": 71.9,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 64.1,
+          "visibility_cc_percent": 68.9,
+          "files_selected": 10
+        },
+        {
+          "budget_tokens": 39500,
+          "hotspot_recall_percent": 74.6,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 63.7,
+          "visibility_cc_percent": 70.6,
+          "files_selected": 10
+        },
+        {
+          "budget_tokens": 40000,
+          "hotspot_recall_percent": 75.3,
+          "top10_coverage_percent": 60.0,
+          "visibility_functions_percent": 66.1,
+          "visibility_cc_percent": 71.1,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 40500,
+          "hotspot_recall_percent": 76.3,
+          "top10_coverage_percent": 70.0,
+          "visibility_functions_percent": 65.4,
+          "visibility_cc_percent": 72.2,
+          "files_selected": 10
+        },
+        {
+          "budget_tokens": 41000,
+          "hotspot_recall_percent": 76.9,
+          "top10_coverage_percent": 70.0,
+          "visibility_functions_percent": 67.8,
+          "visibility_cc_percent": 72.8,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 41500,
+          "hotspot_recall_percent": 76.9,
+          "top10_coverage_percent": 70.0,
+          "visibility_functions_percent": 67.8,
+          "visibility_cc_percent": 72.8,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 42000,
+          "hotspot_recall_percent": 78.3,
+          "top10_coverage_percent": 70.0,
+          "visibility_functions_percent": 69.8,
+          "visibility_cc_percent": 74.6,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 42500,
+          "hotspot_recall_percent": 81.0,
+          "top10_coverage_percent": 70.0,
+          "visibility_functions_percent": 69.5,
+          "visibility_cc_percent": 76.3,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 43000,
+          "hotspot_recall_percent": 81.0,
+          "top10_coverage_percent": 70.0,
+          "visibility_functions_percent": 69.5,
+          "visibility_cc_percent": 76.3,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 43500,
+          "hotspot_recall_percent": 80.0,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 68.5,
+          "visibility_cc_percent": 78.3,
+          "files_selected": 11
+        },
+        {
+          "budget_tokens": 44000,
+          "hotspot_recall_percent": 80.7,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 70.8,
+          "visibility_cc_percent": 78.8,
+          "files_selected": 12
+        },
+        {
+          "budget_tokens": 44500,
+          "hotspot_recall_percent": 80.7,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 70.8,
+          "visibility_cc_percent": 78.8,
+          "files_selected": 12
+        },
+        {
+          "budget_tokens": 45000,
+          "hotspot_recall_percent": 82.0,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 72.9,
+          "visibility_cc_percent": 80.6,
+          "files_selected": 12
+        },
+        {
+          "budget_tokens": 45500,
+          "hotspot_recall_percent": 84.7,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 72.5,
+          "visibility_cc_percent": 82.3,
+          "files_selected": 12
+        },
+        {
+          "budget_tokens": 46000,
+          "hotspot_recall_percent": 84.7,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 72.5,
+          "visibility_cc_percent": 82.3,
+          "files_selected": 12
+        },
+        {
+          "budget_tokens": 46500,
+          "hotspot_recall_percent": 85.4,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 74.9,
+          "visibility_cc_percent": 82.8,
+          "files_selected": 13
+        },
+        {
+          "budget_tokens": 47000,
+          "hotspot_recall_percent": 86.4,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 76.3,
+          "visibility_cc_percent": 83.6,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 47500,
+          "hotspot_recall_percent": 86.8,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 76.9,
+          "visibility_cc_percent": 84.7,
+          "files_selected": 13
+        },
+        {
+          "budget_tokens": 48000,
+          "hotspot_recall_percent": 87.5,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 79.3,
+          "visibility_cc_percent": 85.2,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 48500,
+          "hotspot_recall_percent": 88.5,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 75.9,
+          "visibility_cc_percent": 86.5,
+          "files_selected": 13
+        },
+        {
+          "budget_tokens": 49000,
+          "hotspot_recall_percent": 89.2,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 78.3,
+          "visibility_cc_percent": 87.0,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 49500,
+          "hotspot_recall_percent": 89.2,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 78.3,
+          "visibility_cc_percent": 87.0,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 50000,
+          "hotspot_recall_percent": 90.5,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 80.3,
+          "visibility_cc_percent": 88.8,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 50500,
+          "hotspot_recall_percent": 89.8,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 76.9,
+          "visibility_cc_percent": 86.4,
+          "files_selected": 13
+        },
+        {
+          "budget_tokens": 51000,
+          "hotspot_recall_percent": 89.8,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 76.9,
+          "visibility_cc_percent": 86.4,
+          "files_selected": 13
+        },
+        {
+          "budget_tokens": 51500,
+          "hotspot_recall_percent": 90.5,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 79.3,
+          "visibility_cc_percent": 86.9,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 52000,
+          "hotspot_recall_percent": 91.9,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 81.4,
+          "visibility_cc_percent": 88.8,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 52500,
+          "hotspot_recall_percent": 91.9,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 81.4,
+          "visibility_cc_percent": 88.8,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 53000,
+          "hotspot_recall_percent": 92.5,
+          "top10_coverage_percent": 80.0,
+          "visibility_functions_percent": 83.7,
+          "visibility_cc_percent": 89.3,
+          "files_selected": 15
+        },
+        {
+          "budget_tokens": 53500,
+          "hotspot_recall_percent": 93.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 80.3,
+          "visibility_cc_percent": 90.6,
+          "files_selected": 14
+        },
+        {
+          "budget_tokens": 54000,
+          "hotspot_recall_percent": 94.2,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 82.7,
+          "visibility_cc_percent": 91.1,
+          "files_selected": 15
+        },
+        {
+          "budget_tokens": 54500,
+          "hotspot_recall_percent": 94.2,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 82.7,
+          "visibility_cc_percent": 91.1,
+          "files_selected": 15
+        },
+        {
+          "budget_tokens": 55000,
+          "hotspot_recall_percent": 95.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 84.7,
+          "visibility_cc_percent": 93.0,
+          "files_selected": 15
+        },
+        {
+          "budget_tokens": 55500,
+          "hotspot_recall_percent": 96.3,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 87.1,
+          "visibility_cc_percent": 93.5,
+          "files_selected": 16
+        },
+        {
+          "budget_tokens": 56000,
+          "hotspot_recall_percent": 96.3,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 87.1,
+          "visibility_cc_percent": 93.5,
+          "files_selected": 16
+        },
+        {
+          "budget_tokens": 56500,
+          "hotspot_recall_percent": 94.9,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 88.1,
+          "visibility_cc_percent": 94.4,
+          "files_selected": 15
+        },
+        {
+          "budget_tokens": 57000,
+          "hotspot_recall_percent": 95.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 90.5,
+          "visibility_cc_percent": 94.9,
+          "files_selected": 16
+        },
+        {
+          "budget_tokens": 57500,
+          "hotspot_recall_percent": 95.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 90.5,
+          "visibility_cc_percent": 94.9,
+          "files_selected": 16
+        },
+        {
+          "budget_tokens": 58000,
+          "hotspot_recall_percent": 96.9,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 92.5,
+          "visibility_cc_percent": 96.8,
+          "files_selected": 16
+        },
+        {
+          "budget_tokens": 58500,
+          "hotspot_recall_percent": 97.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 94.9,
+          "visibility_cc_percent": 97.3,
+          "files_selected": 17
+        },
+        {
+          "budget_tokens": 59000,
+          "hotspot_recall_percent": 97.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 94.9,
+          "visibility_cc_percent": 97.3,
+          "files_selected": 17
+        },
+        {
+          "budget_tokens": 59500,
+          "hotspot_recall_percent": 98.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 96.3,
+          "visibility_cc_percent": 98.1,
+          "files_selected": 18
+        },
+        {
+          "budget_tokens": 60000,
+          "hotspot_recall_percent": 98.6,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 96.3,
+          "visibility_cc_percent": 98.1,
+          "files_selected": 18
+        },
+        {
+          "budget_tokens": 60500,
+          "hotspot_recall_percent": 98.3,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 96.3,
+          "visibility_cc_percent": 98.7,
+          "files_selected": 17
+        },
+        {
+          "budget_tokens": 61000,
+          "hotspot_recall_percent": 99.0,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 98.6,
+          "visibility_cc_percent": 99.2,
+          "files_selected": 18
+        },
+        {
+          "budget_tokens": 61500,
+          "hotspot_recall_percent": 99.0,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 98.6,
+          "visibility_cc_percent": 99.2,
+          "files_selected": 18
+        },
+        {
+          "budget_tokens": 62000,
+          "hotspot_recall_percent": 100.0,
+          "top10_coverage_percent": 90.0,
+          "visibility_functions_percent": 100.0,
+          "visibility_cc_percent": 100.0,
+          "files_selected": 19
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task": "T1",
+      "relevant_files": 3,
+      "matched_files": 8,
+      "chat": {
+        "tokens": 371556,
+        "turns": 3,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "trunc_5000": {
+        "tokens": 21917,
+        "sufficiency_percent": 0.0,
+        "verifiability_percent": 0.0,
+        "loss_free": false
+      },
+      "trunc_10000": {
+        "tokens": 40606,
+        "sufficiency_percent": 26.5,
+        "verifiability_percent": 26.5,
+        "loss_free": false
+      },
+      "trunc_15000": {
+        "tokens": 52283,
+        "sufficiency_percent": 26.5,
+        "verifiability_percent": 26.5,
+        "loss_free": false
+      },
+      "monolith": {
+        "tokens": 61926,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p4": {
+        "tokens": 45795,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p9": {
+        "tokens": 109105,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "neural": {
+        "min_top_k": 15,
+        "tokens": 58045,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "hybrid": {
+        "tokens": 50734,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      }
+    },
+    {
+      "task": "T2",
+      "relevant_files": 2,
+      "matched_files": 4,
+      "chat": {
+        "tokens": 371556,
+        "turns": 3,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "trunc_5000": {
+        "tokens": 21917,
+        "sufficiency_percent": 0.0,
+        "verifiability_percent": 0.0,
+        "loss_free": false
+      },
+      "trunc_10000": {
+        "tokens": 40606,
+        "sufficiency_percent": 0.0,
+        "verifiability_percent": 0.0,
+        "loss_free": false
+      },
+      "trunc_15000": {
+        "tokens": 52283,
+        "sufficiency_percent": 44.7,
+        "verifiability_percent": 44.7,
+        "loss_free": false
+      },
+      "monolith": {
+        "tokens": 61926,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p4": {
+        "tokens": 22787,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p9": {
+        "tokens": 66312,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "neural": {
+        "min_top_k": 12,
+        "tokens": 50640,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "hybrid": {
+        "tokens": 39814,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      }
+    },
+    {
+      "task": "T3",
+      "relevant_files": 2,
+      "matched_files": 10,
+      "chat": {
+        "tokens": 371556,
+        "turns": 3,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "trunc_5000": {
+        "tokens": 21917,
+        "sufficiency_percent": 0.0,
+        "verifiability_percent": 0.0,
+        "loss_free": false
+      },
+      "trunc_10000": {
+        "tokens": 40606,
+        "sufficiency_percent": 50.0,
+        "verifiability_percent": 50.0,
+        "loss_free": false
+      },
+      "trunc_15000": {
+        "tokens": 52283,
+        "sufficiency_percent": 50.0,
+        "verifiability_percent": 50.0,
+        "loss_free": false
+      },
+      "monolith": {
+        "tokens": 61926,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p4": {
+        "tokens": 52078,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p9": {
+        "tokens": 106274,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "neural": {
+        "min_top_k": 12,
+        "tokens": 50640,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "hybrid": {
+        "tokens": 61085,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      }
+    },
+    {
+      "task": "T4",
+      "relevant_files": 5,
+      "matched_files": 11,
+      "chat": {
+        "tokens": 371556,
+        "turns": 3,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "trunc_5000": {
+        "tokens": 21917,
+        "sufficiency_percent": 0.0,
+        "verifiability_percent": 0.0,
+        "loss_free": false
+      },
+      "trunc_10000": {
+        "tokens": 40606,
+        "sufficiency_percent": 21.4,
+        "verifiability_percent": 21.4,
+        "loss_free": false
+      },
+      "trunc_15000": {
+        "tokens": 52283,
+        "sufficiency_percent": 62.2,
+        "verifiability_percent": 62.2,
+        "loss_free": false
+      },
+      "monolith": {
+        "tokens": 61926,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p4": {
+        "tokens": 54370,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "agents_p9": {
+        "tokens": 132455,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "neural": {
+        "min_top_k": 14,
+        "tokens": 56374,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      "hybrid": {
+        "tokens": 59707,
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "strategy": "S1_all_chat",
+      "tokens": 1548150,
+      "loss_free": true,
+      "composition": "analysis chat + 4 task chats"
+    },
+    {
+      "strategy": "S2_all_truncation_15k",
+      "tokens": 261415,
+      "loss_free": false,
+      "composition": "truncated analysis + truncated tasks (quality loss)"
+    },
+    {
+      "strategy": "S3_agents_only",
+      "tokens": 236956,
+      "loss_free": true,
+      "composition": "monolith analysis + explore+code tasks"
+    },
+    {
+      "strategy": "S4_neural_analysis+agent_tasks",
+      "tokens": 230030,
+      "loss_free": true,
+      "composition": "SNN+LNN selection for analysis + explore+code tasks"
+    },
+    {
+      "strategy": "S5_neural_everything",
+      "tokens": 270699,
+      "loss_free": true,
+      "composition": "SNN+LNN selection everywhere"
+    }
+  ],
+  "winner": {
+    "strategy": "S4_neural_analysis+agent_tasks",
+    "tokens": 230030,
+    "savings_vs_all_chat_percent": 85.1
+  }
+}
