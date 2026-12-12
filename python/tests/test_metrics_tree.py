@@ -77,9 +77,34 @@ class MetricsTreeTests(unittest.TestCase):
         self.assertEqual(simple.metrics["cyclomatic"], 1)
         self.assertEqual(simple.metrics["npath"], 1)
         self.assertEqual(simple.metrics["cognitive"], 0)
+        self.assertEqual(complex_func.metrics["loop_degree"], 1)
+        self.assertEqual(simple.metrics["loop_degree"], 0)
 
         describe = self._function(tree, "describe")
         self.assertEqual(describe.metrics["cyclomatic"], 2)
+
+    def test_loop_degree_and_self_calls(self):
+        _write(self.tmp / "c.py",
+               "def triple(xs):\n"
+               "    for x in xs:\n"
+               "        for y in xs:\n"
+               "            for z in xs:\n"
+               "                pass\n"
+               "\n"
+               "def pairs(xs):\n"
+               "    return [(a, b) for a in xs for b in xs]\n"
+               "\n"
+               "def fib(n):\n"
+               "    return n if n < 2 else fib(n - 1) + fib(n - 2)\n"
+               "\n"
+               "def walk(n):\n"
+               "    return walk(n - 1) if n else 0\n"
+               )
+        tree = MetricsTree.build(self.tmp)
+        self.assertEqual(self._function(tree, "triple").metrics["loop_degree"], 3)
+        self.assertEqual(self._function(tree, "pairs").metrics["loop_degree"], 2)
+        self.assertEqual(self._function(tree, "fib").metrics["self_calls"], 2)
+        self.assertEqual(self._function(tree, "walk").metrics["self_calls"], 1)
 
     def test_maintainability_index_range(self):
         tree = MetricsTree.build(self.tmp)

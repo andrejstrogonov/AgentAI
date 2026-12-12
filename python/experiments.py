@@ -435,6 +435,8 @@ def run_exp7_token_economy(default_budget: int = 5000,
 TOKEN_BUDGETS = [500, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 10000, 15000, None]
 UNLIMITED_BUDGET = 10 ** 9
 QUALITY_TOP_N = 10
+TIMING_REPEATS = 3
+NOMINAL_CPU_HZ = 4.4e9  # AMD Ryzen 9 9900X base-clock field reported by Windows (MaxClockSpeed, MHz)
 # MI is excluded: the project-level value is clamped to 0 even on the full tree, so its relative error is undefined.
 QUALITY_AGGREGATES = ("cyclomatic", "cognitive", "loc_physical", "halstead_volume")
 
@@ -497,8 +499,50 @@ def _hotspots_by_file(tree: MetricsTree) -> dict:
     return grouped
 
 
+def _is_superlinear(metrics: dict) -> bool:
+    """Static proxy for super-linear growth: loops nested at least two deep, or a direct self-call."""
+    return metrics["loop_degree"] >= 2 or metrics["self_calls"] > 0
+
+
+def _complexity_profile(functions: list) -> dict:
+    if not functions:
+        return {"loop_degree_mean": None, "nested_loops_percent": None,
+                "recursive_percent": None, "superlinear_percent": None}
+    metrics = [f.metrics for f in functions]
+    return {
+        "loop_degree_mean": round(sum(m["loop_degree"] for m in metrics) / len(metrics), 3),
+        "nested_loops_percent": _percent(sum(m["loop_degree"] >= 2 for m in metrics), len(metrics)),
+        "recursive_percent": _percent(sum(m["self_calls"] > 0 for m in metrics), len(metrics)),
+        "superlinear_percent": _percent(sum(_is_superlinear(m) for m in metrics), len(metrics)),
+    }
+
+
+TIMING_MIN_BATCH_SECONDS = 0.2  # process_time has a ~15.6 ms tick on Windows; batches must be much longer
+
+
+def _time_best(action, repeats: int = TIMING_REPEATS) -> dict:
+    """Per-call wall-clock and CPU seconds: best of `repeats` batches, each batch run until it lasts long enough to resolve the CPU clock."""
+    calls = 1
+    while True:
+        started = time.process_time()
+        for _ in range(calls):
+            action()
+        if time.process_time() - started >= TIMING_MIN_BATCH_SECONDS or calls >= 10 ** 4:
+            break
+        calls *= 2
+    wall, cpu = [], []
+    for _ in range(repeats):
+        started_wall = time.perf_counter()
+        started_cpu = time.process_time()
+        for _ in range(calls):
+            action()
+        cpu.append((time.process_time() - started_cpu) / calls)
+        wall.append((time.perf_counter() - started_wall) / calls)
+    return {"wall_seconds": min(wall), "cpu_seconds": min(cpu), "calls": calls}
+
+
 def _quality_row(budget: Optional[int], full_tree: MetricsTree,
-                 trunc_tree: MetricsTree, prompt_tokens: int) -> dict:
+                 trunc_tree: MetricsTree, prompt_tokens: int, build_seconds: float) -> dict:
     full_funcs = {f.qualified: f for f in full_tree._iter_functions()}
     trunc_funcs = {f.qualified: f for f in trunc_tree._iter_functions()}
     visible = [q for q in full_funcs if q in trunc_funcs]
@@ -565,6 +609,9 @@ def _quality_row(budget: Optional[int], full_tree: MetricsTree,
     high_cc = full_tree.thresholds["cyclomatic"]["warn"]
     high_full = sum(1 for v in full_cc_values if v >= high_cc)
     high_visible = sum(1 for v in visible_cc_values if v >= high_cc)
+    visible_funcs = [full_funcs[q] for q in visible]
+    superlinear_full = [f for f in full_funcs.values() if _is_superlinear(f.metrics)]
+    superlinear_visible = [f for f in visible_funcs if _is_superlinear(f.metrics)]
 
     return {
         "max_file_chars": budget,
@@ -586,6 +633,10 @@ def _quality_row(budget: Optional[int], full_tree: MetricsTree,
             "visible": _percent(high_visible, len(visible_cc_values)),
         },
         "high_risk_coverage_percent": _percent(high_visible, high_full),
+        "complexity": {"full": _complexity_profile(list(full_funcs.values())),
+                       "visible": _complexity_profile(visible_funcs)},
+        "superlinear_coverage_percent": _percent(len(superlinear_visible), len(superlinear_full)),
+        "analysis_seconds": round(build_seconds, 4),
         "ks_cyclomatic": _ks_statistic(visible_cc_values, full_cc_values),
         "line_coverage_percent": _percent(parsed_loc, total_loc),
         "robustness_failure_percent": _percent(len(parse_error_files), len(files)),
@@ -595,6 +646,19 @@ def _quality_row(budget: Optional[int], full_tree: MetricsTree,
         "aggregates": aggregates,
         "files": files,
     }
+
+
+def _log_log_fit(xs: list, ys: list) -> tuple:
+    """Least-squares slope and intercept of log(y) on log(x)."""
+    lx = [math.log(x) for x in xs]
+    ly = [math.log(y) for y in ys]
+    mx = sum(lx) / len(lx)
+    my = sum(ly) / len(ly)
+    slope = sum((a - mx) * (b - my) for a, b in zip(lx, ly)) / sum((a - mx) ** 2 for a in lx)
+    return slope, my - slope * mx
+
+
+TIME_FIT_MIN_TOKENS = 13_800  # budgets from 3 000 characters up, where the analyser time is above the timer tick
 
 
 def run_exp8_quality_under_budget(budgets: Optional[list] = None) -> dict:
@@ -618,8 +682,21 @@ def run_exp8_quality_under_budget(budgets: Optional[list] = None) -> dict:
             limit = UNLIMITED_BUDGET if budget is None else budget
             truncated = _truncate_production_view(view, tmp_path / f"budget_{limit}", limit)
             trunc_tree = MetricsTree.build(truncated)
-            context = ContextBuilder(max_file_chars=limit).build_prompt_context(str(view))
-            rows.append(_quality_row(budget, full_tree, trunc_tree, estimate_prompt_tokens(context)))
+            builder = ContextBuilder(max_file_chars=limit)
+            context = builder.build_prompt_context(str(view))
+            analysis = _time_best(lambda: MetricsTree.build(truncated))
+            assembly = _time_best(lambda: builder.build_prompt_context(str(view)))
+            row = _quality_row(budget, full_tree, trunc_tree, estimate_prompt_tokens(context),
+                               analysis["wall_seconds"])
+            row["runtime"] = {
+                "analysis_wall_seconds": analysis["wall_seconds"],
+                "analysis_cpu_seconds": analysis["cpu_seconds"],
+                "analysis_cycles": round(analysis["cpu_seconds"] * NOMINAL_CPU_HZ),
+                "assembly_wall_seconds": assembly["wall_seconds"],
+                "assembly_cpu_seconds": assembly["cpu_seconds"],
+                "assembly_cycles": round(assembly["cpu_seconds"] * NOMINAL_CPU_HZ),
+            }
+            rows.append(row)
 
     unlimited = rows[-1]
     for row in rows:
@@ -636,13 +713,28 @@ def run_exp8_quality_under_budget(budgets: Optional[list] = None) -> dict:
                  and r["hotspot_recall_percent"] >= 95.0
                  and r["top10_coverage_percent"] >= 90.0), None)
 
+    fit_rows = [r for r in rows if r["prompt_tokens"] and r["prompt_tokens"] >= TIME_FIT_MIN_TOKENS]
+    time_exponent, _ = _log_log_fit(
+        [r["prompt_tokens"] for r in fit_rows],
+        [r["runtime"]["analysis_cpu_seconds"] for r in fit_rows],
+    )
+    limited_rows = [r for r in fit_rows if r["max_file_chars"] is not None]
+    limited_exponent, _ = _log_log_fit(
+        [r["prompt_tokens"] for r in limited_rows],
+        [r["runtime"]["analysis_cpu_seconds"] for r in limited_rows],
+    )
+
     data = {
         "experiment": "quality_under_budget",
+        "analysis_time_exponent": round(time_exponent, 3),
+        "analysis_time_exponent_points": len(fit_rows),
+        "analysis_time_exponent_limited_only": round(limited_exponent, 3),
         "token_estimate": "ceil(characters / 4); prompt tokens only, same as Exp 7",
         "methods_total": unlimited["functions_total"],
         "hotspot_thresholds": full_tree.thresholds,
         "rows": rows,
         "monotone_non_decreasing": monotone,
+        "timing_repeats": TIMING_REPEATS,
         "knee": None if knee is None else {
             "max_file_chars": knee["max_file_chars"],
             "prompt_tokens": knee["prompt_tokens"],
@@ -655,6 +747,9 @@ def run_exp8_quality_under_budget(budgets: Optional[list] = None) -> dict:
             "Hotspots use the default Metrics Tree thresholds; the quality DSL is not applied.",
             "Aggregates are read from the tree root, as MetricsTree.summary() does; MI is omitted because its project-level value is clamped to 0.",
             "Token cost is a local estimate; no LLM call is made.",
+            "Complexity is static: loop_degree is the deepest loop nesting (comprehension generators count as loops); self_calls counts calls to the function's own name, so it may include same-named methods.",
+            "Analysis time is the best of repeated MetricsTree builds on the truncated copy; it measures the analyser on the visible input, not the program's runtime.",
+            "Runtime: assembly is ContextBuilder.build_prompt_context (the work that produces the prompt tokens); analysis is MetricsTree.build on the truncated copy. Cycles = CPU seconds x 4.4e9 (nominal clock), an estimate because the boost frequency is not read.",
         ],
     }
     save_json("exp8_quality_under_budget.json", data)
@@ -1267,6 +1362,92 @@ def fig9_coverage_fragility(exp8: dict) -> Path:
     return out
 
 
+def fig11_runtime(exp8: dict) -> Path:
+    print("[FIG 11] Analysis and prompt-assembly time vs prompt tokens")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
+    rows = [r for r in exp8["rows"] if r["prompt_tokens"]]
+    tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
+    analysis = [r["runtime"]["analysis_cpu_seconds"] * 1000 for r in rows]
+    assembly = [r["runtime"]["assembly_cpu_seconds"] * 1000 for r in rows]
+
+    ax1.loglog(tokens, analysis, "o-", color=C_RED, lw=2, label="analysis (MetricsTree)")
+    ax1.loglog(tokens, assembly, "s--", color=C_BLUE, lw=2, label="prompt assembly")
+    slope = exp8["analysis_time_exponent"]
+    intercept = math.log(analysis[-1]) - slope * math.log(tokens[-1])
+    ax1.loglog(tokens, [math.exp(intercept) * t ** slope for t in tokens], ":", color=C_GRAY, lw=1.5,
+               label=f"fit, exponent {slope:.2f}")
+    ax1.set_xlabel("prompt tokens per wake, thousand")
+    ax1.set_ylabel("CPU time per call, ms")
+    ax1.set_title("(a) Time vs input size, log-log")
+    ax1.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    full = exp8["rows"][-1]["runtime"]["analysis_cpu_seconds"]
+    full_tokens = exp8["rows"][-1]["prompt_tokens"]
+    ax2.plot([0, 100], [0, 100], "--", color=C_GRAY, lw=1.2, label="linear in tokens")
+    ax2.plot([100 * r["prompt_tokens"] / full_tokens for r in rows],
+             [100 * r["runtime"]["analysis_cpu_seconds"] / full for r in rows],
+             "o-", color=C_RED, lw=2, label="analysis time")
+    ax2.set_xlabel("prompt tokens, % of full context")
+    ax2.set_ylabel("analysis time, % of full analysis")
+    ax2.set_title("(b) Relative cost against relative tokens")
+    ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle("Processing time of the input vs token budget (CPU time, best of repeated batches)",
+                 fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIGURES_DIR / "fig11_runtime.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
+def fig12_complexity_visibility(exp8: dict) -> Path:
+    print("[FIG 12] Visibility of superlinear-complexity signals vs token budget")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
+    rows = exp8["rows"]
+    labels = ["full" if r["max_file_chars"] is None else str(r["max_file_chars"]) for r in rows]
+    positions = list(range(len(rows)))
+    full = exp8["rows"][-1]["complexity"]["full"]
+
+    ax1.plot(positions, [r["superlinear_coverage_percent"] for r in rows], "o-", color=C_RED, lw=2,
+             label="superlinear functions visible")
+    ax1.plot(positions, [r["complexity"]["visible"]["superlinear_percent"] if r["functions_visible"] else None
+                         for r in rows], "s--", color=C_ORANGE, lw=2, label="superlinear share of visible")
+    ax1.axhline(full["superlinear_percent"], color=C_GRAY, ls=":", lw=1.5, label="superlinear share, full project")
+    ax1.set_xticks(positions, labels, rotation=45, ha="right", fontsize=8.5)
+    ax1.set_xlabel("max characters per file (budget)")
+    ax1.set_ylabel("%")
+    ax1.set_ylim(-3, 103)
+    ax1.set_title("(a) Superlinear functions: coverage and share")
+    ax1.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    ax2.plot(positions, [r["complexity"]["visible"]["nested_loops_percent"] if r["functions_visible"] else None
+                         for r in rows], "o-", color=C_BLUE, lw=2, label="nested loops, visible share")
+    ax2.plot(positions, [r["complexity"]["visible"]["recursive_percent"] if r["functions_visible"] else None
+                         for r in rows], "^-", color=C_GREEN, lw=2, label="recursion, visible share")
+    ax2.axhline(full["nested_loops_percent"], color=C_BLUE, ls=":", lw=1.2, label="nested loops, full project")
+    ax2.axhline(full["recursive_percent"], color=C_GREEN, ls=":", lw=1.2, label="recursion, full project")
+    ax2.set_xticks(positions, labels, rotation=45, ha="right", fontsize=8.5)
+    ax2.set_xlabel("max characters per file (budget)")
+    ax2.set_ylabel("% of visible functions")
+    ax2.set_title("(b) Composition of visible superlinear signals")
+    ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle("Algorithmic-complexity signals visible to the wake prompt (static AST proxy)",
+                 fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIGURES_DIR / "fig12_complexity_visibility.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"[OK] {out}")
+    return out
+
+
 def figs_supplementary(exp1: dict, exp3: dict) -> None:
     print("[FIGS +] Supplementary figures")
     SUPPLEMENT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1333,6 +1514,8 @@ def main():
         fig8_distribution(exp8)
         fig9_coverage_fragility(exp8)
         fig10_metrics_distribution(exp8)
+        fig11_runtime(exp8)
+        fig12_complexity_visibility(exp8)
         print(f"\n[OK] Quality-under-budget study finished in {time.time() - t0:.1f}s")
         return
 
@@ -1362,6 +1545,8 @@ def main():
     fig8_distribution(exp8)
     fig9_coverage_fragility(exp8)
     fig10_metrics_distribution(exp8)
+    fig11_runtime(exp8)
+    fig12_complexity_visibility(exp8)
     figs_supplementary(exp1, exp3)
 
     print(f"\n[OK] All experiments finished in {time.time() - t0:.1f}s")

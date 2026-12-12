@@ -200,6 +200,47 @@ def _cognitive(root) -> int:
     return score
 
 
+_NESTED_SCOPES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
+_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+
+
+def _loop_degree(root) -> int:
+    """Deepest loop nesting of a function body; a comprehension adds one level per generator.
+
+    The iterable of a loop runs once per outer iteration, so it stays at the outer depth.
+    """
+    best = 0
+    stack = [(stmt, 0) for stmt in root.body]
+    while stack:
+        node, depth = stack.pop()
+        if isinstance(node, _NESTED_SCOPES):
+            continue
+        best = max(best, depth)
+        if isinstance(node, (ast.For, ast.AsyncFor, ast.While)):
+            inner = {id(child) for child in node.body + node.orelse}
+            for child in ast.iter_child_nodes(node):
+                stack.append((child, depth + 1 if id(child) in inner else depth))
+        elif isinstance(node, _COMPREHENSIONS):
+            stack.extend((child, depth + len(node.generators))
+                         for child in ast.iter_child_nodes(node))
+        else:
+            stack.extend((child, depth) for child in ast.iter_child_nodes(node))
+    return best
+
+
+def _self_calls(root) -> int:
+    """Call sites of the function's own name; name-based, so it also counts `obj.name(...)`."""
+    count = 0
+    for node in ast.walk(root):
+        if isinstance(node, ast.Call):
+            func = node.func
+            if isinstance(func, ast.Name) and func.id == root.name:
+                count += 1
+            elif isinstance(func, ast.Attribute) and func.attr == root.name:
+                count += 1
+    return count
+
+
 def _loc_stats(lines: List[str], start: int, end: int) -> Dict[str, int]:
     block = lines[start - 1:end]
     return {
@@ -294,6 +335,8 @@ class _FunctionBuilder:
             "cyclomatic": _cyclomatic(func),
             "npath": _npath(func),
             "cognitive": _cognitive(func),
+            "loop_degree": _loop_degree(func),
+            "self_calls": _self_calls(func),
             "halstead_N1": n_ops,
             "halstead_N2": n_operands,
             "loc_physical": loc["loc_physical"],
