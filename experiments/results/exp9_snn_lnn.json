@@ -1130,7 +1130,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.004,
+      "score_seconds": 0.0042,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 53500,
       "min_tokens_full_hotspots": 62000,
@@ -2210,7 +2210,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0038,
+      "score_seconds": 0.0039,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 50000,
       "min_tokens_full_hotspots": 62000,
@@ -4370,7 +4370,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0037,
+      "score_seconds": 0.0045,
       "min_tokens_primary": 58500,
       "min_tokens_secondary": 50000,
       "min_tokens_full_hotspots": 62000,
@@ -5450,7 +5450,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0036,
+      "score_seconds": 0.0044,
       "min_tokens_primary": 58000,
       "min_tokens_secondary": 54000,
       "min_tokens_full_hotspots": 62000,
@@ -6530,7 +6530,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0037,
+      "score_seconds": 0.0043,
       "min_tokens_primary": 55000,
       "min_tokens_secondary": 51000,
       "min_tokens_full_hotspots": 62000,
@@ -7610,7 +7610,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0037,
+      "score_seconds": 0.0043,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 53000,
       "min_tokens_full_hotspots": 62000,
@@ -8690,7 +8690,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0037,
+      "score_seconds": 0.0045,
       "min_tokens_primary": 55000,
       "min_tokens_secondary": 50000,
       "min_tokens_full_hotspots": 62000,
@@ -9770,7 +9770,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0023,
+      "score_seconds": 0.0026,
       "min_tokens_primary": 59500,
       "min_tokens_secondary": 52500,
       "min_tokens_full_hotspots": 62000,
@@ -11930,7 +11930,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.004,
+      "score_seconds": 0.0041,
       "min_tokens_primary": 59500,
       "min_tokens_secondary": 54000,
       "min_tokens_full_hotspots": 62000,
@@ -13010,7 +13010,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0042,
+      "score_seconds": 0.0044,
       "min_tokens_primary": 55000,
       "min_tokens_secondary": 52500,
       "min_tokens_full_hotspots": 62000,
@@ -14090,7 +14090,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0047,
+      "score_seconds": 0.0051,
       "min_tokens_primary": 59500,
       "min_tokens_secondary": 54000,
       "min_tokens_full_hotspots": 62000,
@@ -15170,7 +15170,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0047,
+      "score_seconds": 0.0051,
       "min_tokens_primary": 58000,
       "min_tokens_secondary": 53000,
       "min_tokens_full_hotspots": 62000,
@@ -16250,7 +16250,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0046,
+      "score_seconds": 0.005,
       "min_tokens_primary": 59500,
       "min_tokens_secondary": 54000,
       "min_tokens_full_hotspots": 62000,
@@ -18410,7 +18410,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0041,
+      "score_seconds": 0.0042,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 53000,
       "min_tokens_full_hotspots": 62000,
@@ -19490,7 +19490,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0042,
+      "score_seconds": 0.0044,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 51500,
       "min_tokens_full_hotspots": 62000,
@@ -20570,7 +20570,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.004,
+      "score_seconds": 0.0044,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 53000,
       "min_tokens_full_hotspots": 62000,
@@ -22730,7 +22730,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.004,
+      "score_seconds": 0.0041,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 53000,
       "min_tokens_full_hotspots": 62000,
@@ -23810,7 +23810,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0042,
+      "score_seconds": 0.0043,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 51500,
       "min_tokens_full_hotspots": 62000,
@@ -25970,7 +25970,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0075,
+      "score_seconds": 0.0076,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 52000,
       "min_tokens_full_hotspots": 62000,
@@ -27050,7 +27050,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0075,
+      "score_seconds": 0.0076,
       "min_tokens_primary": 57000,
       "min_tokens_secondary": 50000,
       "min_tokens_full_hotspots": 62000,
@@ -28130,7 +28130,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0094,
+      "score_seconds": 0.0096,
       "min_tokens_primary": 60500,
       "min_tokens_secondary": 53500,
       "min_tokens_full_hotspots": 62000,
@@ -29210,7 +29210,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0094,
+      "score_seconds": 0.0097,
       "min_tokens_primary": 59500,
       "min_tokens_secondary": 56000,
       "min_tokens_full_hotspots": 62000,
@@ -30290,7 +30290,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0094,
+      "score_seconds": 0.0096,
       "min_tokens_primary": 60500,
       "min_tokens_secondary": 57000,
       "min_tokens_full_hotspots": 62000,
@@ -31370,7 +31370,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0079,
+      "score_seconds": 0.0083,
       "min_tokens_primary": 55000,
       "min_tokens_secondary": 50000,
       "min_tokens_full_hotspots": 62000,
@@ -34610,7 +34610,7 @@
           "visibility_cc_percent": 100.0
         }
       ],
-      "score_seconds": 0.0014,
+      "score_seconds": 0.0015,
       "min_tokens_primary": 62000,
       "min_tokens_secondary": 62000,
       "min_tokens_full_hotspots": 62000,

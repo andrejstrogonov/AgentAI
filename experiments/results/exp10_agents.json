@@ -1,0 +1,1837 @@
+{
+  "experiment": "agent_pipelines_token_economy",
+  "full_prompt_tokens": 61926,
+  "sig_tokens": {
+    "ClusteringEngine.py": 134,
+    "ContextBuilder.py": 213,
+    "GraphNeuralNet.py": 510,
+    "GraphStore.py": 407,
+    "KnowledgeBase.py": 533,
+    "KnowledgeStore.py": 397,
+    "MetricsTree.py": 470,
+    "ModelProcessor.py": 479,
+    "MutationEngine.py": 322,
+    "ProjectAnalyzer.py": 207,
+    "QualityEngine.py": 98,
+    "ResultFormatter.py": 196,
+    "TokenMeter.py": 215,
+    "UIInput.py": 150,
+    "WakeSleepEngine.py": 310,
+    "dsl.py": 202,
+    "main.py": 524,
+    "new_main.py": 14,
+    "pyqt_demo.py": 177
+  },
+  "verification_floor": 95.0,
+  "agent_roles": {
+    "orchestrator": "aux",
+    "architect": "aux",
+    "code": "exec",
+    "ask": "aux",
+    "debug": "verif",
+    "explore": "aux",
+    "review": "verif"
+  },
+  "task_data": {
+    "T1": {
+      "matched": [
+        "ClusteringEngine.py",
+        "GraphNeuralNet.py",
+        "MetricsTree.py",
+        "ModelProcessor.py",
+        "TokenMeter.py",
+        "WakeSleepEngine.py",
+        "dsl.py",
+        "main.py"
+      ],
+      "relevant": [
+        "ModelProcessor.py",
+        "TokenMeter.py",
+        "main.py"
+      ],
+      "deps_added": []
+    },
+    "T2": {
+      "matched": [
+        "ClusteringEngine.py",
+        "MetricsTree.py",
+        "dsl.py",
+        "main.py"
+      ],
+      "relevant": [
+        "MetricsTree.py",
+        "main.py"
+      ],
+      "deps_added": []
+    },
+    "T3": {
+      "matched": [
+        "ContextBuilder.py",
+        "KnowledgeBase.py",
+        "MetricsTree.py",
+        "ModelProcessor.py",
+        "MutationEngine.py",
+        "ProjectAnalyzer.py",
+        "TokenMeter.py",
+        "UIInput.py",
+        "WakeSleepEngine.py",
+        "main.py"
+      ],
+      "relevant": [
+        "ContextBuilder.py",
+        "main.py"
+      ],
+      "deps_added": []
+    },
+    "T4": {
+      "matched": [
+        "ClusteringEngine.py",
+        "GraphNeuralNet.py",
+        "KnowledgeBase.py",
+        "KnowledgeStore.py",
+        "ModelProcessor.py",
+        "MutationEngine.py",
+        "QualityEngine.py",
+        "ResultFormatter.py",
+        "TokenMeter.py",
+        "WakeSleepEngine.py",
+        "main.py"
+      ],
+      "relevant": [
+        "KnowledgeBase.py",
+        "KnowledgeStore.py",
+        "MutationEngine.py",
+        "WakeSleepEngine.py",
+        "main.py"
+      ],
+      "deps_added": []
+    }
+  },
+  "results": [
+    {
+      "pipeline": "P1_monolith",
+      "agents": [
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 61926,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 61926,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 61926,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 61926,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 247704,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P2_code+debug_full",
+      "agents": [
+        "code",
+        "debug"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 123852,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 123852,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 123852,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 123852,
+          "calls": [
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 495408,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P3_orch+code_full",
+      "agents": [
+        "orchestrator",
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 62039,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 62039,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 62039,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 62039,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "all",
+              "tokens": 61926
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 248156,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P4_explore+code_matched",
+      "agents": [
+        "explore",
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 45795,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 35346
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 22787,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 16631
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 52078,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 37856
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 54370,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 41948
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 175030,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P5_explore+deps+code",
+      "agents": [
+        "explore",
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 66798,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 41284,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 61730,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 68771,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 238583,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P6_explore+deps+code+review_target",
+      "agents": [
+        "explore",
+        "code",
+        "review"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 102144,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 35346
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 57915,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 16631
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 99586,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 37856
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 110719,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 41948
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 370364,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P7_explore+deps+code+debug",
+      "agents": [
+        "explore",
+        "code",
+        "debug"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 68591,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 1793
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 26.0,
+          "loss_free": false
+        },
+        {
+          "task": "T2",
+          "tokens": 46743,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 5459
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 66.7,
+          "loss_free": false
+        },
+        {
+          "task": "T3",
+          "tokens": 64082,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 2352
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 48.0,
+          "loss_free": false
+        },
+        {
+          "task": "T4",
+          "tokens": 85339,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 16568
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 86.9,
+          "loss_free": false
+        }
+      ],
+      "session_tokens": 264755,
+      "loss_free_all": false,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 26.0
+    },
+    {
+      "pipeline": "P8_orch+explore+deps+code+review",
+      "agents": [
+        "orchestrator",
+        "explore",
+        "code",
+        "review"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 102257,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 35346
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 58028,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 16631
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 99699,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 37856
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 110832,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 41948
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 370816,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P9_full_team",
+      "agents": [
+        "orchestrator",
+        "explore",
+        "architect",
+        "code",
+        "review",
+        "debug"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 109118,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 5068
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 35346
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 1793
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 66325,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 2838
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 16631
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 5459
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 106287,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 4236
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 37856
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 2352
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 132468,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 5068
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched",
+              "tokens": 41948
+            },
+            {
+              "agent": "debug",
+              "strategy": "full",
+              "set": "target+imports",
+              "tokens": 16568
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 414198,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P10_explore+deps+architect+code_sig",
+      "agents": [
+        "explore",
+        "architect",
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 20585,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 5068
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 5068
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        },
+        {
+          "task": "T2",
+          "tokens": 11832,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 2838
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 2838
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        },
+        {
+          "task": "T3",
+          "tokens": 22694,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 4236
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 4236
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        },
+        {
+          "task": "T4",
+          "tokens": 22558,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "architect",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 5068
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched+deps",
+              "tokens": 5068
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        }
+      ],
+      "session_tokens": 77669,
+      "loss_free_all": false,
+      "worst_sufficiency": 0.0,
+      "worst_verifiability": 0.0
+    },
+    {
+      "pipeline": "P11_explore+code_sig",
+      "agents": [
+        "explore",
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 13251,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched",
+              "tokens": 2802
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        },
+        {
+          "task": "T2",
+          "tokens": 7468,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched",
+              "tokens": 1312
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        },
+        {
+          "task": "T3",
+          "tokens": 17590,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched",
+              "tokens": 3368
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        },
+        {
+          "task": "T4",
+          "tokens": 16079,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "signatures",
+              "set": "matched",
+              "tokens": 3657
+            }
+          ],
+          "sufficiency_percent": 0.0,
+          "verifiability_percent": 0.0,
+          "loss_free": false
+        }
+      ],
+      "session_tokens": 54388,
+      "loss_free_all": false,
+      "worst_sufficiency": 0.0,
+      "worst_verifiability": 0.0
+    },
+    {
+      "pipeline": "P12_explore+deps+code+review_full",
+      "agents": [
+        "explore",
+        "code",
+        "review"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 123147,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 76412,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 109238,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 125120,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "review",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 433917,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P13_orch+explore+deps+code",
+      "agents": [
+        "orchestrator",
+        "explore",
+        "code"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 66911,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 41397,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 61843,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 68884,
+          "calls": [
+            {
+              "agent": "orchestrator",
+              "strategy": "tree",
+              "set": null,
+              "tokens": 113
+            },
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 239035,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    },
+    {
+      "pipeline": "P14_explore+deps+code+ask",
+      "agents": [
+        "explore",
+        "code",
+        "ask"
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "tokens": 72246,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 10449
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "ask",
+              "strategy": "signatures",
+              "set": "all",
+              "tokens": 5448
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T2",
+          "tokens": 46732,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 6156
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 35128
+            },
+            {
+              "agent": "ask",
+              "strategy": "signatures",
+              "set": "all",
+              "tokens": 5448
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T3",
+          "tokens": 67178,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 14222
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 47508
+            },
+            {
+              "agent": "ask",
+              "strategy": "signatures",
+              "set": "all",
+              "tokens": 5448
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        },
+        {
+          "task": "T4",
+          "tokens": 74219,
+          "calls": [
+            {
+              "agent": "explore",
+              "strategy": "snippets",
+              "set": "matched",
+              "tokens": 12422
+            },
+            {
+              "agent": "code",
+              "strategy": "full",
+              "set": "matched+deps",
+              "tokens": 56349
+            },
+            {
+              "agent": "ask",
+              "strategy": "signatures",
+              "set": "all",
+              "tokens": 5448
+            }
+          ],
+          "sufficiency_percent": 100.0,
+          "verifiability_percent": 100.0,
+          "loss_free": true
+        }
+      ],
+      "session_tokens": 260375,
+      "loss_free_all": true,
+      "worst_sufficiency": 100.0,
+      "worst_verifiability": 100.0
+    }
+  ],
+  "baseline_session_tokens": 247704,
+  "winner": {
+    "pipeline": "P4_explore+code_matched",
+    "session_tokens": 175030,
+    "savings_vs_baseline_percent": 29.3,
+    "per_task": [
+      {
+        "task": "T1",
+        "tokens": 45795,
+        "calls": [
+          {
+            "agent": "explore",
+            "strategy": "snippets",
+            "set": "matched",
+            "tokens": 10449
+          },
+          {
+            "agent": "code",
+            "strategy": "full",
+            "set": "matched",
+            "tokens": 35346
+          }
+        ],
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      {
+        "task": "T2",
+        "tokens": 22787,
+        "calls": [
+          {
+            "agent": "explore",
+            "strategy": "snippets",
+            "set": "matched",
+            "tokens": 6156
+          },
+          {
+            "agent": "code",
+            "strategy": "full",
+            "set": "matched",
+            "tokens": 16631
+          }
+        ],
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      {
+        "task": "T3",
+        "tokens": 52078,
+        "calls": [
+          {
+            "agent": "explore",
+            "strategy": "snippets",
+            "set": "matched",
+            "tokens": 14222
+          },
+          {
+            "agent": "code",
+            "strategy": "full",
+            "set": "matched",
+            "tokens": 37856
+          }
+        ],
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      },
+      {
+        "task": "T4",
+        "tokens": 54370,
+        "calls": [
+          {
+            "agent": "explore",
+            "strategy": "snippets",
+            "set": "matched",
+            "tokens": 12422
+          },
+          {
+            "agent": "code",
+            "strategy": "full",
+            "set": "matched",
+            "tokens": 41948
+          }
+        ],
+        "sufficiency_percent": 100.0,
+        "verifiability_percent": 100.0,
+        "loss_free": true
+      }
+    ]
+  }
+}
