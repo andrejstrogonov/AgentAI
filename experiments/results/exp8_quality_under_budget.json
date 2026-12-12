@@ -1,0 +1,3900 @@
+{
+  "experiment": "quality_under_budget",
+  "analysis_time_exponent": 1.547,
+  "analysis_time_exponent_points": 7,
+  "analysis_time_exponent_limited_only": 1.326,
+  "token_estimate": "ceil(characters / 4); prompt tokens only, same as Exp 7",
+  "methods_total": 294,
+  "hotspot_thresholds": {
+    "cyclomatic": {
+      "warn": 10,
+      "crit": 20
+    },
+    "npath": {
+      "warn": 16,
+      "crit": 64
+    },
+    "cognitive": {
+      "warn": 15,
+      "crit": 30
+    },
+    "mi": {
+      "warn_below": 60,
+      "crit_below": 30
+    }
+  },
+  "rows": [
+    {
+      "max_file_chars": 500,
+      "prompt_tokens": 2662,
+      "functions_total": 294,
+      "functions_visible": 1,
+      "functions_distorted": 1,
+      "visibility_functions_percent": 0.3,
+      "visibility_cc_percent": 0.1,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 0.0,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 15,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 1,
+            "p90": 1
+          },
+          "cognitive": {
+            "median": 0,
+            "p90": 0
+          },
+          "halstead_volume": {
+            "median": 86.4386,
+            "p90": 86.4386
+          },
+          "mi": {
+            "median": 62.7634,
+            "p90": 62.7634
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 100.0,
+          "11-20": 0.0,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 0.0
+      },
+      "high_risk_coverage_percent": 0.0,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.0,
+          "nested_loops_percent": 0.0,
+          "recursive_percent": 0.0,
+          "superlinear_percent": 0.0
+        }
+      },
+      "superlinear_coverage_percent": 0.0,
+      "analysis_seconds": 0.0024,
+      "ks_cyclomatic": 0.7041,
+      "line_coverage_percent": 13.8,
+      "robustness_failure_percent": 78.9,
+      "fragility_percent": 94.7,
+      "files_total": 19,
+      "files_flipped": 18,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 1,
+          "error_percent": 99.9
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 0,
+          "error_percent": 100.0
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 11,
+          "error_percent": 99.8
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 58.6,
+          "error_percent": 99.8
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 0,
+          "error_percent": 100.0
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 1,
+          "cc_full": 78,
+          "cc_visible": 1,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 0,
+          "cc_full": 11,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 57,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 0,
+          "cc_full": 7,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.0023993089844225324,
+        "analysis_cpu_seconds": 0.00238037109375,
+        "analysis_cycles": 10473633,
+        "assembly_wall_seconds": 0.002565291406426695,
+        "assembly_cpu_seconds": 0.0025634765625,
+        "assembly_cycles": 11279297
+      },
+      "compression_percent": 95.7
+    },
+    {
+      "max_file_chars": 1000,
+      "prompt_tokens": 4912,
+      "functions_total": 294,
+      "functions_visible": 2,
+      "functions_distorted": 1,
+      "visibility_functions_percent": 0.7,
+      "visibility_cc_percent": 0.5,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 0.7,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 14,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 1,
+            "p90": 6
+          },
+          "cognitive": {
+            "median": 0,
+            "p90": 8
+          },
+          "halstead_volume": {
+            "median": 28.5293,
+            "p90": 254.0838
+          },
+          "mi": {
+            "median": 51.1296,
+            "p90": 83.1089
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 100.0,
+          "11-20": 0.0,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 0.0
+      },
+      "high_risk_coverage_percent": 0.0,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.5,
+          "nested_loops_percent": 0.0,
+          "recursive_percent": 0.0,
+          "superlinear_percent": 0.0
+        }
+      },
+      "superlinear_coverage_percent": 0.0,
+      "analysis_seconds": 0.004,
+      "ks_cyclomatic": 0.2245,
+      "line_coverage_percent": 27.5,
+      "robustness_failure_percent": 73.7,
+      "fragility_percent": 94.7,
+      "files_total": 19,
+      "files_flipped": 18,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 6,
+          "error_percent": 99.6
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 7,
+          "error_percent": 99.5
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 20,
+          "error_percent": 99.6
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 212.88,
+          "error_percent": 99.2
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 2,
+          "error_percent": 99.3
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 0,
+          "cc_full": 78,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 0,
+          "cc_full": 11,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 2,
+          "cc_full": 57,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 0,
+          "cc_full": 7,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.003994169531324587,
+        "analysis_cpu_seconds": 0.0040283203125,
+        "analysis_cycles": 17724609,
+        "assembly_wall_seconds": 0.0025559957032328384,
+        "assembly_cpu_seconds": 0.0025634765625,
+        "assembly_cycles": 11279297
+      },
+      "compression_percent": 92.1
+    },
+    {
+      "max_file_chars": 1500,
+      "prompt_tokens": 7162,
+      "functions_total": 294,
+      "functions_visible": 4,
+      "functions_distorted": 2,
+      "visibility_functions_percent": 1.4,
+      "visibility_cc_percent": 0.5,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 0.0,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 16,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 1,
+            "p90": 3
+          },
+          "cognitive": {
+            "median": 0,
+            "p90": 3
+          },
+          "halstead_volume": {
+            "median": 75.0587,
+            "p90": 147.2067
+          },
+          "mi": {
+            "median": 66.6047,
+            "p90": 82.2329
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 100.0,
+          "11-20": 0.0,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 0.0
+      },
+      "high_risk_coverage_percent": 0.0,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.0,
+          "nested_loops_percent": 0.0,
+          "recursive_percent": 0.0,
+          "superlinear_percent": 0.0
+        }
+      },
+      "superlinear_coverage_percent": 0.0,
+      "analysis_seconds": 0.0045,
+      "ks_cyclomatic": 0.432,
+      "line_coverage_percent": 13.4,
+      "robustness_failure_percent": 84.2,
+      "fragility_percent": 94.7,
+      "files_total": 19,
+      "files_flipped": 18,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 6,
+          "error_percent": 99.6
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 3,
+          "error_percent": 99.8
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 25,
+          "error_percent": 99.5
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 247.13,
+          "error_percent": 99.1
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 0,
+          "error_percent": 100.0
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 3,
+          "cc_full": 98,
+          "cc_visible": 5,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 0,
+          "cc_full": 78,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 0,
+          "cc_full": 11,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 57,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 0,
+          "cc_full": 7,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 1,
+          "cc_full": 115,
+          "cc_visible": 2,
+          "parse_error": false,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.004548962500393827,
+        "analysis_cpu_seconds": 0.0045166015625,
+        "analysis_cycles": 19873047,
+        "assembly_wall_seconds": 0.0025342515625652595,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 88.4
+    },
+    {
+      "max_file_chars": 2000,
+      "prompt_tokens": 9412,
+      "functions_total": 294,
+      "functions_visible": 12,
+      "functions_distorted": 6,
+      "visibility_functions_percent": 4.1,
+      "visibility_cc_percent": 3.9,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 2.0,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 12,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 2,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 1,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 192.7498,
+            "p90": 240.215
+          },
+          "mi": {
+            "median": 57.9705,
+            "p90": 70.0258
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 91.7,
+          "11-20": 8.3,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 16.7
+      },
+      "high_risk_coverage_percent": 5.4,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.583,
+          "nested_loops_percent": 8.3,
+          "recursive_percent": 8.3,
+          "superlinear_percent": 16.7
+        }
+      },
+      "superlinear_coverage_percent": 3.9,
+      "analysis_seconds": 0.0093,
+      "ks_cyclomatic": 0.0578,
+      "line_coverage_percent": 37.4,
+      "robustness_failure_percent": 63.2,
+      "fragility_percent": 94.7,
+      "files_total": 19,
+      "files_flipped": 18,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 30,
+          "error_percent": 97.8
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 21,
+          "error_percent": 98.5
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 133,
+          "error_percent": 97.2
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 1841.67,
+          "error_percent": 93.1
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 6,
+          "error_percent": 98.0
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 2,
+          "cc_full": 55,
+          "cc_visible": 4,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 1,
+          "cc_full": 82,
+          "cc_visible": 6,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 3,
+          "cc_full": 104,
+          "cc_visible": 5,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 1,
+          "cc_full": 136,
+          "cc_visible": 4,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 1,
+          "cc_full": 96,
+          "cc_visible": 14,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 4,
+          "cc_full": 78,
+          "cc_visible": 20,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 0,
+          "cc_full": 11,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 57,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 0,
+          "cc_full": 7,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.009238693750376115,
+        "analysis_cpu_seconds": 0.00927734375,
+        "analysis_cycles": 40820312,
+        "assembly_wall_seconds": 0.002542834765790758,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 84.8
+    },
+    {
+      "max_file_chars": 2500,
+      "prompt_tokens": 11662,
+      "functions_total": 294,
+      "functions_visible": 12,
+      "functions_distorted": 3,
+      "visibility_functions_percent": 4.1,
+      "visibility_cc_percent": 2.7,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 2.4,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 15,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 2,
+            "p90": 8
+          },
+          "cognitive": {
+            "median": 1,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 86.4386,
+            "p90": 240.215
+          },
+          "mi": {
+            "median": 63.5877,
+            "p90": 74.6844
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 100.0,
+          "11-20": 0.0,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 8.3
+      },
+      "high_risk_coverage_percent": 2.7,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.583,
+          "nested_loops_percent": 16.7,
+          "recursive_percent": 8.3,
+          "superlinear_percent": 25.0
+        }
+      },
+      "superlinear_coverage_percent": 5.9,
+      "analysis_seconds": 0.0103,
+      "ks_cyclomatic": 0.2109,
+      "line_coverage_percent": 16.1,
+      "robustness_failure_percent": 78.9,
+      "fragility_percent": 89.5,
+      "files_total": 19,
+      "files_flipped": 17,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 32,
+          "error_percent": 97.7
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 26,
+          "error_percent": 98.1
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 125,
+          "error_percent": 97.4
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 1474.38,
+          "error_percent": 94.5
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 7,
+          "error_percent": 97.6
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 5,
+          "cc_full": 104,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 4,
+          "cc_full": 78,
+          "cc_visible": 20,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 3,
+          "cc_full": 11,
+          "cc_visible": 10,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 57,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 0,
+          "cc_full": 7,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.010368668749833887,
+        "analysis_cpu_seconds": 0.01025390625,
+        "analysis_cycles": 45117188,
+        "assembly_wall_seconds": 0.0025592472654807352,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 81.2
+    },
+    {
+      "max_file_chars": 3000,
+      "prompt_tokens": 13843,
+      "functions_total": 294,
+      "functions_visible": 41,
+      "functions_distorted": 8,
+      "visibility_functions_percent": 13.9,
+      "visibility_cc_percent": 9.6,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 8.8,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 8,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 1,
+            "p90": 8
+          },
+          "cognitive": {
+            "median": 0,
+            "p90": 11
+          },
+          "halstead_volume": {
+            "median": 98.1075,
+            "p90": 310.7639
+          },
+          "mi": {
+            "median": 64.3132,
+            "p90": 80.7853
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 97.6,
+          "11-20": 2.4,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 9.8
+      },
+      "high_risk_coverage_percent": 10.8,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.463,
+          "nested_loops_percent": 12.2,
+          "recursive_percent": 12.2,
+          "superlinear_percent": 24.4
+        }
+      },
+      "superlinear_coverage_percent": 19.6,
+      "analysis_seconds": 0.0225,
+      "ks_cyclomatic": 0.2407,
+      "line_coverage_percent": 55.4,
+      "robustness_failure_percent": 42.1,
+      "fragility_percent": 89.5,
+      "files_total": 19,
+      "files_flipped": 17,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 124,
+          "error_percent": 90.9
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 116,
+          "error_percent": 91.5
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 462,
+          "error_percent": 90.4
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 4933.05,
+          "error_percent": 81.6
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 26,
+          "error_percent": 91.2
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 5,
+          "cc_full": 55,
+          "cc_visible": 12,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 3,
+          "cc_full": 82,
+          "cc_visible": 12,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 6,
+          "cc_full": 104,
+          "cc_visible": 15,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 5,
+          "cc_full": 98,
+          "cc_visible": 12,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 2,
+          "cc_full": 52,
+          "cc_visible": 4,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 3,
+          "cc_full": 56,
+          "cc_visible": 12,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 3,
+          "cc_full": 116,
+          "cc_visible": 26,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 4,
+          "cc_full": 78,
+          "cc_visible": 20,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 3,
+          "cc_full": 26,
+          "cc_visible": 10,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 0,
+          "cc_full": 11,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 57,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.02339948437656858,
+        "analysis_cpu_seconds": 0.0224609375,
+        "analysis_cycles": 98828125,
+        "assembly_wall_seconds": 0.002547158203242361,
+        "assembly_cpu_seconds": 0.0025634765625,
+        "assembly_cycles": 11279297
+      },
+      "compression_percent": 77.6
+    },
+    {
+      "max_file_chars": 4000,
+      "prompt_tokens": 17917,
+      "functions_total": 294,
+      "functions_visible": 22,
+      "functions_distorted": 2,
+      "visibility_functions_percent": 7.5,
+      "visibility_cc_percent": 3.9,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 4.1,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 14,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 1,
+            "p90": 6
+          },
+          "cognitive": {
+            "median": 0,
+            "p90": 8
+          },
+          "halstead_volume": {
+            "median": 92.2387,
+            "p90": 282.1928
+          },
+          "mi": {
+            "median": 66.3843,
+            "p90": 80.9198
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 100.0,
+          "11-20": 0.0,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 0.0
+      },
+      "high_risk_coverage_percent": 0.0,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.318,
+          "nested_loops_percent": 9.1,
+          "recursive_percent": 4.5,
+          "superlinear_percent": 13.6
+        }
+      },
+      "superlinear_coverage_percent": 5.9,
+      "analysis_seconds": 0.0171,
+      "ks_cyclomatic": 0.295,
+      "line_coverage_percent": 16.6,
+      "robustness_failure_percent": 73.7,
+      "fragility_percent": 84.2,
+      "files_total": 19,
+      "files_flipped": 16,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 52,
+          "error_percent": 96.2
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 42,
+          "error_percent": 96.9
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 265,
+          "error_percent": 94.5
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 2257.07,
+          "error_percent": 91.6
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 12,
+          "error_percent": 95.9
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 7,
+          "cc_full": 104,
+          "cc_visible": 16,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 0,
+          "cc_full": 78,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 4,
+          "cc_full": 11,
+          "cc_visible": 11,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 4,
+          "cc_full": 57,
+          "cc_visible": 19,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.01713315000051807,
+        "analysis_cpu_seconds": 0.01708984375,
+        "analysis_cycles": 75195312,
+        "assembly_wall_seconds": 0.002635044921817098,
+        "assembly_cpu_seconds": 0.00262451171875,
+        "assembly_cycles": 11547852
+      },
+      "compression_percent": 71.1
+    },
+    {
+      "max_file_chars": 5000,
+      "prompt_tokens": 21917,
+      "functions_total": 294,
+      "functions_visible": 34,
+      "functions_distorted": 4,
+      "visibility_functions_percent": 11.6,
+      "visibility_cc_percent": 11.4,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 9.2,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 20.0,
+      "parse_error_files": 12,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 2,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 1,
+            "p90": 17
+          },
+          "halstead_volume": {
+            "median": 110.0391,
+            "p90": 384.0
+          },
+          "mi": {
+            "median": 61.9719,
+            "p90": 81.8599
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 91.2,
+          "11-20": 5.9,
+          "21-50": 2.9,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 11.8
+      },
+      "high_risk_coverage_percent": 10.8,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.647,
+          "nested_loops_percent": 17.6,
+          "recursive_percent": 14.7,
+          "superlinear_percent": 32.4
+        }
+      },
+      "superlinear_coverage_percent": 21.6,
+      "analysis_seconds": 0.0264,
+      "ks_cyclomatic": 0.1453,
+      "line_coverage_percent": 19.9,
+      "robustness_failure_percent": 63.2,
+      "fragility_percent": 84.2,
+      "files_total": 19,
+      "files_flipped": 16,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 118,
+          "error_percent": 91.3
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 126,
+          "error_percent": 90.8
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 477,
+          "error_percent": 90.1
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 4306.37,
+          "error_percent": 83.9
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 27,
+          "error_percent": 90.8
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 7,
+          "cc_full": 82,
+          "cc_visible": 32,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 7,
+          "cc_full": 78,
+          "cc_visible": 50,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 3,
+          "cc_full": 26,
+          "cc_visible": 10,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 4,
+          "cc_full": 11,
+          "cc_visible": 11,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 6,
+          "cc_full": 57,
+          "cc_visible": 45,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 32,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.02729850000105216,
+        "analysis_cpu_seconds": 0.0263671875,
+        "analysis_cycles": 116015625,
+        "assembly_wall_seconds": 0.0025349101561005227,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 64.6
+    },
+    {
+      "max_file_chars": 7000,
+      "prompt_tokens": 29823,
+      "functions_total": 294,
+      "functions_visible": 39,
+      "functions_distorted": 1,
+      "visibility_functions_percent": 13.3,
+      "visibility_cc_percent": 7.9,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 5.8,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 0.0,
+      "parse_error_files": 14,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 2,
+            "p90": 6
+          },
+          "cognitive": {
+            "median": 1,
+            "p90": 5
+          },
+          "halstead_volume": {
+            "median": 86.4386,
+            "p90": 240.215
+          },
+          "mi": {
+            "median": 68.8105,
+            "p90": 83.1089
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 97.4,
+          "11-20": 2.6,
+          "21-50": 0.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 2.6
+      },
+      "high_risk_coverage_percent": 2.7,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.231,
+          "nested_loops_percent": 5.1,
+          "recursive_percent": 2.6,
+          "superlinear_percent": 7.7
+        }
+      },
+      "superlinear_coverage_percent": 5.9,
+      "analysis_seconds": 0.0269,
+      "ks_cyclomatic": 0.1729,
+      "line_coverage_percent": 10.7,
+      "robustness_failure_percent": 73.7,
+      "fragility_percent": 78.9,
+      "files_total": 19,
+      "files_flipped": 15,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 104,
+          "error_percent": 92.4
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 70,
+          "error_percent": 94.9
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 360,
+          "error_percent": 92.5
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 2938.14,
+          "error_percent": 89.0
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 17,
+          "error_percent": 94.2
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 100,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 55,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 0,
+          "cc_full": 52,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 15,
+          "cc_full": 96,
+          "cc_visible": 58,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 0,
+          "cc_full": 78,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 0,
+          "cc_full": 26,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 4,
+          "cc_full": 11,
+          "cc_visible": 11,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 0,
+          "cc_full": 57,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 13,
+          "cc_full": 32,
+          "cc_visible": 32,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.02684525625045353,
+        "analysis_cpu_seconds": 0.02685546875,
+        "analysis_cycles": 118164062,
+        "assembly_wall_seconds": 0.0025628492187479424,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 51.8
+    },
+    {
+      "max_file_chars": 10000,
+      "prompt_tokens": 40606,
+      "functions_total": 294,
+      "functions_visible": 86,
+      "functions_distorted": 3,
+      "visibility_functions_percent": 29.3,
+      "visibility_cc_percent": 27.9,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 23.1,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 40.0,
+      "parse_error_files": 9,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 2,
+            "p90": 8
+          },
+          "cognitive": {
+            "median": 1,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 134.6059,
+            "p90": 406.428
+          },
+          "mi": {
+            "median": 61.9719,
+            "p90": 78.8048
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 94.2,
+          "11-20": 1.2,
+          "21-50": 4.7,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 7.0
+      },
+      "high_risk_coverage_percent": 16.2,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.616,
+          "nested_loops_percent": 15.1,
+          "recursive_percent": 8.1,
+          "superlinear_percent": 20.9
+        }
+      },
+      "superlinear_coverage_percent": 35.3,
+      "analysis_seconds": 0.0625,
+      "ks_cyclomatic": 0.1064,
+      "line_coverage_percent": 35.0,
+      "robustness_failure_percent": 47.4,
+      "fragility_percent": 68.4,
+      "files_total": 19,
+      "files_flipped": 13,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 343,
+          "error_percent": 74.8
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 327,
+          "error_percent": 76.1
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 1347,
+          "error_percent": 72.0
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 10503.55,
+          "error_percent": 60.7
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 68,
+          "error_percent": 76.9
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 8,
+          "cc_full": 100,
+          "cc_visible": 83,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 12,
+          "cc_full": 55,
+          "cc_visible": 55,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 0,
+          "cc_full": 82,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 0,
+          "cc_full": 98,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 0,
+          "cc_full": 141,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 17,
+          "cc_full": 52,
+          "cc_visible": 35,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 0,
+          "cc_full": 136,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 0,
+          "cc_full": 96,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 0,
+          "cc_full": 78,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 11,
+          "cc_full": 26,
+          "cc_visible": 26,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 4,
+          "cc_full": 11,
+          "cc_visible": 11,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 10,
+          "cc_full": 57,
+          "cc_visible": 57,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 13,
+          "cc_full": 32,
+          "cc_visible": 32,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 4,
+          "cc_full": 115,
+          "cc_visible": 74,
+          "parse_error": false,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.06283723749947967,
+        "analysis_cpu_seconds": 0.0625,
+        "analysis_cycles": 275000000,
+        "assembly_wall_seconds": 0.002535127734518028,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 34.4
+    },
+    {
+      "max_file_chars": 15000,
+      "prompt_tokens": 52283,
+      "functions_total": 294,
+      "functions_visible": 196,
+      "functions_distorted": 2,
+      "visibility_functions_percent": 66.7,
+      "visibility_cc_percent": 66.5,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 61.7,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 60.0,
+      "parse_error_files": 4,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 14
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 347.0759
+          },
+          "mi": {
+            "median": 63.0682,
+            "p90": 81.8599
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 91.3,
+          "11-20": 6.6,
+          "21-50": 2.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 10.7
+      },
+      "high_risk_coverage_percent": 56.8,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.694,
+          "nested_loops_percent": 15.8,
+          "recursive_percent": 5.1,
+          "superlinear_percent": 19.9
+        }
+      },
+      "superlinear_coverage_percent": 76.5,
+      "analysis_seconds": 0.1211,
+      "ks_cyclomatic": 0.0272,
+      "line_coverage_percent": 62.9,
+      "robustness_failure_percent": 21.1,
+      "fragility_percent": 31.6,
+      "files_total": 19,
+      "files_flipped": 6,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 892,
+          "error_percent": 34.5
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 925,
+          "error_percent": 32.4
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 2797,
+          "error_percent": 41.8
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 18024.25,
+          "error_percent": 32.6
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 182,
+          "error_percent": 38.3
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 10,
+          "cc_full": 100,
+          "cc_visible": 100,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 12,
+          "cc_full": 55,
+          "cc_visible": 55,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 9,
+          "cc_full": 82,
+          "cc_visible": 82,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 0,
+          "cc_full": 104,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 25,
+          "cc_full": 98,
+          "cc_visible": 98,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 19,
+          "cc_full": 141,
+          "cc_visible": 110,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 23,
+          "cc_full": 52,
+          "cc_visible": 52,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 0,
+          "cc_full": 56,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 17,
+          "cc_full": 136,
+          "cc_visible": 101,
+          "parse_error": false,
+          "verdict_flipped": true
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 0,
+          "cc_full": 116,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 19,
+          "cc_full": 96,
+          "cc_visible": 96,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 17,
+          "cc_full": 78,
+          "cc_visible": 78,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 11,
+          "cc_full": 26,
+          "cc_visible": 26,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 4,
+          "cc_full": 11,
+          "cc_visible": 11,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 10,
+          "cc_full": 57,
+          "cc_visible": 57,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 13,
+          "cc_full": 32,
+          "cc_visible": 32,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 0,
+          "cc_full": 115,
+          "cc_visible": 0,
+          "parse_error": true,
+          "verdict_flipped": true
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.12086659999476979,
+        "analysis_cpu_seconds": 0.12109375,
+        "analysis_cycles": 532812500,
+        "assembly_wall_seconds": 0.0025459324219809787,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 15.6
+    },
+    {
+      "max_file_chars": null,
+      "prompt_tokens": 61926,
+      "functions_total": 294,
+      "functions_visible": 294,
+      "functions_distorted": 0,
+      "visibility_functions_percent": 100.0,
+      "visibility_cc_percent": 100.0,
+      "hotspots_full": 295,
+      "hotspot_recall_percent": 100.0,
+      "hotspots_false_positive": 0,
+      "top10_coverage_percent": 100.0,
+      "parse_error_files": 0,
+      "distribution": {
+        "full": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        },
+        "visible": {
+          "cyclomatic": {
+            "median": 3,
+            "p90": 10
+          },
+          "cognitive": {
+            "median": 2,
+            "p90": 12
+          },
+          "halstead_volume": {
+            "median": 147.2067,
+            "p90": 354.4134
+          },
+          "mi": {
+            "median": 61.9175,
+            "p90": 80.7853
+          }
+        }
+      },
+      "risk_bands": {
+        "full": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        },
+        "visible": {
+          "1-10": 90.5,
+          "11-20": 7.5,
+          "21-50": 2.0,
+          ">50": 0.0
+        }
+      },
+      "high_risk_share_percent": {
+        "full": 12.6,
+        "visible": 12.6
+      },
+      "high_risk_coverage_percent": 100.0,
+      "complexity": {
+        "full": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        },
+        "visible": {
+          "loop_degree_mean": 0.629,
+          "nested_loops_percent": 13.6,
+          "recursive_percent": 4.4,
+          "superlinear_percent": 17.3
+        }
+      },
+      "superlinear_coverage_percent": 100.0,
+      "analysis_seconds": 0.1953,
+      "ks_cyclomatic": 0.0,
+      "line_coverage_percent": 100.0,
+      "robustness_failure_percent": 0.0,
+      "fragility_percent": 0.0,
+      "files_total": 19,
+      "files_flipped": 0,
+      "aggregates": {
+        "cyclomatic": {
+          "full": 1362,
+          "truncated": 1362,
+          "error_percent": 0.0
+        },
+        "cognitive": {
+          "full": 1369,
+          "truncated": 1369,
+          "error_percent": 0.0
+        },
+        "loc_physical": {
+          "full": 4807,
+          "truncated": 4807,
+          "error_percent": 0.0
+        },
+        "halstead_volume": {
+          "full": 26759.16,
+          "truncated": 26759.16,
+          "error_percent": 0.0
+        },
+        "hotspots": {
+          "full": 295,
+          "truncated": 295,
+          "error_percent": 0.0
+        }
+      },
+      "files": [
+        {
+          "file": "ClusteringEngine.py",
+          "loc": 265,
+          "functions": 10,
+          "visible": 10,
+          "cc_full": 100,
+          "cc_visible": 100,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ContextBuilder.py",
+          "loc": 196,
+          "functions": 12,
+          "visible": 12,
+          "cc_full": 55,
+          "cc_visible": 55,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "dsl.py",
+          "loc": 181,
+          "functions": 9,
+          "visible": 9,
+          "cc_full": 82,
+          "cc_visible": 82,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "GraphNeuralNet.py",
+          "loc": 450,
+          "functions": 28,
+          "visible": 28,
+          "cc_full": 104,
+          "cc_visible": 104,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "GraphStore.py",
+          "loc": 235,
+          "functions": 25,
+          "visible": 25,
+          "cc_full": 98,
+          "cc_visible": 98,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "KnowledgeBase.py",
+          "loc": 366,
+          "functions": 31,
+          "visible": 31,
+          "cc_full": 141,
+          "cc_visible": 141,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "KnowledgeStore.py",
+          "loc": 188,
+          "functions": 23,
+          "visible": 23,
+          "cc_full": 52,
+          "cc_visible": 52,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "main.py",
+          "loc": 392,
+          "functions": 12,
+          "visible": 12,
+          "cc_full": 56,
+          "cc_visible": 54,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "MetricsTree.py",
+          "loc": 419,
+          "functions": 26,
+          "visible": 26,
+          "cc_full": 136,
+          "cc_visible": 136,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ModelProcessor.py",
+          "loc": 532,
+          "functions": 24,
+          "visible": 24,
+          "cc_full": 116,
+          "cc_visible": 116,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "MutationEngine.py",
+          "loc": 285,
+          "functions": 19,
+          "visible": 19,
+          "cc_full": 96,
+          "cc_visible": 96,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "new_main.py",
+          "loc": 0,
+          "functions": 0,
+          "visible": 0,
+          "cc_full": 0,
+          "cc_visible": 0,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ProjectAnalyzer.py",
+          "loc": 265,
+          "functions": 17,
+          "visible": 17,
+          "cc_full": 78,
+          "cc_visible": 78,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "pyqt_demo.py",
+          "loc": 164,
+          "functions": 11,
+          "visible": 11,
+          "cc_full": 26,
+          "cc_visible": 26,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "QualityEngine.py",
+          "loc": 58,
+          "functions": 4,
+          "visible": 4,
+          "cc_full": 11,
+          "cc_visible": 11,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "ResultFormatter.py",
+          "loc": 230,
+          "functions": 10,
+          "visible": 10,
+          "cc_full": 57,
+          "cc_visible": 57,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "TokenMeter.py",
+          "loc": 114,
+          "functions": 13,
+          "visible": 13,
+          "cc_full": 32,
+          "cc_visible": 32,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "UIInput.py",
+          "loc": 59,
+          "functions": 7,
+          "visible": 7,
+          "cc_full": 7,
+          "cc_visible": 7,
+          "parse_error": false,
+          "verdict_flipped": false
+        },
+        {
+          "file": "WakeSleepEngine.py",
+          "loc": 408,
+          "functions": 13,
+          "visible": 13,
+          "cc_full": 115,
+          "cc_visible": 115,
+          "parse_error": false,
+          "verdict_flipped": false
+        }
+      ],
+      "runtime": {
+        "analysis_wall_seconds": 0.1948487500048941,
+        "analysis_cpu_seconds": 0.1953125,
+        "analysis_cycles": 859375000,
+        "assembly_wall_seconds": 0.002535644531235448,
+        "assembly_cpu_seconds": 0.00250244140625,
+        "assembly_cycles": 11010742
+      },
+      "compression_percent": 0.0
+    }
+  ],
+  "monotone_non_decreasing": {
+    "visibility_functions_percent": false,
+    "visibility_cc_percent": false,
+    "hotspot_recall_percent": false,
+    "top10_coverage_percent": false,
+    "line_coverage_percent": false,
+    "high_risk_coverage_percent": false
+  },
+  "timing_repeats": 5,
+  "knee": null,
+  "assumptions": [
+    "The truncated view applies content[:max_file_chars] to every Python file, as ContextBuilder does.",
+    "A function is visible if its qualified name exists in the truncated Metrics Tree.",
+    "Hotspots use the default Metrics Tree thresholds; the quality DSL is not applied.",
+    "Aggregates are read from the tree root, as MetricsTree.summary() does; MI is omitted because its project-level value is clamped to 0.",
+    "Token cost is a local estimate; no LLM call is made.",
+    "Complexity is static: loop_degree is the deepest loop nesting (comprehension generators count as loops); self_calls counts calls to the function's own name, so it may include same-named methods.",
+    "Analysis time is the best of repeated MetricsTree builds on the truncated copy; it measures the analyser on the visible input, not the program's runtime.",
+    "Runtime: assembly is ContextBuilder.build_prompt_context (the work that produces the prompt tokens); analysis is MetricsTree.build on the truncated copy. Cycles = CPU seconds x 4.4e9 (nominal clock), an estimate because the boost frequency is not read."
+  ]
+}
