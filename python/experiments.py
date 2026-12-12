@@ -435,7 +435,8 @@ def run_exp7_token_economy(default_budget: int = 5000,
 TOKEN_BUDGETS = [500, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7000, 10000, 15000, None]
 UNLIMITED_BUDGET = 10 ** 9
 QUALITY_TOP_N = 10
-TIMING_REPEATS = 3
+TIMING_REPEATS = 5
+EXPERIMENT_RUNS = 2  # independent full runs of the quality-under-budget study used for the paper
 NOMINAL_CPU_HZ = 4.4e9  # AMD Ryzen 9 9900X base-clock field reported by Windows (MaxClockSpeed, MHz)
 # MI is excluded: the project-level value is clamped to 0 even on the full tree, so its relative error is undefined.
 QUALITY_AGGREGATES = ("cyclomatic", "cognitive", "loc_physical", "halstead_volume")
@@ -517,7 +518,7 @@ def _complexity_profile(functions: list) -> dict:
     }
 
 
-TIMING_MIN_BATCH_SECONDS = 0.2  # process_time has a ~15.6 ms tick on Windows; batches must be much longer
+TIMING_MIN_BATCH_SECONDS = 0.5  # process_time has a ~15.6 ms tick on Windows; batches must be much longer
 
 
 def _time_best(action, repeats: int = TIMING_REPEATS) -> dict:
@@ -687,7 +688,7 @@ def run_exp8_quality_under_budget(budgets: Optional[list] = None) -> dict:
             analysis = _time_best(lambda: MetricsTree.build(truncated))
             assembly = _time_best(lambda: builder.build_prompt_context(str(view)))
             row = _quality_row(budget, full_tree, trunc_tree, estimate_prompt_tokens(context),
-                               analysis["wall_seconds"])
+                               analysis["cpu_seconds"])
             row["runtime"] = {
                 "analysis_wall_seconds": analysis["wall_seconds"],
                 "analysis_cpu_seconds": analysis["cpu_seconds"],
@@ -1187,7 +1188,7 @@ def fig7_quality_budget(exp8: dict) -> Path:
     tokens = [r["prompt_tokens"] / 1000.0 for r in rows]
 
     series = [
-        ("visibility_functions_percent", "methods visible", C_BLUE, "o-"),
+        ("visibility_functions_percent", "functions visible", C_BLUE, "o-"),
         ("visibility_cc_percent", "cyclomatic complexity visible", C_ORANGE, "s--"),
         ("hotspot_recall_percent", "hotspots recalled", C_RED, "^-"),
         ("top10_coverage_percent", "top-10 cognitive visible", C_GREEN, "D:"),
@@ -1219,9 +1220,11 @@ def fig7_quality_budget(exp8: dict) -> Path:
 
     fig.suptitle(
         "Code quality seen by the wake prompt vs token budget "
-        "(Metrics Tree, local, 0 LLM calls)",
+        f"(Metrics Tree, {EXPERIMENT_RUNS} independent runs)",
         fontsize=13, fontweight="bold",
     )
+    fig.text(0.01, 0.005, _fig_runs_note(), fontsize=7.5, color="#666666",
+             ha="left", va="bottom", transform=fig.transFigure)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig7_quality_budget.png"
     fig.savefig(out)
@@ -1232,6 +1235,11 @@ def fig7_quality_budget(exp8: dict) -> Path:
 
 def _plot_value(value: Optional[float]) -> float:
     return float("nan") if value is None else value
+
+
+def _fig_runs_note() -> str:
+    return (f"Values reproduced in {EXPERIMENT_RUNS} independent full runs; "
+            f"timing is the minimum of {TIMING_REPEATS} repeated batches per budget")
 
 
 def fig8_distribution(exp8: dict) -> Path:
@@ -1278,7 +1286,9 @@ def fig8_distribution(exp8: dict) -> Path:
     ax2.set_title("(b) Central tendency and tail shift")
 
     fig.suptitle("Distribution of cyclomatic complexity seen by the wake prompt "
-                 "(Metrics Tree, 0 LLM calls)", fontsize=13, fontweight="bold")
+                 f"(Metrics Tree, {EXPERIMENT_RUNS} independent runs)", fontsize=13, fontweight="bold")
+    fig.text(0.01, 0.005, _fig_runs_note(), fontsize=7.5, color="#666666",
+             ha="left", va="bottom", transform=fig.transFigure)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig8_distribution.png"
     fig.savefig(out)
@@ -1309,7 +1319,9 @@ def fig10_metrics_distribution(exp8: dict) -> Path:
         ax.spines[["top", "right"]].set_visible(False)
     axes[0, 0].legend(frameon=False, fontsize=8, loc="upper left")
     fig.suptitle("Distribution of main Metrics Tree metrics among functions visible to the wake prompt "
-                 "(0 LLM calls)", fontsize=13, fontweight="bold")
+                 f"({EXPERIMENT_RUNS} independent runs)", fontsize=13, fontweight="bold")
+    fig.text(0.01, 0.005, _fig_runs_note(), fontsize=7.5, color="#666666",
+             ha="left", va="bottom", transform=fig.transFigure)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out = FIGURES_DIR / "fig10_metrics_distribution.png"
     fig.savefig(out)
@@ -1353,7 +1365,9 @@ def fig9_coverage_fragility(exp8: dict) -> Path:
     ax2.spines[["top", "right"]].set_visible(False)
 
     fig.suptitle("Coverage and fragility of Metrics Tree analysis vs token budget "
-                 "(0 LLM calls)", fontsize=13, fontweight="bold")
+                 f"({EXPERIMENT_RUNS} independent runs)", fontsize=13, fontweight="bold")
+    fig.text(0.01, 0.005, _fig_runs_note(), fontsize=7.5, color="#666666",
+             ha="left", va="bottom", transform=fig.transFigure)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig9_coverage_fragility.png"
     fig.savefig(out)
@@ -1394,8 +1408,11 @@ def fig11_runtime(exp8: dict) -> Path:
     ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
     ax2.spines[["top", "right"]].set_visible(False)
 
-    fig.suptitle("Processing time of the input vs token budget (CPU time, best of repeated batches)",
+    fig.suptitle("Processing time of the input vs token budget "
+                 f"(CPU time, min of {TIMING_REPEATS} batches, {EXPERIMENT_RUNS} independent runs)",
                  fontsize=13, fontweight="bold")
+    fig.text(0.01, 0.005, _fig_runs_note(), fontsize=7.5, color="#666666",
+             ha="left", va="bottom", transform=fig.transFigure)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig11_runtime.png"
     fig.savefig(out)
@@ -1438,8 +1455,11 @@ def fig12_complexity_visibility(exp8: dict) -> Path:
     ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
     ax2.spines[["top", "right"]].set_visible(False)
 
-    fig.suptitle("Algorithmic-complexity signals visible to the wake prompt (static AST proxy)",
+    fig.suptitle("Algorithmic-complexity signals visible to the wake prompt "
+                 f"(static AST proxy, {EXPERIMENT_RUNS} independent runs)",
                  fontsize=13, fontweight="bold")
+    fig.text(0.01, 0.005, _fig_runs_note(), fontsize=7.5, color="#666666",
+             ha="left", va="bottom", transform=fig.transFigure)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig12_complexity_visibility.png"
     fig.savefig(out)
